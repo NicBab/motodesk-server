@@ -31,6 +31,7 @@ enum PartReturnStatus {
 model PartReturn {
   id             String @id @default(cuid())
   organizationId String
+  shopLocationId String?
 
   returnNumber Int
 
@@ -67,6 +68,8 @@ model PartReturn {
 
   isActive Boolean @default(true)
 
+  shopLocation ShopLocation? @relation(fields: [organizationId, shopLocationId], references: [organizationId, id], onDelete: Restrict)
+
   organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
 
   part Part? @relation(fields: [partId], references: [id], onDelete: SetNull)
@@ -90,6 +93,7 @@ model PartReturn {
   @@index([vendorId])
   @@index([purchaseOrderId])
   @@index([repairOrderId])
+  @@index([organizationId, shopLocationId])
 }
 
 //************************************************************** */

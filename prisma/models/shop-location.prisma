@@ -34,6 +34,12 @@ model ShopLocation {
   serviceBays         ServiceBay[]
   repairOrders        RepairOrder[]
   serviceAppointments ServiceAppointment[]
+  parts Part[]
+  vendors Vendor[]
+  purchaseOrders PurchaseOrder[]
+  partReturns PartReturn[]
+  sales Sale[]
+  employeeTimeEntries EmployeeTimeEntry[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt

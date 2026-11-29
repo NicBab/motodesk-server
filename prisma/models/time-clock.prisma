@@ -26,6 +26,7 @@ enum EmployeeTimeEntrySource {
 model EmployeeTimeEntry {
   id             String @id @default(cuid())
   organizationId String
+  shopLocationId String?
   employeeId     String
 
   employeeName String
@@ -45,6 +46,8 @@ model EmployeeTimeEntry {
 
   notes String?
 
+  shopLocation ShopLocation? @relation(fields: [organizationId, shopLocationId], references: [organizationId, id], onDelete: Restrict)
+
   organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
 
   employee Employee @relation(fields: [employeeId], references: [id], onDelete: Restrict)
@@ -59,6 +62,7 @@ model EmployeeTimeEntry {
   @@index([organizationId, status])
   @@index([organizationId, clockInAt])
   @@index([employeeId, clockInAt])
+  @@index([organizationId, shopLocationId])
 }
 
 //************************************************************** */

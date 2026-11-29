@@ -3,6 +3,7 @@
 model Vendor {
   id             String @id @default(cuid())
   organizationId String
+  shopLocationId String?
 
   name String
 
@@ -28,6 +29,8 @@ model Vendor {
 
   isActive Boolean @default(true)
 
+  shopLocation ShopLocation? @relation(fields: [organizationId, shopLocationId], references: [organizationId, id], onDelete: Restrict)
+
   organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
 
   purchaseOrders PurchaseOrder[]
@@ -40,6 +43,7 @@ model Vendor {
   @@index([organizationId])
   @@index([organizationId, isActive])
   @@index([organizationId, accountNumber])
+  @@index([organizationId, shopLocationId])
 }
 
 //************************************************************** */
