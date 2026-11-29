@@ -9,12 +9,13 @@ import type {
 //************************************************************** */
 
 export async function createVendorRecord(
-  organizationId: string,
+  organizationId: string, shopLocationId: string,
   input: CreateVendorInput,
 ) {
   return prisma.vendor.create({
     data: {
       organizationId,
+      shopLocationId,
 
       name: input.name,
 
@@ -51,19 +52,20 @@ export async function createVendorRecord(
 
 //************************************************************** */
 
-export async function findVendorById(organizationId: string, vendorId: string) {
+export async function findVendorById(organizationId: string, vendorId: string, shopLocationId?: string) {
   return prisma.vendor.findFirst({
     where: {
       id: vendorId,
 
       organizationId,
+      shopLocationId,
     },
   });
 }
 
 //************************************************************** */
 
-export async function findVendorByName(organizationId: string, name: string) {
+export async function findVendorByName(organizationId: string, shopLocationId: string, name: string) {
   return prisma.vendor.findFirst({
     where: {
       organizationId,
@@ -75,12 +77,13 @@ export async function findVendorByName(organizationId: string, name: string) {
 //************************************************************** */
 
 export async function findVendorsByOrganization(
-  organizationId: string,
+  organizationId: string, shopLocationId: string,
   query: ListVendorsQueryInput,
 ) {
   return prisma.vendor.findMany({
     where: {
       organizationId,
+      shopLocationId,
 
       ...(query.isActive !== undefined
         ? {
@@ -144,7 +147,7 @@ export async function findVendorsByOrganization(
 //************************************************************** */
 
 export async function updateVendorRecord(
-  organizationId: string,
+  organizationId: string, shopLocationId: string,
   vendorId: string,
   input: UpdateVendorInput,
 ) {
@@ -153,6 +156,7 @@ export async function updateVendorRecord(
       id: vendorId,
 
       organizationId,
+      shopLocationId,
     },
 
     data: {
@@ -252,7 +256,7 @@ export async function updateVendorRecord(
 //************************************************************** */
 
 export async function archiveVendorRecord(
-  organizationId: string,
+  organizationId: string, shopLocationId: string,
   vendorId: string,
 ) {
   return prisma.vendor.updateMany({
@@ -260,6 +264,7 @@ export async function archiveVendorRecord(
       id: vendorId,
 
       organizationId,
+      shopLocationId,
 
       isActive: true,
     },
@@ -273,7 +278,7 @@ export async function archiveVendorRecord(
 //************************************************************** */
 
 export async function restoreVendorRecord(
-  organizationId: string,
+  organizationId: string, shopLocationId: string,
   vendorId: string,
 ) {
   return prisma.vendor.updateMany({
@@ -281,6 +286,7 @@ export async function restoreVendorRecord(
       id: vendorId,
 
       organizationId,
+      shopLocationId,
 
       isActive: false,
     },

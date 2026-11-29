@@ -19,12 +19,14 @@ import type {
 
 export async function createPart(
   organizationId: string,
+  shopLocationId: string,
   membershipId: string | null,
   input: CreatePartInput,
 ) {
   const existingPart =
     await findPartByPartNumber(
       organizationId,
+      shopLocationId,
       input.partNumber,
     );
 
@@ -40,6 +42,7 @@ export async function createPart(
 
   return createPartRecord(
     organizationId,
+      shopLocationId,
     input,
     membershipId,
   );
@@ -49,12 +52,14 @@ export async function createPart(
 
 export async function getPartById(
   organizationId: string,
+  shopLocationId: string,
   partId: string,
 ) {
   const part =
     await findPartById(
       organizationId,
       partId,
+      shopLocationId,
     );
 
   if (!part) {
@@ -74,10 +79,12 @@ export async function getPartById(
 
 export async function listParts(
   organizationId: string,
+  shopLocationId: string,
   query: ListPartsQueryInput,
 ) {
   return findPartsByOrganization(
     organizationId,
+      shopLocationId,
     query,
   );
 }
@@ -86,6 +93,7 @@ export async function listParts(
 
 export async function updatePart(
   organizationId: string,
+  shopLocationId: string,
   partId: string,
   input: UpdatePartInput,
 ) {
@@ -93,6 +101,7 @@ export async function updatePart(
     await findPartById(
       organizationId,
       partId,
+      shopLocationId,
     );
 
   if (!existingPart) {
@@ -113,6 +122,7 @@ export async function updatePart(
     const duplicatePart =
       await findPartByPartNumber(
         organizationId,
+      shopLocationId,
         input.partNumber,
       );
 
@@ -129,12 +139,14 @@ export async function updatePart(
 
   await updatePartRecord(
     organizationId,
+      shopLocationId,
     partId,
     input,
   );
 
   return getPartById(
     organizationId,
+      shopLocationId,
     partId,
   );
 }
@@ -143,12 +155,14 @@ export async function updatePart(
 
 export async function archivePart(
   organizationId: string,
+  shopLocationId: string,
   partId: string,
 ) {
   const existingPart =
     await findPartById(
       organizationId,
       partId,
+      shopLocationId,
     );
 
   if (!existingPart) {
@@ -173,11 +187,13 @@ export async function archivePart(
 
   await archivePartRecord(
     organizationId,
+      shopLocationId,
     partId,
   );
 
   return getPartById(
     organizationId,
+      shopLocationId,
     partId,
   );
 }

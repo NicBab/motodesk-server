@@ -1,3 +1,4 @@
+import { requireLocationAccess } from "../locations/location-access.middleware.js";
 import { Router } from "express";
 
 import { authenticateRequest } from "../auth/index.js";
@@ -44,6 +45,7 @@ router.post(
   authenticateRequest,
   initializeRequestContext,
   requireOrganizationAccess,
+  requireLocationAccess,
   validateBody(createPurchaseOrderSchema),
   createPurchaseOrderHandler,
 );
@@ -55,6 +57,7 @@ router.get(
   authenticateRequest,
   initializeRequestContext,
   requireOrganizationAccess,
+  requireLocationAccess,
   validateQuery(listPurchaseOrdersQuerySchema),
   listPurchaseOrdersHandler,
 );
@@ -66,6 +69,7 @@ router.get(
   authenticateRequest,
   initializeRequestContext,
   requireOrganizationAccess,
+  requireLocationAccess,
   validateParams(purchaseOrderIdSchema),
   getPurchaseOrderHandler,
 );
@@ -77,6 +81,7 @@ router.patch(
   authenticateRequest,
   initializeRequestContext,
   requireOrganizationAccess,
+  requireLocationAccess,
   validateParams(purchaseOrderIdSchema),
   validateBody(updatePurchaseOrderSchema),
   updatePurchaseOrderHandler,
@@ -89,6 +94,7 @@ router.post(
   authenticateRequest,
   initializeRequestContext,
   requireOrganizationAccess,
+  requireLocationAccess,
   validateParams(purchaseOrderIdSchema),
   orderPurchaseOrderHandler,
 );
@@ -100,6 +106,7 @@ router.post(
   authenticateRequest,
   initializeRequestContext,
   requireOrganizationAccess,
+  requireLocationAccess,
   validateParams(purchaseOrderIdSchema),
   validateBody(receivePurchaseOrderSchema),
   receivePurchaseOrderHandler,
@@ -112,6 +119,7 @@ router.post(
   authenticateRequest,
   initializeRequestContext,
   requireOrganizationAccess,
+  requireLocationAccess,
   validateParams(purchaseOrderIdSchema),
   validateBody(cancelPurchaseOrderSchema),
   cancelPurchaseOrderHandler,

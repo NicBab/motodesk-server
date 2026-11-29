@@ -1,3 +1,4 @@
+import { requireAuthorizedShopLocation } from "../locations/location-access.middleware.js";
 import type { Response } from "express";
 
 import { AppError } from "../../platform/errors/app-error.js";
@@ -57,10 +58,11 @@ export async function createPurchaseOrderHandler(
   response: Response,
 ): Promise<void> {
   const organizationId = requireOrganizationId(request);
+  const shopLocationId = requireAuthorizedShopLocation(request).id;
 
   const input = requireValidatedBody<CreatePurchaseOrderInput>(request);
 
-  const purchaseOrder = await createPurchaseOrder(organizationId, input);
+  const purchaseOrder = await createPurchaseOrder(organizationId, shopLocationId, input);
 
   created(response, purchaseOrder);
 }
@@ -72,10 +74,11 @@ export async function listPurchaseOrdersHandler(
   response: Response,
 ): Promise<void> {
   const organizationId = requireOrganizationId(request);
+  const shopLocationId = requireAuthorizedShopLocation(request).id;
 
   const query = requireValidatedQuery<ListPurchaseOrdersQueryInput>(request);
 
-  const purchaseOrders = await listPurchaseOrders(organizationId, query);
+  const purchaseOrders = await listPurchaseOrders(organizationId, shopLocationId, query);
 
   ok(response, purchaseOrders);
 }
@@ -87,12 +90,13 @@ export async function getPurchaseOrderHandler(
   response: Response,
 ): Promise<void> {
   const organizationId = requireOrganizationId(request);
+  const shopLocationId = requireAuthorizedShopLocation(request).id;
 
   const { purchaseOrderId } =
     requireValidatedParams<PurchaseOrderIdInput>(request);
 
   const purchaseOrder = await getPurchaseOrderById(
-    organizationId,
+    organizationId, shopLocationId,
     purchaseOrderId,
   );
 
@@ -106,6 +110,7 @@ export async function orderPurchaseOrderHandler(
   response: Response,
 ): Promise<void> {
   const organizationId = requireOrganizationId(request);
+  const shopLocationId = requireAuthorizedShopLocation(request).id;
 
   const { purchaseOrderId } =
     requireValidatedParams<PurchaseOrderIdInput>(request);
@@ -113,7 +118,7 @@ export async function orderPurchaseOrderHandler(
   const membershipId = getRequestContext().membership?.id ?? null;
 
   const purchaseOrder = await orderPurchaseOrder(
-    organizationId,
+    organizationId, shopLocationId,
     purchaseOrderId,
     membershipId,
   );
@@ -128,6 +133,7 @@ export async function receivePurchaseOrderHandler(
   response: Response,
 ): Promise<void> {
   const organizationId = requireOrganizationId(request);
+  const shopLocationId = requireAuthorizedShopLocation(request).id;
 
   const { purchaseOrderId } =
     requireValidatedParams<PurchaseOrderIdInput>(request);
@@ -137,7 +143,7 @@ export async function receivePurchaseOrderHandler(
   const membershipId = getRequestContext().membership?.id ?? null;
 
   const purchaseOrder = await receivePurchaseOrder(
-    organizationId,
+    organizationId, shopLocationId,
     purchaseOrderId,
     membershipId,
     input,
@@ -153,6 +159,7 @@ export async function updatePurchaseOrderHandler(
   response: Response,
 ): Promise<void> {
   const organizationId = requireOrganizationId(request);
+  const shopLocationId = requireAuthorizedShopLocation(request).id;
 
   const { purchaseOrderId } =
     requireValidatedParams<PurchaseOrderIdInput>(request);
@@ -160,7 +167,7 @@ export async function updatePurchaseOrderHandler(
   const input = requireValidatedBody<UpdatePurchaseOrderInput>(request);
 
   const purchaseOrder = await updatePurchaseOrder(
-    organizationId,
+    organizationId, shopLocationId,
     purchaseOrderId,
     input,
   );
@@ -175,6 +182,7 @@ export async function cancelPurchaseOrderHandler(
   response: Response,
 ): Promise<void> {
   const organizationId = requireOrganizationId(request);
+  const shopLocationId = requireAuthorizedShopLocation(request).id;
 
   const { purchaseOrderId } =
     requireValidatedParams<PurchaseOrderIdInput>(request);
@@ -184,7 +192,7 @@ export async function cancelPurchaseOrderHandler(
   const membershipId = getRequestContext().membership?.id ?? null;
 
   const purchaseOrder = await cancelPurchaseOrder(
-    organizationId,
+    organizationId, shopLocationId,
     purchaseOrderId,
     membershipId,
     input,

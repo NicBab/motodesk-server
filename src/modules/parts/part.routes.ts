@@ -1,3 +1,5 @@
+import { requireLocationAccess } from "../locations/location-access.middleware.js";
+import { requirePartLocationAccess, listOtherShopAvailabilityHandler } from "./part-location.middleware.js";
 import { Router } from "express";
 
 import { authenticateRequest } from "../auth/index.js";
@@ -46,6 +48,7 @@ router.post(
   authenticateRequest,
   initializeRequestContext,
   requireOrganizationAccess,
+  requireLocationAccess,
   validateBody(createPartSchema),
   createPartHandler,
 );
@@ -57,6 +60,7 @@ router.get(
   authenticateRequest,
   initializeRequestContext,
   requireOrganizationAccess,
+  requireLocationAccess,
   validateQuery(listPartsQuerySchema),
   listPartsHandler,
 );
@@ -65,6 +69,10 @@ router.get(
 
 router.get(
   "/order-demand",
+  authenticateRequest,
+  initializeRequestContext,
+  requireOrganizationAccess,
+  requireLocationAccess,
   validateQuery(listPartOrderDemandQuerySchema),
   listPartOrderDemandHandler,
 );
@@ -76,16 +84,29 @@ router.use(
   authenticateRequest,
   initializeRequestContext,
   requireOrganizationAccess,
+  requireLocationAccess,
+  requirePartLocationAccess,
   partInventoryRouter,
 );
 
 //************************************************************** */
 
 router.get(
+  "/:partId/availability",
+  authenticateRequest,
+  initializeRequestContext,
+  requireOrganizationAccess,
+  requireLocationAccess,
+  validateParams(partIdSchema),
+  listOtherShopAvailabilityHandler,
+);
+
+router.get(
   "/:partId",
   authenticateRequest,
   initializeRequestContext,
   requireOrganizationAccess,
+  requireLocationAccess,
   validateParams(partIdSchema),
   getPartHandler,
 );
@@ -97,6 +118,7 @@ router.patch(
   authenticateRequest,
   initializeRequestContext,
   requireOrganizationAccess,
+  requireLocationAccess,
   validateParams(partIdSchema),
   validateBody(updatePartSchema),
   updatePartHandler,
@@ -109,6 +131,7 @@ router.post(
   authenticateRequest,
   initializeRequestContext,
   requireOrganizationAccess,
+  requireLocationAccess,
   validateParams(partIdSchema),
   archivePartHandler,
 );

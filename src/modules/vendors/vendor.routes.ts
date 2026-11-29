@@ -1,3 +1,4 @@
+import { requireLocationAccess } from "../locations/location-access.middleware.js";
 import { Router } from "express";
 
 import { authenticateRequest } from "../auth/index.js";
@@ -41,6 +42,7 @@ router.post(
   authenticateRequest,
   initializeRequestContext,
   requireOrganizationAccess,
+  requireLocationAccess,
   validateBody(createVendorSchema),
   createVendorHandler,
 );
@@ -52,6 +54,7 @@ router.get(
   authenticateRequest,
   initializeRequestContext,
   requireOrganizationAccess,
+  requireLocationAccess,
   validateQuery(listVendorsQuerySchema),
   listVendorsHandler,
 );
@@ -63,6 +66,7 @@ router.get(
   authenticateRequest,
   initializeRequestContext,
   requireOrganizationAccess,
+  requireLocationAccess,
   validateParams(vendorIdSchema),
   getVendorHandler,
 );
@@ -74,6 +78,7 @@ router.patch(
   authenticateRequest,
   initializeRequestContext,
   requireOrganizationAccess,
+  requireLocationAccess,
   validateParams(vendorIdSchema),
   validateBody(updateVendorSchema),
   updateVendorHandler,
@@ -86,6 +91,7 @@ router.post(
   authenticateRequest,
   initializeRequestContext,
   requireOrganizationAccess,
+  requireLocationAccess,
   validateParams(vendorIdSchema),
   archiveVendorHandler,
 );
@@ -97,6 +103,7 @@ router.post(
   authenticateRequest,
   initializeRequestContext,
   requireOrganizationAccess,
+  requireLocationAccess,
   validateParams(vendorIdSchema),
   restoreVendorHandler,
 );

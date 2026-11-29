@@ -1,3 +1,4 @@
+import { requireAuthorizedShopLocation } from "../locations/location-access.middleware.js";
 import type { Response } from "express";
 
 import { ok } from "../../platform/http/api-response.js";
@@ -20,7 +21,7 @@ export async function listPartOrderDemandHandler(
 
   const query = requireValidatedQuery<ListPartOrderDemandQueryInput>(request);
 
-  const demand = await listPartOrderDemand(organizationId, query);
+  const demand = await listPartOrderDemand(organizationId, requireAuthorizedShopLocation(request).id, query);
 
   ok(response, demand);
 }

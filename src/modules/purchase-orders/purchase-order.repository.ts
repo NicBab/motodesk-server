@@ -1,3 +1,4 @@
+import { AppError } from "../../platform/errors/app-error.js";
 import { prisma } from "../../config/prisma.js";
 
 import type {
@@ -72,6 +73,7 @@ const purchaseOrderInclude = {
 
 export async function createPurchaseOrderRecord(
   organizationId: string,
+  shopLocationId: string,
   input: CreatePurchaseOrderInput,
   lines: PurchaseOrderLineSnapshot[],
 ) {
@@ -98,6 +100,7 @@ export async function createPurchaseOrderRecord(
     return transaction.purchaseOrder.create({
       data: {
         organizationId,
+        shopLocationId,
 
         vendorId: input.vendorId,
 
@@ -144,12 +147,14 @@ export async function createPurchaseOrderRecord(
 export async function findPurchaseOrderById(
   organizationId: string,
   purchaseOrderId: string,
+  shopLocationId?: string,
 ) {
   return prisma.purchaseOrder.findFirst({
     where: {
       id: purchaseOrderId,
 
       organizationId,
+      ...(shopLocationId !== undefined ? { shopLocationId } : {}),
     },
 
     include: purchaseOrderInclude,
@@ -160,11 +165,13 @@ export async function findPurchaseOrderById(
 
 export async function findPurchaseOrdersByOrganization(
   organizationId: string,
+  shopLocationId: string,
   query: ListPurchaseOrdersQueryInput,
 ) {
   return prisma.purchaseOrder.findMany({
     where: {
       organizationId,
+        shopLocationId,
 
       ...(query.vendorId !== undefined
         ? {
@@ -253,6 +260,7 @@ export async function findPurchaseOrdersByOrganization(
 
 export async function orderPurchaseOrderRecord(
   organizationId: string,
+  shopLocationId: string,
   purchaseOrderId: string,
   createdByMembershipId: string | null,
 ) {
@@ -262,6 +270,7 @@ export async function orderPurchaseOrderRecord(
         id: purchaseOrderId,
 
         organizationId,
+        shopLocationId,
       },
 
       include: {
@@ -272,6 +281,15 @@ export async function orderPurchaseOrderRecord(
     if (!purchaseOrder) {
       return null;
     }
+    for (const line of purchaseOrder.lines) {
+      if (line.partId && !(await transaction.part.findFirst({ where: { id: line.partId, organizationId, shopLocationId }, select: { id: true } }))) {
+        throw new AppError(409, "Purchase order contains a part from another shop.", { code: "PURCHASE_ORDER_LOCATION_CONFLICT" });
+      }
+      if (line.repairOrderPartLineId && !(await transaction.repairOrderPartLine.findFirst({ where: { id: line.repairOrderPartLineId, repairOrder: { organizationId, shopLocationId } }, select: { id: true } }))) {
+        throw new AppError(409, "Purchase order contains a repair order line from another shop.", { code: "PURCHASE_ORDER_LOCATION_CONFLICT" });
+      }
+    }
+
 
     if (purchaseOrder.status !== "DRAFT") {
       return {
@@ -389,6 +407,7 @@ class PurchaseOrderReceiptTransactionError extends Error {
 
 export async function receivePurchaseOrderRecord(
   organizationId: string,
+  shopLocationId: string,
   purchaseOrderId: string,
   input: ReceivePurchaseOrderInput,
   receivedByMembershipId: string | null,
@@ -400,6 +419,7 @@ export async function receivePurchaseOrderRecord(
           id: purchaseOrderId,
 
           organizationId,
+        shopLocationId,
         },
 
         include: {
@@ -410,6 +430,15 @@ export async function receivePurchaseOrderRecord(
       if (!purchaseOrder) {
         return null;
       }
+    for (const line of purchaseOrder.lines) {
+      if (line.partId && !(await transaction.part.findFirst({ where: { id: line.partId, organizationId, shopLocationId }, select: { id: true } }))) {
+        throw new AppError(409, "Purchase order contains a part from another shop.", { code: "PURCHASE_ORDER_LOCATION_CONFLICT" });
+      }
+      if (line.repairOrderPartLineId && !(await transaction.repairOrderPartLine.findFirst({ where: { id: line.repairOrderPartLineId, repairOrder: { organizationId, shopLocationId } }, select: { id: true } }))) {
+        throw new AppError(409, "Purchase order contains a repair order line from another shop.", { code: "PURCHASE_ORDER_LOCATION_CONFLICT" });
+      }
+    }
+
 
       const lineMap = new Map(
         purchaseOrder.lines.map((line) => [line.id, line]),
@@ -705,6 +734,7 @@ export async function receivePurchaseOrderRecord(
 
 export async function receivePurchaseOrderLineRecord(
   organizationId: string,
+  shopLocationId: string,
   purchaseOrderId: string,
   input: ReceivePurchaseOrderLineInput,
   createdByMembershipId: string | null,
@@ -715,6 +745,7 @@ export async function receivePurchaseOrderLineRecord(
         id: purchaseOrderId,
 
         organizationId,
+        shopLocationId,
       },
 
       include: {
@@ -725,6 +756,15 @@ export async function receivePurchaseOrderLineRecord(
     if (!purchaseOrder) {
       return null;
     }
+    for (const line of purchaseOrder.lines) {
+      if (line.partId && !(await transaction.part.findFirst({ where: { id: line.partId, organizationId, shopLocationId }, select: { id: true } }))) {
+        throw new AppError(409, "Purchase order contains a part from another shop.", { code: "PURCHASE_ORDER_LOCATION_CONFLICT" });
+      }
+      if (line.repairOrderPartLineId && !(await transaction.repairOrderPartLine.findFirst({ where: { id: line.repairOrderPartLineId, repairOrder: { organizationId, shopLocationId } }, select: { id: true } }))) {
+        throw new AppError(409, "Purchase order contains a repair order line from another shop.", { code: "PURCHASE_ORDER_LOCATION_CONFLICT" });
+      }
+    }
+
 
     const line = purchaseOrder.lines.find(
       (item) => item.id === input.purchaseOrderLineId,
@@ -931,6 +971,7 @@ export async function receivePurchaseOrderLineRecord(
 
 export async function cancelPurchaseOrderRecord(
   organizationId: string,
+  shopLocationId: string,
   purchaseOrderId: string,
   createdByMembershipId: string | null,
   notes?: string,
@@ -941,6 +982,7 @@ export async function cancelPurchaseOrderRecord(
         id: purchaseOrderId,
 
         organizationId,
+        shopLocationId,
       },
 
       include: {
@@ -951,6 +993,15 @@ export async function cancelPurchaseOrderRecord(
     if (!purchaseOrder) {
       return null;
     }
+    for (const line of purchaseOrder.lines) {
+      if (line.partId && !(await transaction.part.findFirst({ where: { id: line.partId, organizationId, shopLocationId }, select: { id: true } }))) {
+        throw new AppError(409, "Purchase order contains a part from another shop.", { code: "PURCHASE_ORDER_LOCATION_CONFLICT" });
+      }
+      if (line.repairOrderPartLineId && !(await transaction.repairOrderPartLine.findFirst({ where: { id: line.repairOrderPartLineId, repairOrder: { organizationId, shopLocationId } }, select: { id: true } }))) {
+        throw new AppError(409, "Purchase order contains a repair order line from another shop.", { code: "PURCHASE_ORDER_LOCATION_CONFLICT" });
+      }
+    }
+
 
     if (
       purchaseOrder.status !== "ORDERED" &&
@@ -1090,6 +1141,7 @@ export async function cancelPurchaseOrderRecord(
 
 export async function updatePurchaseOrderRecord(
   organizationId: string,
+  shopLocationId: string,
   purchaseOrderId: string,
   input: UpdatePurchaseOrderInput,
   lines?: PurchaseOrderLineSnapshot[],
@@ -1100,6 +1152,7 @@ export async function updatePurchaseOrderRecord(
         id: purchaseOrderId,
 
         organizationId,
+        shopLocationId,
 
         status: "DRAFT",
       },
@@ -1184,6 +1237,7 @@ export async function updatePurchaseOrderRecord(
         id: purchaseOrderId,
 
         organizationId,
+        shopLocationId,
       },
 
       include: purchaseOrderInclude,

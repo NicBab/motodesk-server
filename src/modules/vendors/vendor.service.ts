@@ -19,10 +19,10 @@ import type {
 //************************************************************** */
 
 export async function createVendor(
-  organizationId: string,
+  organizationId: string, shopLocationId: string,
   input: CreateVendorInput,
 ) {
-  const existingVendor = await findVendorByName(organizationId, input.name);
+  const existingVendor = await findVendorByName(organizationId, shopLocationId, input.name);
 
   if (existingVendor) {
     throw new AppError(409, "A vendor with this name already exists.", {
@@ -30,13 +30,13 @@ export async function createVendor(
     });
   }
 
-  return createVendorRecord(organizationId, input);
+  return createVendorRecord(organizationId, shopLocationId, input);
 }
 
 //************************************************************** */
 
-export async function getVendorById(organizationId: string, vendorId: string) {
-  const vendor = await findVendorById(organizationId, vendorId);
+export async function getVendorById(organizationId: string, shopLocationId: string, vendorId: string) {
+  const vendor = await findVendorById(organizationId, vendorId, shopLocationId);
 
   if (!vendor) {
     throw new AppError(404, "Vendor not found.", {
@@ -50,20 +50,20 @@ export async function getVendorById(organizationId: string, vendorId: string) {
 //************************************************************** */
 
 export async function listVendors(
-  organizationId: string,
+  organizationId: string, shopLocationId: string,
   query: ListVendorsQueryInput,
 ) {
-  return findVendorsByOrganization(organizationId, query);
+  return findVendorsByOrganization(organizationId, shopLocationId, query);
 }
 
 //************************************************************** */
 
 export async function updateVendor(
-  organizationId: string,
+  organizationId: string, shopLocationId: string,
   vendorId: string,
   input: UpdateVendorInput,
 ) {
-  const existingVendor = await findVendorById(organizationId, vendorId);
+  const existingVendor = await findVendorById(organizationId, vendorId, shopLocationId);
 
   if (!existingVendor) {
     throw new AppError(404, "Vendor not found.", {
@@ -72,7 +72,7 @@ export async function updateVendor(
   }
 
   if (input.name !== undefined && input.name !== existingVendor.name) {
-    const duplicateVendor = await findVendorByName(organizationId, input.name);
+    const duplicateVendor = await findVendorByName(organizationId, shopLocationId, input.name);
 
     if (duplicateVendor) {
       throw new AppError(409, "A vendor with this name already exists.", {
@@ -81,15 +81,15 @@ export async function updateVendor(
     }
   }
 
-  await updateVendorRecord(organizationId, vendorId, input);
+  await updateVendorRecord(organizationId, shopLocationId, vendorId, input);
 
-  return getVendorById(organizationId, vendorId);
+  return getVendorById(organizationId, shopLocationId, vendorId);
 }
 
 //************************************************************** */
 
-export async function archiveVendor(organizationId: string, vendorId: string) {
-  const existingVendor = await findVendorById(organizationId, vendorId);
+export async function archiveVendor(organizationId: string, shopLocationId: string, vendorId: string) {
+  const existingVendor = await findVendorById(organizationId, vendorId, shopLocationId);
 
   if (!existingVendor) {
     throw new AppError(404, "Vendor not found.", {
@@ -103,15 +103,15 @@ export async function archiveVendor(organizationId: string, vendorId: string) {
     });
   }
 
-  await archiveVendorRecord(organizationId, vendorId);
+  await archiveVendorRecord(organizationId, shopLocationId, vendorId);
 
-  return getVendorById(organizationId, vendorId);
+  return getVendorById(organizationId, shopLocationId, vendorId);
 }
 
 //************************************************************** */
 
-export async function restoreVendor(organizationId: string, vendorId: string) {
-  const existingVendor = await findVendorById(organizationId, vendorId);
+export async function restoreVendor(organizationId: string, shopLocationId: string, vendorId: string) {
+  const existingVendor = await findVendorById(organizationId, vendorId, shopLocationId);
 
   if (!existingVendor) {
     throw new AppError(404, "Vendor not found.", {
@@ -125,7 +125,7 @@ export async function restoreVendor(organizationId: string, vendorId: string) {
     });
   }
 
-  await restoreVendorRecord(organizationId, vendorId);
+  await restoreVendorRecord(organizationId, shopLocationId, vendorId);
 
-  return getVendorById(organizationId, vendorId);
+  return getVendorById(organizationId, shopLocationId, vendorId);
 }

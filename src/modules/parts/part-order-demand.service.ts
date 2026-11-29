@@ -54,9 +54,10 @@ export type PartOrderDemandItem = {
 
 export async function listPartOrderDemand(
   organizationId: string,
+  shopLocationId: string,
   query: ListPartOrderDemandQueryInput,
 ): Promise<PartOrderDemandItem[]> {
-  const lines = await findPartOrderDemand(organizationId, query);
+  const lines = await findPartOrderDemand(organizationId, shopLocationId, query);
 
   return lines
     .map((line) => {

@@ -6,12 +6,14 @@ import type { ListPartOrderDemandQueryInput } from "./part-order-demand.schemas.
 
 export async function findPartOrderDemand(
   organizationId: string,
+  shopLocationId: string,
   query: ListPartOrderDemandQueryInput,
 ) {
   return prisma.repairOrderPartLine.findMany({
     where: {
       repairOrder: {
         organizationId,
+        shopLocationId,
 
         isActive: true,
       },

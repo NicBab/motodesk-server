@@ -1,3 +1,4 @@
+import { requireAuthorizedShopLocation } from "../locations/location-access.middleware.js";
 import type { Response } from "express";
 
 import { AppError } from "../../platform/errors/app-error.js";
@@ -52,10 +53,11 @@ export async function createVendorHandler(
   response: Response,
 ): Promise<void> {
   const organizationId = requireOrganizationId(request);
+  const shopLocationId = requireAuthorizedShopLocation(request).id;
 
   const input = requireValidatedBody<CreateVendorInput>(request);
 
-  const vendor = await createVendor(organizationId, input);
+  const vendor = await createVendor(organizationId, shopLocationId, input);
 
   created(response, vendor);
 }
@@ -67,10 +69,11 @@ export async function listVendorsHandler(
   response: Response,
 ): Promise<void> {
   const organizationId = requireOrganizationId(request);
+  const shopLocationId = requireAuthorizedShopLocation(request).id;
 
   const query = requireValidatedQuery<ListVendorsQueryInput>(request);
 
-  const vendors = await listVendors(organizationId, query);
+  const vendors = await listVendors(organizationId, shopLocationId, query);
 
   ok(response, vendors);
 }
@@ -82,10 +85,11 @@ export async function getVendorHandler(
   response: Response,
 ): Promise<void> {
   const organizationId = requireOrganizationId(request);
+  const shopLocationId = requireAuthorizedShopLocation(request).id;
 
   const { vendorId } = requireValidatedParams<VendorIdInput>(request);
 
-  const vendor = await getVendorById(organizationId, vendorId);
+  const vendor = await getVendorById(organizationId, shopLocationId, vendorId);
 
   ok(response, vendor);
 }
@@ -97,12 +101,13 @@ export async function updateVendorHandler(
   response: Response,
 ): Promise<void> {
   const organizationId = requireOrganizationId(request);
+  const shopLocationId = requireAuthorizedShopLocation(request).id;
 
   const { vendorId } = requireValidatedParams<VendorIdInput>(request);
 
   const input = requireValidatedBody<UpdateVendorInput>(request);
 
-  const vendor = await updateVendor(organizationId, vendorId, input);
+  const vendor = await updateVendor(organizationId, shopLocationId, vendorId, input);
 
   ok(response, vendor);
 }
@@ -114,10 +119,11 @@ export async function archiveVendorHandler(
   response: Response,
 ): Promise<void> {
   const organizationId = requireOrganizationId(request);
+  const shopLocationId = requireAuthorizedShopLocation(request).id;
 
   const { vendorId } = requireValidatedParams<VendorIdInput>(request);
 
-  const vendor = await archiveVendor(organizationId, vendorId);
+  const vendor = await archiveVendor(organizationId, shopLocationId, vendorId);
 
   ok(response, vendor);
 }
@@ -129,10 +135,11 @@ export async function restoreVendorHandler(
   response: Response,
 ): Promise<void> {
   const organizationId = requireOrganizationId(request);
+  const shopLocationId = requireAuthorizedShopLocation(request).id;
 
   const { vendorId } = requireValidatedParams<VendorIdInput>(request);
 
-  const vendor = await restoreVendor(organizationId, vendorId);
+  const vendor = await restoreVendor(organizationId, shopLocationId, vendorId);
 
   ok(response, vendor);
 }

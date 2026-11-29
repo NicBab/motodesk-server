@@ -10,6 +10,7 @@ import type {
 
 export async function createPartRecord(
   organizationId: string,
+  shopLocationId: string,
   input: CreatePartInput,
   createdByMembershipId: string | null,
 ) {
@@ -17,6 +18,7 @@ export async function createPartRecord(
     const part = await transaction.part.create({
       data: {
         organizationId,
+        shopLocationId,
 
         partNumber: input.partNumber,
 
@@ -77,11 +79,12 @@ export async function createPartRecord(
 
 //************************************************************** */
 
-export async function findPartById(organizationId: string, partId: string) {
+export async function findPartById(organizationId: string, partId: string, shopLocationId?: string) {
   return prisma.part.findFirst({
     where: {
       id: partId,
       organizationId,
+      shopLocationId,
     },
   });
 }
@@ -90,11 +93,13 @@ export async function findPartById(organizationId: string, partId: string) {
 
 export async function findPartByPartNumber(
   organizationId: string,
+  shopLocationId: string,
   partNumber: string,
 ) {
   return prisma.part.findFirst({
     where: {
       organizationId,
+      shopLocationId,
       partNumber,
     },
   });
@@ -104,11 +109,13 @@ export async function findPartByPartNumber(
 
 export async function findPartsByOrganization(
   organizationId: string,
+  shopLocationId: string,
   query: ListPartsQueryInput,
 ) {
   return prisma.part.findMany({
     where: {
       organizationId,
+      shopLocationId,
 
       ...(query.brand !== undefined
         ? {
@@ -196,6 +203,7 @@ export async function findPartsByOrganization(
 
 export async function updatePartRecord(
   organizationId: string,
+  shopLocationId: string,
   partId: string,
   input: UpdatePartInput,
 ) {
@@ -203,6 +211,7 @@ export async function updatePartRecord(
     where: {
       id: partId,
       organizationId,
+      shopLocationId,
     },
 
     data: {
@@ -273,12 +282,14 @@ export async function updatePartRecord(
 
 export async function archivePartRecord(
   organizationId: string,
+  shopLocationId: string,
   partId: string,
 ) {
   return prisma.part.updateMany({
     where: {
       id: partId,
       organizationId,
+      shopLocationId,
       isActive: true,
     },
 

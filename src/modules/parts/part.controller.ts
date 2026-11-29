@@ -1,3 +1,4 @@
+import { requireAuthorizedShopLocation } from "../locations/location-access.middleware.js";
 import type {
   Response,
 } from "express";
@@ -95,6 +96,7 @@ export async function createPartHandler(
   const part =
     await createPart(
       organizationId,
+      requireAuthorizedShopLocation(request).id,
       membershipId,
       input,
     );
@@ -122,6 +124,7 @@ export async function listPartsHandler(
   const parts =
     await listParts(
       organizationId,
+      requireAuthorizedShopLocation(request).id,
       query,
     );
 
@@ -150,6 +153,7 @@ export async function getPartHandler(
   const part =
     await getPartById(
       organizationId,
+      requireAuthorizedShopLocation(request).id,
       partId,
     );
 
@@ -183,6 +187,7 @@ export async function updatePartHandler(
   const part =
     await updatePart(
       organizationId,
+      requireAuthorizedShopLocation(request).id,
       partId,
       input,
     );
@@ -212,6 +217,7 @@ export async function archivePartHandler(
   const part =
     await archivePart(
       organizationId,
+      requireAuthorizedShopLocation(request).id,
       partId,
     );
 

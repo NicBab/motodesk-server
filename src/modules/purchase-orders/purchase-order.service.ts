@@ -1,10 +1,11 @@
+import { prisma } from "../../config/prisma.js";
 import { AppError } from "../../platform/errors/app-error.js";
 
-import { findPartById } from "../parts/part.repository.js";
 
-import { findRepairOrderPartLineByIdOnly } from "../repair-orders/repair-order-part.repository.js";
 
-import { findVendorById } from "../vendors/vendor.repository.js";
+
+
+
 
 import {
   createPurchaseOrderRecord,
@@ -31,8 +32,8 @@ import { evaluateRepairOrderReadiness } from "../repair-orders/repair-order.serv
 
 //************************************************************** */
 
-async function requireActiveVendor(organizationId: string, vendorId: string) {
-  const vendor = await findVendorById(organizationId, vendorId);
+async function requireActiveVendor(organizationId: string, shopLocationId: string, vendorId: string) {
+  const vendor = await prisma.vendor.findFirst({ where: { organizationId, shopLocationId, id: vendorId } });
 
   if (!vendor) {
     throw new AppError(
@@ -56,7 +57,7 @@ async function requireActiveVendor(organizationId: string, vendorId: string) {
 //************************************************************** */
 
 async function buildLineSnapshots(
-  organizationId: string,
+  organizationId: string, shopLocationId: string,
   lines: PurchaseOrderLineInput[],
 ): Promise<PurchaseOrderLineSnapshot[]> {
   const snapshots: PurchaseOrderLineSnapshot[] = [];
@@ -64,10 +65,7 @@ async function buildLineSnapshots(
   for (const line of lines) {
     if (!line.partId) {
       if (line.repairOrderPartLineId !== undefined) {
-        const repairOrderPartLine = await findRepairOrderPartLineByIdOnly(
-          organizationId,
-          line.repairOrderPartLineId,
-        );
+        const repairOrderPartLine = await prisma.repairOrderPartLine.findFirst({ where: { id: line.repairOrderPartLineId, repairOrder: { organizationId, shopLocationId } } });
 
         if (!repairOrderPartLine) {
           throw new AppError(
@@ -100,7 +98,7 @@ async function buildLineSnapshots(
       continue;
     }
 
-    const part = await findPartById(organizationId, line.partId);
+    const part = await prisma.part.findFirst({ where: { organizationId, shopLocationId, id: line.partId } });
 
     if (!part) {
       throw new AppError(
@@ -119,10 +117,7 @@ async function buildLineSnapshots(
     }
 
     if (line.repairOrderPartLineId !== undefined) {
-      const repairOrderPartLine = await findRepairOrderPartLineByIdOnly(
-        organizationId,
-        line.repairOrderPartLineId,
-      );
+      const repairOrderPartLine = await prisma.repairOrderPartLine.findFirst({ where: { id: line.repairOrderPartLineId, repairOrder: { organizationId, shopLocationId } } });
 
       if (!repairOrderPartLine) {
         throw new AppError(
@@ -168,25 +163,26 @@ async function buildLineSnapshots(
 //************************************************************** */
 
 export async function createPurchaseOrder(
-  organizationId: string,
+  organizationId: string, shopLocationId: string,
   input: CreatePurchaseOrderInput,
 ) {
-  await requireActiveVendor(organizationId, input.vendorId);
+  await requireActiveVendor(organizationId, shopLocationId, input.vendorId);
 
-  const lines = await buildLineSnapshots(organizationId, input.lines);
+  const lines = await buildLineSnapshots(organizationId, shopLocationId, input.lines);
 
-  return createPurchaseOrderRecord(organizationId, input, lines);
+  return createPurchaseOrderRecord(organizationId, shopLocationId, input, lines);
 }
 
 //************************************************************** */
 
 export async function getPurchaseOrderById(
-  organizationId: string,
+  organizationId: string, shopLocationId: string,
   purchaseOrderId: string,
 ) {
   const purchaseOrder = await findPurchaseOrderById(
     organizationId,
     purchaseOrderId,
+    shopLocationId,
   );
 
   if (!purchaseOrder) {
@@ -201,21 +197,21 @@ export async function getPurchaseOrderById(
 //************************************************************** */
 
 export async function listPurchaseOrders(
-  organizationId: string,
+  organizationId: string, shopLocationId: string,
   query: ListPurchaseOrdersQueryInput,
 ) {
-  return findPurchaseOrdersByOrganization(organizationId, query);
+  return findPurchaseOrdersByOrganization(organizationId, shopLocationId, query);
 }
 
 //************************************************************** */
 
 export async function orderPurchaseOrder(
-  organizationId: string,
+  organizationId: string, shopLocationId: string,
   purchaseOrderId: string,
   membershipId: string | null,
 ) {
   const purchaseOrder = await getPurchaseOrderById(
-    organizationId,
+    organizationId, shopLocationId,
     purchaseOrderId,
   );
 
@@ -236,7 +232,7 @@ export async function orderPurchaseOrder(
   }
 
   const result = await orderPurchaseOrderRecord(
-    organizationId,
+    organizationId, shopLocationId,
     purchaseOrderId,
     membershipId,
   );
@@ -259,13 +255,13 @@ export async function orderPurchaseOrder(
 //************************************************************** */
 
 export async function receivePurchaseOrder(
-  organizationId: string,
+  organizationId: string, shopLocationId: string,
   purchaseOrderId: string,
   membershipId: string | null,
   input: ReceivePurchaseOrderInput,
 ) {
   const purchaseOrder = await getPurchaseOrderById(
-    organizationId,
+    organizationId, shopLocationId,
     purchaseOrderId,
   );
 
@@ -283,7 +279,7 @@ export async function receivePurchaseOrder(
   }
 
   const result = await receivePurchaseOrderRecord(
-    organizationId,
+    organizationId, shopLocationId,
     purchaseOrderId,
     input,
     membershipId,
@@ -341,13 +337,13 @@ export async function receivePurchaseOrder(
 //************************************************************** */
 
 export async function cancelPurchaseOrder(
-  organizationId: string,
+  organizationId: string, shopLocationId: string,
   purchaseOrderId: string,
   membershipId: string | null,
   input: CancelPurchaseOrderInput,
 ) {
   const purchaseOrder = await getPurchaseOrderById(
-    organizationId,
+    organizationId, shopLocationId,
     purchaseOrderId,
   );
 
@@ -365,7 +361,7 @@ export async function cancelPurchaseOrder(
   }
 
   const result = await cancelPurchaseOrderRecord(
-    organizationId,
+    organizationId, shopLocationId,
     purchaseOrderId,
     membershipId,
     input.notes,
@@ -413,12 +409,12 @@ export async function cancelPurchaseOrder(
 //************************************************************** */
 
 export async function updatePurchaseOrder(
-  organizationId: string,
+  organizationId: string, shopLocationId: string,
   purchaseOrderId: string,
   input: UpdatePurchaseOrderInput,
 ) {
   const existingPurchaseOrder = await getPurchaseOrderById(
-    organizationId,
+    organizationId, shopLocationId,
     purchaseOrderId,
   );
 
@@ -429,16 +425,16 @@ export async function updatePurchaseOrder(
   }
 
   if (input.vendorId !== undefined) {
-    await requireActiveVendor(organizationId, input.vendorId);
+    await requireActiveVendor(organizationId, shopLocationId, input.vendorId);
   }
 
   const lines =
     input.lines !== undefined
-      ? await buildLineSnapshots(organizationId, input.lines)
+      ? await buildLineSnapshots(organizationId, shopLocationId, input.lines)
       : undefined;
 
   const updatedPurchaseOrder = await updatePurchaseOrderRecord(
-    organizationId,
+    organizationId, shopLocationId,
     purchaseOrderId,
     input,
     lines,
