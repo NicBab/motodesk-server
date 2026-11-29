@@ -1,3 +1,5 @@
+import { requireLocationAccess } from "../locations/location-access.middleware.js";
+import { requireRepairOrderLocationAccess } from "../repair-orders/repair-order-location-access.middleware.js";
 import { Router } from "express";
 import { z } from "zod";
 
@@ -43,7 +45,9 @@ router.post(
   authenticateRequest,
   initializeRequestContext,
   requireOrganizationAccess,
+  requireLocationAccess,
   validateParams(technicianAssignmentParamsSchema),
+  requireRepairOrderLocationAccess,
   validateBody(assignTechnicianSchema),
   assignTechnicianHandler,
 );
@@ -56,7 +60,9 @@ router.post(
   authenticateRequest,
   initializeRequestContext,
   requireOrganizationAccess,
+  requireLocationAccess,
   validateParams(technicianAssignmentParamsSchema),
+  requireRepairOrderLocationAccess,
   validateBody(reassignTechnicianSchema),
   reassignTechnicianHandler,
 );
@@ -69,7 +75,9 @@ router.post(
   authenticateRequest,
   initializeRequestContext,
   requireOrganizationAccess,
+  requireLocationAccess,
   validateParams(technicianAssignmentParamsSchema),
+  requireRepairOrderLocationAccess,
   validateBody(removeTechnicianAssignmentSchema),
   removeTechnicianAssignmentHandler,
 );

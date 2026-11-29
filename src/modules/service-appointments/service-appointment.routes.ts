@@ -1,3 +1,5 @@
+import { requireLocationAccess } from "../locations/location-access.middleware.js";
+import { requireServiceAppointmentLocationAccess } from "./service-appointment-location-access.middleware.js";
 import { Router } from "express";
 
 import { authenticateRequest } from "../auth/index.js";
@@ -46,6 +48,7 @@ router.get(
   authenticateRequest,
   initializeRequestContext,
   requireOrganizationAccess,
+  requireLocationAccess,
   requirePermissions(Permissions.SCHEDULING_VIEW),
   validateQuery(listServiceAppointmentsQuerySchema),
   listServiceAppointmentsHandler,
@@ -58,8 +61,10 @@ router.get(
   authenticateRequest,
   initializeRequestContext,
   requireOrganizationAccess,
+  requireLocationAccess,
   requirePermissions(Permissions.SCHEDULING_VIEW),
   validateParams(serviceAppointmentIdSchema),
+  requireServiceAppointmentLocationAccess,
   getServiceAppointmentHandler,
 );
 
@@ -70,6 +75,7 @@ router.post(
   authenticateRequest,
   initializeRequestContext,
   requireOrganizationAccess,
+  requireLocationAccess,
   requirePermissions(Permissions.SCHEDULING_CREATE),
   validateBody(createServiceAppointmentSchema),
   createServiceAppointmentHandler,
@@ -82,8 +88,10 @@ router.post(
   authenticateRequest,
   initializeRequestContext,
   requireOrganizationAccess,
+  requireLocationAccess,
   requirePermissions(Permissions.SCHEDULING_UPDATE),
   validateParams(serviceAppointmentIdSchema),
+  requireServiceAppointmentLocationAccess,
   confirmServiceAppointmentHandler,
 );
 
@@ -94,8 +102,10 @@ router.post(
   authenticateRequest,
   initializeRequestContext,
   requireOrganizationAccess,
+  requireLocationAccess,
   requirePermissions(Permissions.SCHEDULING_UPDATE),
   validateParams(serviceAppointmentIdSchema),
+  requireServiceAppointmentLocationAccess,
   checkInServiceAppointmentHandler,
 );
 
@@ -106,8 +116,10 @@ router.post(
   authenticateRequest,
   initializeRequestContext,
   requireOrganizationAccess,
+  requireLocationAccess,
   requirePermissions(Permissions.SCHEDULING_DELETE),
   validateParams(serviceAppointmentIdSchema),
+  requireServiceAppointmentLocationAccess,
   validateBody(cancelServiceAppointmentSchema),
   cancelServiceAppointmentHandler,
 );
@@ -119,11 +131,13 @@ router.post(
   authenticateRequest,
   initializeRequestContext,
   requireOrganizationAccess,
+  requireLocationAccess,
   requirePermissions(
     Permissions.SCHEDULING_UPDATE,
     Permissions.REPAIR_ORDERS_CREATE,
   ),
   validateParams(serviceAppointmentIdSchema),
+  requireServiceAppointmentLocationAccess,
   convertServiceAppointmentToRepairOrderHandler,
 );
 

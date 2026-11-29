@@ -1,3 +1,4 @@
+import { requireAuthorizedShopLocation } from "../locations/location-access.middleware.js";
 import type {
   NextFunction,
   Request,
@@ -36,6 +37,7 @@ export async function getDashboardOverviewHandler(
     const dashboard =
       await getDashboardOverview(
         organizationId,
+        requireAuthorizedShopLocation(request).id,
       );
 
     response.status(

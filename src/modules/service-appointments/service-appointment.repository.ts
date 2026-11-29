@@ -56,6 +56,7 @@ const serviceAppointmentInclude = {
 
 export async function createServiceAppointmentRecord(
   organizationId: string,
+  shopLocationId: string,
   customerName: string,
   input: CreateServiceAppointmentInput,
 ) {
@@ -91,6 +92,7 @@ export async function createServiceAppointmentRecord(
       return transaction.serviceAppointment.create({
         data: {
           organizationId,
+          shopLocationId,
 
           appointmentNumber,
 
@@ -183,6 +185,7 @@ export async function findServiceAppointmentById(
 
 export async function findServiceAppointmentsByOrganization(
   organizationId: string,
+  shopLocationId: string,
   query: ListServiceAppointmentsQueryInput,
 ) {
   const numericSearch =
@@ -198,6 +201,7 @@ export async function findServiceAppointmentsByOrganization(
   return prisma.serviceAppointment.findMany({
     where: {
       organizationId,
+      shopLocationId,
 
       ...(query.status
         ? {
@@ -600,6 +604,7 @@ export async function convertServiceAppointmentToRepairOrderRecord(
         await transaction.repairOrder.create({
           data: {
             organizationId,
+            shopLocationId: appointment.shopLocationId,
 
             customerId:
               appointment.customerId,

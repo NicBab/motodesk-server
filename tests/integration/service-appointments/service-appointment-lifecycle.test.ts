@@ -1,3 +1,4 @@
+import { defaultShopLocationId } from "../helpers/service-bay-location.fixture.js";
 import assert from "node:assert/strict";
 
 import {
@@ -57,7 +58,7 @@ describe(
         const checkInResponse =
           await fixture.agent.post(
             `/api/v1/organizations/${fixture.organizationId}/scheduling/appointments/${appointment.id}/check-in`,
-          );
+          ).set("X-Shop-Location-Id", await defaultShopLocationId(fixture.organizationId));
 
         assert.equal(
           checkInResponse.status,
@@ -97,7 +98,7 @@ describe(
         const response =
           await fixture.agent.post(
             `/api/v1/organizations/${fixture.organizationId}/scheduling/appointments/${appointment.id}/check-in`,
-          );
+          ).set("X-Shop-Location-Id", await defaultShopLocationId(fixture.organizationId));
 
         assert.equal(
           response.status,
@@ -132,7 +133,7 @@ describe(
         const response =
           await fixture.agent.post(
             `/api/v1/organizations/${fixture.organizationId}/scheduling/appointments/${appointment.id}/confirm`,
-          );
+          ).set("X-Shop-Location-Id", await defaultShopLocationId(fixture.organizationId));
 
         assert.equal(
           response.status,

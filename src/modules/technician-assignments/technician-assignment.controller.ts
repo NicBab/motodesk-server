@@ -1,3 +1,4 @@
+import { requireAuthorizedShopLocation } from "../locations/location-access.middleware.js";
 import type { Response } from "express";
 
 import type { AuthenticatedRequest } from "../auth/index.js";
@@ -60,6 +61,7 @@ export async function assignTechnicianHandler(
     repairOrderId,
     assignedByMembershipId,
     input,
+    requireAuthorizedShopLocation(request).id,
   );
 
   ok(response, assignment);
@@ -97,6 +99,7 @@ export async function reassignTechnicianHandler(
       repairOrderId,
       assignedByMembershipId,
       input,
+      requireAuthorizedShopLocation(request).id,
     );
 
   ok(

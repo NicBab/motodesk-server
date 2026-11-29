@@ -1,3 +1,5 @@
+import { requireAuthorizedShopLocation } from "../locations/location-access.middleware.js";
+
 import type { Response } from "express";
 
 import { ok } from "../../platform/http/api-response.js";
@@ -62,7 +64,7 @@ export async function getScheduleBoardHandler(
 
   const query = requireValidatedQuery<ScheduleBoardQueryInput>(request);
 
-  const board = await getScheduleBoard(organizationId, query);
+  const board = await getScheduleBoard(organizationId, requireAuthorizedShopLocation(request).id, query);
 
   ok(response, board);
 }

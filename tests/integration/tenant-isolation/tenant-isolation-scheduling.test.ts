@@ -1,3 +1,4 @@
+import { defaultShopLocationId } from "../helpers/service-bay-location.fixture.js";
 import assert from "node:assert/strict";
 
 import { describe, it } from "node:test";
@@ -124,7 +125,7 @@ async function createSchedulingFixture(
   const repairOrderResponse = await agent
     .post(
       `/api/v1/organizations/${organizationId}/repair-orders`,
-    )
+    ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
     .send({
       customerId: customer.id,
 
@@ -148,7 +149,7 @@ async function createSchedulingFixture(
   const laborLineResponse = await agent
     .post(
       `/api/v1/organizations/${organizationId}/repair-orders/${repairOrderId}/labor-lines`,
-    )
+    ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
     .send({
       technicianMembershipId:
         membershipId,
@@ -176,7 +177,7 @@ async function createSchedulingFixture(
     await agent
       .post(
         `/api/v1/organizations/${organizationId}/repair-orders/${repairOrderId}/approval/request`,
-      )
+      ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
       .send({});
 
   assert.equal(
@@ -191,7 +192,7 @@ async function createSchedulingFixture(
     await agent
       .post(
         `/api/v1/organizations/${organizationId}/repair-orders/${repairOrderId}/approval/approve`,
-      )
+      ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
       .send({
         approvalMethod: "PHONE",
 
@@ -216,7 +217,7 @@ async function createSchedulingFixture(
     await agent
       .post(
         `/api/v1/organizations/${organizationId}/repair-orders/${repairOrderId}/parts-review/complete`,
-      )
+      ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
       .send({});
 
   assert.equal(
@@ -331,7 +332,7 @@ describe(
           await agent
             .post(
               `/api/v1/organizations/${organizationBId}/scheduling/repair-orders/${fixtureB.repairOrder.id}`,
-            )
+            ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationBId))
             .send({
               technicianEmployeeId:
                 fixtureB.technician.id,
@@ -421,7 +422,7 @@ describe(
           await agent
             .post(
               `/api/v1/organizations/${organizationAId}/scheduling/repair-orders/${fixtureB.repairOrder.id}`,
-            )
+            ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationAId))
             .send({
               technicianEmployeeId:
                 fixtureA.technician.id,
@@ -452,7 +453,7 @@ describe(
           await agent
             .post(
               `/api/v1/organizations/${organizationAId}/scheduling/repair-orders/${fixtureA.repairOrder.id}`,
-            )
+            ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationAId))
             .send({
               technicianEmployeeId:
                 fixtureB.technician.id,
@@ -484,7 +485,7 @@ describe(
           await agent
             .post(
               `/api/v1/organizations/${organizationAId}/scheduling/repair-orders/${fixtureA.repairOrder.id}`,
-            )
+            ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationAId))
             .send({
               technicianEmployeeId:
                 fixtureA.technician.id,
@@ -611,7 +612,7 @@ describe(
           await agent
             .get(
               `/api/v1/organizations/${organizationAId}/scheduling`,
-            )
+            ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationAId))
             .query({
               start:
                 "2026-10-05T00:00:00.000Z",

@@ -23,6 +23,7 @@ export async function assignTechnician(
   repairOrderId: string,
   assignedByMembershipId: string | null,
   input: AssignTechnicianInput,
+  shopLocationId: string,
 ) {
   const repairOrder = await getRepairOrderById(organizationId, repairOrderId);
 
@@ -35,6 +36,7 @@ export async function assignTechnician(
   const technicianMembership = await findTechnicianMembership(
     organizationId,
     input.technicianMembershipId,
+    shopLocationId,
   );
 
   if (!technicianMembership) {
@@ -79,6 +81,7 @@ export async function reassignTechnician(
   repairOrderId: string,
   assignedByMembershipId: string | null,
   input: ReassignTechnicianInput,
+  shopLocationId: string,
 ) {
   // Verify Repair Order
   await getRepairOrderById(organizationId, repairOrderId);
@@ -116,6 +119,7 @@ export async function reassignTechnician(
   const technicianMembership = await findTechnicianMembership(
     organizationId,
     input.technicianMembershipId,
+    shopLocationId,
   );
 
   if (!technicianMembership) {

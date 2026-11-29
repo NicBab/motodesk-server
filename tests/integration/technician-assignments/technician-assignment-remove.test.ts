@@ -1,3 +1,4 @@
+import { defaultShopLocationId } from "../helpers/service-bay-location.fixture.js";
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
@@ -44,7 +45,7 @@ describe("Technician assignment removal integration", () => {
     // Repair Order
 
     const repairOrderResponse = await agent
-      .post(`/api/v1/organizations/${organizationId}/repair-orders`)
+      .post(`/api/v1/organizations/${organizationId}/repair-orders`).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
       .send({
         customerId: customerResponse.body.data.id,
         vehicleId: vehicleResponse.body.data.id,
@@ -61,7 +62,7 @@ describe("Technician assignment removal integration", () => {
     const assignmentResponse = await agent
       .post(
         `/api/v1/organizations/${organizationId}/technician-assignments/repair-orders/${repairOrderId}`,
-      )
+      ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
       .send({
         technicianMembershipId: membershipId,
         notes: "Initial assignment.",
@@ -77,7 +78,7 @@ describe("Technician assignment removal integration", () => {
     const removeResponse = await agent
       .post(
         `/api/v1/organizations/${organizationId}/technician-assignments/repair-orders/${repairOrderId}/remove`,
-      )
+      ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
       .send({
         notes: "Technician removed from repair order.",
       });
@@ -100,7 +101,7 @@ describe("Technician assignment removal integration", () => {
 
     const updatedRepairOrderResponse = await agent.get(
       `/api/v1/organizations/${organizationId}/repair-orders/${repairOrderId}`,
-    );
+    ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId));
 
     assert.equal(updatedRepairOrderResponse.status, 200);
 
@@ -149,7 +150,7 @@ describe("Technician assignment removal integration", () => {
     // Repair Order
 
     const repairOrderResponse = await agent
-      .post(`/api/v1/organizations/${organizationId}/repair-orders`)
+      .post(`/api/v1/organizations/${organizationId}/repair-orders`).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
       .send({
         customerId: customerResponse.body.data.id,
         vehicleId: vehicleResponse.body.data.id,
@@ -163,7 +164,7 @@ describe("Technician assignment removal integration", () => {
     const removeResponse = await agent
       .post(
         `/api/v1/organizations/${organizationId}/technician-assignments/repair-orders/${repairOrderResponse.body.data.id}/remove`,
-      )
+      ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
       .send({
         notes: "Invalid removal attempt.",
       });

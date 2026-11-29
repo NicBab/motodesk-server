@@ -1,3 +1,4 @@
+import { defaultShopLocationId } from "../helpers/service-bay-location.fixture.js";
 import assert from "node:assert/strict";
 
 import { describe, it } from "node:test";
@@ -39,7 +40,7 @@ describe("Scheduling dispatch board integration", () => {
     const scheduledBoardResponse = await scheduledFixture.agent
       .get(
         `/api/v1/organizations/${scheduledFixture.organizationId}/scheduling`,
-      )
+      ).set("X-Shop-Location-Id", await defaultShopLocationId(scheduledFixture.organizationId))
       .query({
         start: "2026-09-03T00:00:00.000Z",
 
@@ -91,7 +92,7 @@ describe("Scheduling dispatch board integration", () => {
     const unscheduledBoardResponse = await unscheduledFixture.agent
       .get(
         `/api/v1/organizations/${unscheduledFixture.organizationId}/scheduling`,
-      )
+      ).set("X-Shop-Location-Id", await defaultShopLocationId(unscheduledFixture.organizationId))
       .query({
         start: "2026-09-03T00:00:00.000Z",
 
@@ -123,7 +124,7 @@ describe("Scheduling dispatch board integration", () => {
     const cancelResponse = await fixture.agent
       .post(
         `/api/v1/organizations/${fixture.organizationId}/scheduling/repair-orders/${fixture.repairOrder.id}/cancel`,
-      )
+      ).set("X-Shop-Location-Id", await defaultShopLocationId(fixture.organizationId))
       .send({
         notes: "Cancelled for board visibility test.",
       });
@@ -134,7 +135,7 @@ describe("Scheduling dispatch board integration", () => {
     // Board
 
     const boardResponse = await fixture.agent
-      .get(`/api/v1/organizations/${fixture.organizationId}/scheduling`)
+      .get(`/api/v1/organizations/${fixture.organizationId}/scheduling`).set("X-Shop-Location-Id", await defaultShopLocationId(fixture.organizationId))
       .query({
         start: "2026-09-03T00:00:00.000Z",
 

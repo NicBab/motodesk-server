@@ -1,3 +1,4 @@
+import { getRequestContext } from "../../platform/request/request.context.js";
 import type { Response } from "express";
 
 import { AppError } from "../../platform/errors/app-error.js";
@@ -36,6 +37,12 @@ export async function getReportOverviewHandler(
   response: Response,
 ): Promise<void> {
   const organizationId = requireOrganizationId(request);
+
+  if (getRequestContext().membership?.role !== "OWNER") {
+    throw new AppError(403, "Organization-wide reports require owner access.", {
+      code: "ORGANIZATION_REPORT_OWNER_REQUIRED",
+    });
+  }
 
   const query = requireValidatedQuery<ReportOverviewQueryInput>(request);
 

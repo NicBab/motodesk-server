@@ -1,3 +1,4 @@
+import { defaultShopLocationId } from "../helpers/service-bay-location.fixture.js";
 import assert from "node:assert/strict";
 
 import { randomUUID } from "node:crypto";
@@ -19,7 +20,7 @@ describe("Dashboard completed this month integration", () => {
 
     const baselineResponse = await agent.get(
       `/api/v1/organizations/${organizationId}/dashboard`,
-    );
+    ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId));
 
     assert.equal(baselineResponse.status, 200);
 
@@ -67,7 +68,7 @@ describe("Dashboard completed this month integration", () => {
     // Repair Order
 
     const repairOrderResponse = await agent
-      .post(`/api/v1/organizations/${organizationId}/repair-orders`)
+      .post(`/api/v1/organizations/${organizationId}/repair-orders`).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
       .send({
         customerId,
 
@@ -87,7 +88,7 @@ describe("Dashboard completed this month integration", () => {
       return agent
         .post(
           `/api/v1/organizations/${organizationId}/repair-orders/${repairOrderId}/status`,
-        )
+        ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
         .send({
           status,
 
@@ -129,7 +130,7 @@ describe("Dashboard completed this month integration", () => {
     const beginQcResponse = await agent
       .post(
         `/api/v1/organizations/${organizationId}/repair-orders/${repairOrderId}/quality-check/begin`,
-      )
+      ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
       .send({});
 
     assert.equal(beginQcResponse.status, 200);
@@ -140,7 +141,7 @@ describe("Dashboard completed this month integration", () => {
     const passQcResponse = await agent
       .post(
         `/api/v1/organizations/${organizationId}/repair-orders/${repairOrderId}/quality-check/pass`,
-      )
+      ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
       .send({});
 
     assert.equal(passQcResponse.status, 200);
@@ -153,7 +154,7 @@ describe("Dashboard completed this month integration", () => {
 
     const beforeCashierResponse = await agent.get(
       `/api/v1/organizations/${organizationId}/dashboard`,
-    );
+    ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId));
 
     assert.equal(beforeCashierResponse.status, 200);
 
@@ -168,7 +169,7 @@ describe("Dashboard completed this month integration", () => {
     const cashierResponse = await agent
       .post(
         `/api/v1/organizations/${organizationId}/repair-orders/${repairOrderId}/cashier`,
-      )
+      ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
       .send({
         paymentReference: `DASH-${suffix}`,
 
@@ -189,7 +190,7 @@ describe("Dashboard completed this month integration", () => {
     const pickupResponse = await agent
       .post(
         `/api/v1/organizations/${organizationId}/repair-orders/${repairOrderId}/pickup`,
-      )
+      ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
       .send({
         pickupRecipient: "Dashboard Customer",
 
@@ -207,7 +208,7 @@ describe("Dashboard completed this month integration", () => {
 
     const dashboardResponse = await agent.get(
       `/api/v1/organizations/${organizationId}/dashboard`,
-    );
+    ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId));
 
     assert.equal(dashboardResponse.status, 200);
 

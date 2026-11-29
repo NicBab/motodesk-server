@@ -1,3 +1,5 @@
+import { requireLocationAccess } from "../locations/location-access.middleware.js";
+import { requireRepairOrderLocationAccess } from "../repair-orders/repair-order-location-access.middleware.js";
 import { Router } from "express";
 
 import { z } from "zod";
@@ -52,6 +54,7 @@ router.get(
   authenticateRequest,
   initializeRequestContext,
   requireOrganizationAccess,
+  requireLocationAccess,
   requirePermissions(Permissions.SCHEDULING_VIEW),
   validateQuery(scheduleBoardQuerySchema),
   getScheduleBoardHandler,
@@ -65,8 +68,10 @@ router.post(
   authenticateRequest,
   initializeRequestContext,
   requireOrganizationAccess,
+  requireLocationAccess,
   requirePermissions(Permissions.SCHEDULING_CREATE),
   validateParams(scheduleRepairOrderParamsSchema),
+  requireRepairOrderLocationAccess,
   validateBody(scheduleRepairOrderSchema),
   scheduleRepairOrderHandler,
 );
@@ -79,8 +84,10 @@ router.post(
   authenticateRequest,
   initializeRequestContext,
   requireOrganizationAccess,
+  requireLocationAccess,
   requirePermissions(Permissions.SCHEDULING_UPDATE),
   validateParams(scheduleRepairOrderParamsSchema),
+  requireRepairOrderLocationAccess,
   validateBody(rescheduleRepairOrderSchema),
   rescheduleRepairOrderHandler,
 );
@@ -93,8 +100,10 @@ router.post(
   authenticateRequest,
   initializeRequestContext,
   requireOrganizationAccess,
+  requireLocationAccess,
   requirePermissions(Permissions.SCHEDULING_DELETE),
   validateParams(scheduleRepairOrderParamsSchema),
+  requireRepairOrderLocationAccess,
   validateBody(cancelScheduleSchema),
   cancelRepairOrderScheduleHandler,
 );

@@ -1,3 +1,4 @@
+import { defaultShopLocationId } from "../helpers/service-bay-location.fixture.js";
 import assert from "node:assert/strict";
 
 import { randomUUID } from "node:crypto";
@@ -76,7 +77,7 @@ async function createOperationalFixture(
   // Repair Order
 
   const repairOrderResponse = await agent
-    .post(`/api/v1/organizations/${organizationId}/repair-orders`)
+    .post(`/api/v1/organizations/${organizationId}/repair-orders`).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
     .send({
       customerId: customer.id,
 
@@ -226,7 +227,7 @@ describe("Reports and Dashboard tenant isolation integration", () => {
 
     const dashboardResponse = await agent.get(
       `/api/v1/organizations/${organizationAId}/dashboard`,
-    );
+    ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationAId));
 
     assert.equal(dashboardResponse.status, 200);
 

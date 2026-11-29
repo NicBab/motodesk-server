@@ -1,3 +1,4 @@
+import { requireLocationAccess } from "../locations/location-access.middleware.js";
 import {
   Router,
 } from "express";
@@ -43,6 +44,7 @@ router.get(
   requirePermissions(
     Permissions.REPORTS_VIEW,
   ),
+  requireLocationAccess,
   getDashboardOverviewHandler,
 );
 

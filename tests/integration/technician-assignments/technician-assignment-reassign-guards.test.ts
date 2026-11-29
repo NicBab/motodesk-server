@@ -1,3 +1,4 @@
+import { defaultShopLocationId } from "../helpers/service-bay-location.fixture.js";
 import assert from "node:assert/strict";
 import {
   describe,
@@ -35,7 +36,7 @@ async function createEligibleTechnician(
       },
     });
 
-  return prisma.membership.create({
+  const membership = await prisma.membership.create({
     data: {
       userId:
         user.id,
@@ -49,6 +50,10 @@ async function createEligibleTechnician(
         "ACTIVE",
     },
   });
+  await prisma.membershipLocation.create({
+    data: { organizationId, membershipId: membership.id, shopLocationId: await defaultShopLocationId(organizationId) },
+  });
+  return membership;
 }
 
 //************************************************************** */
@@ -125,7 +130,7 @@ async function createRepairOrderFixture() {
     await agent
       .post(
         `/api/v1/organizations/${organizationId}/repair-orders`,
-      )
+      ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
       .send({
         customerId:
           customerResponse.body.data.id,
@@ -175,7 +180,7 @@ describe(
           await agent
             .post(
               `/api/v1/organizations/${organizationId}/technician-assignments/repair-orders/${repairOrderId}/reassign`,
-            )
+            ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
             .send({
               technicianMembershipId:
                 technician.id,
@@ -216,7 +221,7 @@ describe(
           await agent
             .post(
               `/api/v1/organizations/${organizationId}/technician-assignments/repair-orders/${repairOrderId}`,
-            )
+            ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
             .send({
               technicianMembershipId:
                 membershipId,
@@ -237,7 +242,7 @@ describe(
           await agent
             .post(
               `/api/v1/organizations/${organizationId}/technician-assignments/repair-orders/${repairOrderId}/reassign`,
-            )
+            ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
             .send({
               technicianMembershipId:
                 membershipId,

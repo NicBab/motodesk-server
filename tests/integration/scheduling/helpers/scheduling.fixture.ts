@@ -1,3 +1,4 @@
+import { defaultShopLocationId } from "../../helpers/service-bay-location.fixture.js";
 import assert from "node:assert/strict";
 
 import {
@@ -132,7 +133,7 @@ const suffix =
     await agent
       .post(
         `/api/v1/organizations/${organizationId}/repair-orders`,
-      )
+      ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
       .send({
         customerId:
           customer.id,
@@ -159,7 +160,7 @@ const suffix =
     await agent
       .post(
         `/api/v1/organizations/${organizationId}/repair-orders/${repairOrder.id}/approval/request`,
-      )
+      ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
       .send({});
 
   assert.equal(
@@ -174,7 +175,7 @@ const suffix =
     await agent
       .post(
         `/api/v1/organizations/${organizationId}/repair-orders/${repairOrder.id}/approval/approve`,
-      )
+      ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
       .send({
         approvalMethod:
           "PHONE",
@@ -200,7 +201,7 @@ const suffix =
     await agent
       .post(
         `/api/v1/organizations/${organizationId}/repair-orders/${repairOrder.id}/parts-review/complete`,
-      )
+      ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
       .send({});
 
   assert.equal(
@@ -258,7 +259,7 @@ export async function scheduleFixtureRepairOrder(
     await fixture.agent
       .post(
         `/api/v1/organizations/${fixture.organizationId}/scheduling/repair-orders/${fixture.repairOrder.id}`,
-      )
+      ).set("X-Shop-Location-Id", await defaultShopLocationId(fixture.organizationId))
       .send({
         technicianEmployeeId:
           fixture.technician.id,

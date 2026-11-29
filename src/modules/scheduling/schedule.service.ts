@@ -87,14 +87,15 @@ async function assertLaborLineBelongsToRepairOrder(
 
 export async function getScheduleBoard(
   organizationId: string,
+  shopLocationId: string,
   query: ScheduleBoardQueryInput,
 ) {
   const [technicians, schedules, unscheduledRepairOrders] = await Promise.all([
     findSchedulableTechnicians(organizationId),
 
-    findSchedulesForRange(organizationId, query.start, query.end),
+    findSchedulesForRange(organizationId, shopLocationId, query.start, query.end),
 
-    findUnscheduledReadyToWorkRepairOrders(organizationId),
+    findUnscheduledReadyToWorkRepairOrders(organizationId, shopLocationId),
   ]);
 
   return {

@@ -1,3 +1,4 @@
+import { defaultShopLocationId } from "../helpers/service-bay-location.fixture.js";
 import assert from "node:assert/strict";
 
 import {
@@ -51,7 +52,7 @@ describe(
         const conversionResponse =
           await fixture.agent.post(
             `/api/v1/organizations/${fixture.organizationId}/scheduling/appointments/${appointment.id}/convert-to-repair-order`,
-          );
+          ).set("X-Shop-Location-Id", await defaultShopLocationId(fixture.organizationId));
 
         assert.equal(
           conversionResponse.status,
@@ -135,7 +136,7 @@ describe(
         const appointmentResponse =
           await fixture.agent.get(
             `/api/v1/organizations/${fixture.organizationId}/scheduling/appointments/${appointment.id}`,
-          );
+          ).set("X-Shop-Location-Id", await defaultShopLocationId(fixture.organizationId));
 
         assert.equal(
           appointmentResponse.status,
@@ -158,7 +159,7 @@ describe(
         const repairOrderResponse =
           await fixture.agent.get(
             `/api/v1/organizations/${fixture.organizationId}/repair-orders/${repairOrder.id}`,
-          );
+          ).set("X-Shop-Location-Id", await defaultShopLocationId(fixture.organizationId));
 
         assert.equal(
           repairOrderResponse.status,
@@ -210,7 +211,7 @@ describe(
         const response =
           await fixture.agent.post(
             `/api/v1/organizations/${fixture.organizationId}/scheduling/appointments/${appointment.id}/convert-to-repair-order`,
-          );
+          ).set("X-Shop-Location-Id", await defaultShopLocationId(fixture.organizationId));
 
         assert.equal(
           response.status,
@@ -236,7 +237,7 @@ describe(
           await fixture.agent
             .post(
               `/api/v1/organizations/${fixture.organizationId}/scheduling/appointments`,
-            )
+            ).set("X-Shop-Location-Id", await defaultShopLocationId(fixture.organizationId))
             .send({
               appointmentType:
                 "WALK_IN",
@@ -262,7 +263,7 @@ describe(
         const confirmResponse =
           await fixture.agent.post(
             `/api/v1/organizations/${fixture.organizationId}/scheduling/appointments/${appointment.id}/confirm`,
-          );
+          ).set("X-Shop-Location-Id", await defaultShopLocationId(fixture.organizationId));
 
         assert.equal(
           confirmResponse.status,
@@ -272,7 +273,7 @@ describe(
         const conversionResponse =
           await fixture.agent.post(
             `/api/v1/organizations/${fixture.organizationId}/scheduling/appointments/${appointment.id}/convert-to-repair-order`,
-          );
+          ).set("X-Shop-Location-Id", await defaultShopLocationId(fixture.organizationId));
 
         assert.equal(
           conversionResponse.status,
@@ -307,7 +308,7 @@ describe(
         const firstResponse =
           await fixture.agent.post(
             `/api/v1/organizations/${fixture.organizationId}/scheduling/appointments/${appointment.id}/convert-to-repair-order`,
-          );
+          ).set("X-Shop-Location-Id", await defaultShopLocationId(fixture.organizationId));
 
         assert.equal(
           firstResponse.status,
@@ -317,7 +318,7 @@ describe(
         const secondResponse =
           await fixture.agent.post(
             `/api/v1/organizations/${fixture.organizationId}/scheduling/appointments/${appointment.id}/convert-to-repair-order`,
-          );
+          ).set("X-Shop-Location-Id", await defaultShopLocationId(fixture.organizationId));
 
         assert.equal(
           secondResponse.status,

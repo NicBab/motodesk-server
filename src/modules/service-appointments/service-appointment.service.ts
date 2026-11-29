@@ -257,6 +257,7 @@ async function validateServiceAdvisor(
 
 export async function createServiceAppointment(
   organizationId: string,
+  shopLocationId: string,
   input: CreateServiceAppointmentInput,
 ) {
   const {
@@ -289,6 +290,7 @@ export async function createServiceAppointment(
 
   return createServiceAppointmentRecord(
     organizationId,
+    shopLocationId,
     customerName,
     input,
   );
@@ -326,10 +328,12 @@ export async function getServiceAppointmentById(
 
 export async function listServiceAppointments(
   organizationId: string,
+  shopLocationId: string,
   query: ListServiceAppointmentsQueryInput,
 ) {
   return findServiceAppointmentsByOrganization(
     organizationId,
+    shopLocationId,
     query,
   );
 }

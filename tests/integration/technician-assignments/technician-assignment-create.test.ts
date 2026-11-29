@@ -1,3 +1,4 @@
+import { defaultShopLocationId } from "../helpers/service-bay-location.fixture.js";
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
@@ -54,7 +55,7 @@ describe("Technician assignment creation integration", () => {
     // Repair Order
 
     const repairOrderResponse = await agent
-      .post(`/api/v1/organizations/${organizationId}/repair-orders`)
+      .post(`/api/v1/organizations/${organizationId}/repair-orders`).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
       .send({
         customerId,
         vehicleId,
@@ -72,7 +73,7 @@ describe("Technician assignment creation integration", () => {
     const assignmentResponse = await agent
       .post(
         `/api/v1/organizations/${organizationId}/technician-assignments/repair-orders/${repairOrderId}`,
-      )
+      ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
       .send({
         technicianMembershipId: membershipId,
 
@@ -97,7 +98,7 @@ describe("Technician assignment creation integration", () => {
 
     const updatedRepairOrderResponse = await agent.get(
       `/api/v1/organizations/${organizationId}/repair-orders/${repairOrderId}`,
-    );
+    ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId));
 
     assert.equal(updatedRepairOrderResponse.status, 200);
 
@@ -112,7 +113,7 @@ describe("Technician assignment creation integration", () => {
     const duplicateResponse = await agent
       .post(
         `/api/v1/organizations/${organizationId}/technician-assignments/repair-orders/${repairOrderId}`,
-      )
+      ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
       .send({
         technicianMembershipId: membershipId,
 

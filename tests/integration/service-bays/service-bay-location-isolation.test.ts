@@ -51,7 +51,7 @@ async function createRepairOrder(
   assert.equal(vehicleResponse.status, 201);
 
   const repairOrderResponse = await agent
-    .post(`/api/v1/organizations/${organizationId}/repair-orders`)
+    .post(`/api/v1/organizations/${organizationId}/repair-orders`).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
     .send({
       customerId,
       vehicleId: vehicleResponse.body.data.id,
@@ -80,26 +80,42 @@ async function createRepairOrder(
 //************************************************************** */
 // Create Location Scoped Service Bay
 
+
 async function createServiceBay(
   agent: AuthenticatedAgent,
   organizationId: string,
   shopLocationId: string,
   name: string,
 ) {
+  const uniqueName = `${name}-${randomUUID().slice(0, 8)}`;
+
   const response = await agent
     .post(`/api/v1/organizations/${organizationId}/service-bays`)
     .set("X-Shop-Location-Id", shopLocationId)
     .send({
-      name,
+      name: uniqueName,
       description: "Location isolation test bay.",
     });
 
-  assert.equal(response.status, 200);
-  assert.equal(response.body.data.organizationId, organizationId);
-  assert.equal(response.body.data.shopLocationId, shopLocationId);
+  assert.equal(
+    response.status,
+    200,
+    JSON.stringify(response.body),
+  );
+
+  assert.equal(
+    response.body.data.organizationId,
+    organizationId,
+  );
+
+  assert.equal(
+    response.body.data.shopLocationId,
+    shopLocationId,
+  );
 
   return response.body.data.id as string;
 }
+
 
 //************************************************************** */
 // Create Test Workspace

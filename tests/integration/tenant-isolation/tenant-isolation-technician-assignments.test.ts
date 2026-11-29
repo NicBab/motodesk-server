@@ -1,3 +1,4 @@
+import { defaultShopLocationId } from "../helpers/service-bay-location.fixture.js";
 import assert from "node:assert/strict";
 
 import { describe, it } from "node:test";
@@ -77,7 +78,7 @@ async function createRepairOrder(
   const repairOrderResponse = await agent
     .post(
       `/api/v1/organizations/${organizationId}/repair-orders`,
-    )
+    ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
     .send({
       customerId,
       vehicleId,
@@ -117,7 +118,7 @@ async function createTechnicianMembership(
       },
     });
 
-  return prisma.membership.create({
+  const membership = await prisma.membership.create({
     data: {
       userId:
         user.id,
@@ -131,6 +132,10 @@ async function createTechnicianMembership(
         "ACTIVE",
     },
   });
+  await prisma.membershipLocation.create({
+    data: { organizationId, membershipId: membership.id, shopLocationId: await defaultShopLocationId(organizationId) },
+  });
+  return membership;
 }
 
 //************************************************************** */
@@ -224,7 +229,7 @@ describe(
           await agent
             .post(
               `/api/v1/organizations/${organizationBId}/technician-assignments/repair-orders/${repairOrderB.id}`,
-            )
+            ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationBId))
             .send({
               technicianMembershipId:
                 technicianB.id,
@@ -302,7 +307,7 @@ describe(
           await agent
             .post(
               `/api/v1/organizations/${organizationAId}/technician-assignments/repair-orders/${repairOrderB.id}`,
-            )
+            ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationAId))
             .send({
               technicianMembershipId:
                 technicianA.id,
@@ -330,7 +335,7 @@ describe(
           await agent
             .post(
               `/api/v1/organizations/${organizationAId}/technician-assignments/repair-orders/${repairOrderA.id}`,
-            )
+            ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationAId))
             .send({
               technicianMembershipId:
                 technicianB.id,
@@ -400,7 +405,7 @@ describe(
           await agent
             .post(
               `/api/v1/organizations/${organizationAId}/technician-assignments/repair-orders/${repairOrderA.id}`,
-            )
+            ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationAId))
             .send({
               technicianMembershipId:
                 technicianA.id,
@@ -426,7 +431,7 @@ describe(
           await agent
             .post(
               `/api/v1/organizations/${organizationAId}/technician-assignments/repair-orders/${repairOrderA.id}/reassign`,
-            )
+            ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationAId))
             .send({
               technicianMembershipId:
                 technicianB.id,
@@ -454,7 +459,7 @@ describe(
           await agent
             .post(
               `/api/v1/organizations/${organizationAId}/technician-assignments/repair-orders/${repairOrderB.id}/reassign`,
-            )
+            ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationAId))
             .send({
               technicianMembershipId:
                 technicianA.id,
@@ -482,7 +487,7 @@ describe(
           await agent
             .post(
               `/api/v1/organizations/${organizationAId}/technician-assignments/repair-orders/${repairOrderB.id}/remove`,
-            )
+            ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationAId))
             .send({
               notes:
                 "Cross-tenant assignment removal attack.",

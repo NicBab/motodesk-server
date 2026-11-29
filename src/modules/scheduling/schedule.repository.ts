@@ -122,12 +122,14 @@ export async function findSchedulableTechnicians(organizationId: string) {
 
 export async function findSchedulesForRange(
   organizationId: string,
+  shopLocationId: string,
   start: Date,
   end: Date,
 ) {
   return prisma.schedule.findMany({
     where: {
       organizationId,
+      repairOrder: { organizationId, shopLocationId },
 
       status: {
         not: "CANCELLED",
@@ -178,10 +180,12 @@ export async function findSchedulesForRange(
 
 export async function findUnscheduledReadyToWorkRepairOrders(
   organizationId: string,
+  shopLocationId: string,
 ) {
   return prisma.repairOrder.findMany({
     where: {
       organizationId,
+      shopLocationId,
 
       isActive: true,
 

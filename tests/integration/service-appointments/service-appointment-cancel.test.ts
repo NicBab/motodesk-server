@@ -1,3 +1,4 @@
+import { defaultShopLocationId } from "../helpers/service-bay-location.fixture.js";
 import assert from "node:assert/strict";
 
 import { describe, it } from "node:test";
@@ -18,7 +19,7 @@ describe("Service appointment cancellation integration", () => {
     const response = await fixture.agent
       .post(
         `/api/v1/organizations/${fixture.organizationId}/scheduling/appointments/${appointment.id}/cancel`,
-      )
+      ).set("X-Shop-Location-Id", await defaultShopLocationId(fixture.organizationId))
       .send({
         reason: "Customer requested cancellation.",
       });
@@ -47,7 +48,7 @@ describe("Service appointment cancellation integration", () => {
     const firstResponse = await fixture.agent
       .post(
         `/api/v1/organizations/${fixture.organizationId}/scheduling/appointments/${appointment.id}/cancel`,
-      )
+      ).set("X-Shop-Location-Id", await defaultShopLocationId(fixture.organizationId))
       .send({
         reason: "First cancellation.",
       });
@@ -57,7 +58,7 @@ describe("Service appointment cancellation integration", () => {
     const secondResponse = await fixture.agent
       .post(
         `/api/v1/organizations/${fixture.organizationId}/scheduling/appointments/${appointment.id}/cancel`,
-      )
+      ).set("X-Shop-Location-Id", await defaultShopLocationId(fixture.organizationId))
       .send({
         reason: "Second cancellation.",
       });

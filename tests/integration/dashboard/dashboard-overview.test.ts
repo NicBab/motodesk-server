@@ -1,3 +1,4 @@
+import { defaultShopLocationId } from "../helpers/service-bay-location.fixture.js";
 import assert from "node:assert/strict";
 
 import { randomUUID } from "node:crypto";
@@ -22,7 +23,7 @@ describe("Dashboard overview integration", () => {
 
     const baselineResponse = await agent.get(
       `/api/v1/organizations/${organizationId}/dashboard`,
-    );
+    ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId));
 
     assert.equal(baselineResponse.status, 200);
 
@@ -72,7 +73,7 @@ describe("Dashboard overview integration", () => {
     // Open Repair Order
 
     const repairOrderResponse = await agent
-      .post(`/api/v1/organizations/${organizationId}/repair-orders`)
+      .post(`/api/v1/organizations/${organizationId}/repair-orders`).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
       .send({
         customerId: customer.id,
 
@@ -267,7 +268,7 @@ describe("Dashboard overview integration", () => {
 
     const response = await agent.get(
       `/api/v1/organizations/${organizationId}/dashboard`,
-    );
+    ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId));
 
     assert.equal(response.status, 200);
 

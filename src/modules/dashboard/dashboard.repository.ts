@@ -20,6 +20,7 @@ const ACTIVE_PURCHASE_ORDER_STATUSES = [
 
 export async function getDashboardRepositoryData(
   organizationId: string,
+  shopLocationId: string,
   monthStart: Date,
   monthEnd: Date,
   now: Date,
@@ -45,6 +46,7 @@ export async function getDashboardRepositoryData(
     prisma.repairOrder.findMany({
       where: {
         organizationId,
+        shopLocationId,
 
         isActive: true,
 
@@ -70,6 +72,7 @@ export async function getDashboardRepositoryData(
     prisma.repairOrder.count({
       where: {
         organizationId,
+        shopLocationId,
 
         isActive: true,
 
@@ -150,6 +153,7 @@ export async function getDashboardRepositoryData(
     prisma.repairOrder.count({
       where: {
         organizationId,
+        shopLocationId,
 
         isActive: true,
 
@@ -163,6 +167,7 @@ export async function getDashboardRepositoryData(
     prisma.repairOrder.count({
       where: {
         organizationId,
+        shopLocationId,
 
         isActive: true,
 
@@ -176,6 +181,7 @@ export async function getDashboardRepositoryData(
     prisma.repairOrder.count({
       where: {
         organizationId,
+        shopLocationId,
 
         isActive: true,
 
@@ -189,6 +195,7 @@ export async function getDashboardRepositoryData(
     prisma.repairOrder.count({
       where: {
         organizationId,
+        shopLocationId,
 
         isActive: true,
 
@@ -203,6 +210,7 @@ export async function getDashboardRepositoryData(
       where: {
         repairOrder: {
           organizationId,
+          shopLocationId,
 
           isActive: true,
         },
@@ -218,6 +226,7 @@ export async function getDashboardRepositoryData(
       where: {
         repairOrder: {
           organizationId,
+          shopLocationId,
 
           isActive: true,
         },
@@ -271,6 +280,7 @@ export async function getDashboardRepositoryData(
     prisma.repairOrder.findMany({
       where: {
         organizationId,
+        shopLocationId,
 
         isActive: true,
       },

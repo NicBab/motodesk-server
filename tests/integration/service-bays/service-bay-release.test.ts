@@ -39,7 +39,7 @@ async function createRepairOrderFixture(
   assert.equal(vehicleResponse.status, 201);
 
   const repairOrderResponse = await agent
-    .post(`/api/v1/organizations/${organizationId}/repair-orders`)
+    .post(`/api/v1/organizations/${organizationId}/repair-orders`).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
     .send({
       customerId: customerResponse.body.data.id,
       vehicleId: vehicleResponse.body.data.id,
@@ -113,7 +113,7 @@ describe("Service bay release integration", () => {
 
     const beforeReleaseResponse = await agent.get(
       `/api/v1/organizations/${organizationId}/repair-orders/${firstRepairOrderId}`,
-    );
+    ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId));
 
     assert.equal(beforeReleaseResponse.status, 200);
 
@@ -150,7 +150,7 @@ describe("Service bay release integration", () => {
 
     const afterReleaseResponse = await agent.get(
       `/api/v1/organizations/${organizationId}/repair-orders/${firstRepairOrderId}`,
-    );
+    ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId));
 
     assert.equal(afterReleaseResponse.status, 200);
 

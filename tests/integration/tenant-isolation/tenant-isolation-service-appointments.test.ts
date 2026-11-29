@@ -1,3 +1,4 @@
+import { defaultShopLocationId } from "../helpers/service-bay-location.fixture.js";
 import assert from "node:assert/strict";
 
 import { randomUUID } from "node:crypto";
@@ -183,7 +184,7 @@ async function createAppointment(
   const response = await agent
     .post(
       `/api/v1/organizations/${organizationId}/scheduling/appointments`,
-    )
+    ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
     .send({
       customerId,
 
@@ -383,7 +384,7 @@ describe(
         const foreignReadResponse =
           await agent.get(
             `/api/v1/organizations/${organizationAId}/scheduling/appointments/${appointmentB.id}`,
-          );
+          ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationAId));
 
         assert.equal(
           foreignReadResponse.status,
@@ -401,7 +402,7 @@ describe(
         const listResponse =
           await agent.get(
             `/api/v1/organizations/${organizationAId}/scheduling/appointments`,
-          );
+          ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationAId));
 
         assert.equal(
           listResponse.status,
@@ -446,7 +447,7 @@ describe(
           await agent
             .get(
               `/api/v1/organizations/${organizationAId}/scheduling/appointments`,
-            )
+            ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationAId))
             .query({
               search:
                 `B protected scheduled maintenance ${suffix}`,
@@ -477,7 +478,7 @@ describe(
           await agent
             .post(
               `/api/v1/organizations/${organizationAId}/scheduling/appointments`,
-            )
+            ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationAId))
             .send({
               customerId:
                 resourcesB.customer.id,
@@ -515,7 +516,7 @@ describe(
           await agent
             .post(
               `/api/v1/organizations/${organizationAId}/scheduling/appointments`,
-            )
+            ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationAId))
             .send({
               customerId:
                 resourcesA.customer.id,
@@ -556,7 +557,7 @@ describe(
           await agent
             .post(
               `/api/v1/organizations/${organizationAId}/scheduling/appointments`,
-            )
+            ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationAId))
             .send({
               customerId:
                 resourcesA.customer.id,
@@ -600,7 +601,7 @@ describe(
           await agent
             .post(
               `/api/v1/organizations/${organizationAId}/scheduling/appointments`,
-            )
+            ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationAId))
             .send({
               customerId:
                 resourcesA.customer.id,
@@ -643,7 +644,7 @@ describe(
         const foreignConfirmResponse =
           await agent.post(
             `/api/v1/organizations/${organizationAId}/scheduling/appointments/${appointmentB.id}/confirm`,
-          );
+          ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationAId));
 
         assert.equal(
           foreignConfirmResponse.status,
@@ -661,7 +662,7 @@ describe(
         const foreignCheckInResponse =
           await agent.post(
             `/api/v1/organizations/${organizationAId}/scheduling/appointments/${appointmentB.id}/check-in`,
-          );
+          ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationAId));
 
         assert.equal(
           foreignCheckInResponse.status,
@@ -680,7 +681,7 @@ describe(
           await agent
             .post(
               `/api/v1/organizations/${organizationAId}/scheduling/appointments/${appointmentB.id}/cancel`,
-            )
+            ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationAId))
             .send({
               reason:
                 "Cross-tenant cancellation attack.",
@@ -705,7 +706,7 @@ describe(
         const foreignConvertResponse =
           await agent.post(
             `/api/v1/organizations/${organizationAId}/scheduling/appointments/${appointmentB.id}/convert-to-repair-order`,
-          );
+          ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationAId));
 
         assert.equal(
           foreignConvertResponse.status,

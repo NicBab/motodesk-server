@@ -129,7 +129,7 @@ describe("Service bay status integration", () => {
     // Repair Order
 
     const repairOrderResponse = await agent
-      .post(`/api/v1/organizations/${organizationId}/repair-orders`)
+      .post(`/api/v1/organizations/${organizationId}/repair-orders`).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
       .send({
         customerId: customerResponse.body.data.id,
         vehicleId: vehicleResponse.body.data.id,

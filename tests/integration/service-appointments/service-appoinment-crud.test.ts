@@ -1,3 +1,4 @@
+import { defaultShopLocationId } from "../helpers/service-bay-location.fixture.js";
 import assert from "node:assert/strict";
 
 import { describe, it } from "node:test";
@@ -52,7 +53,7 @@ describe("Service appointment creation and retrieval integration", () => {
 
     const getResponse = await fixture.agent.get(
       `/api/v1/organizations/${fixture.organizationId}/scheduling/appointments/${appointment.id}`,
-    );
+    ).set("X-Shop-Location-Id", await defaultShopLocationId(fixture.organizationId));
 
     assert.equal(getResponse.status, 200);
 
@@ -66,7 +67,7 @@ describe("Service appointment creation and retrieval integration", () => {
     const searchResponse = await fixture.agent
       .get(
         `/api/v1/organizations/${fixture.organizationId}/scheduling/appointments`,
-      )
+      ).set("X-Shop-Location-Id", await defaultShopLocationId(fixture.organizationId))
       .query({
         search: "front tire",
       });
@@ -87,7 +88,7 @@ describe("Service appointment creation and retrieval integration", () => {
     const statusResponse = await fixture.agent
       .get(
         `/api/v1/organizations/${fixture.organizationId}/scheduling/appointments`,
-      )
+      ).set("X-Shop-Location-Id", await defaultShopLocationId(fixture.organizationId))
       .query({
         status: "REQUESTED",
       });
@@ -106,7 +107,7 @@ describe("Service appointment creation and retrieval integration", () => {
     const dateResponse = await fixture.agent
       .get(
         `/api/v1/organizations/${fixture.organizationId}/scheduling/appointments`,
-      )
+      ).set("X-Shop-Location-Id", await defaultShopLocationId(fixture.organizationId))
       .query({
         start: "2026-09-10T00:00:00.000Z",
 
@@ -130,7 +131,7 @@ describe("Service appointment creation and retrieval integration", () => {
     const response = await fixture.agent
       .post(
         `/api/v1/organizations/${fixture.organizationId}/scheduling/appointments`,
-      )
+      ).set("X-Shop-Location-Id", await defaultShopLocationId(fixture.organizationId))
       .send({
         appointmentType: "WALK_IN",
 

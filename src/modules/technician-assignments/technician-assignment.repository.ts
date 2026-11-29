@@ -33,6 +33,7 @@ export async function findActiveTechnicianAssignment(
 export async function findTechnicianMembership(
   organizationId: string,
   technicianMembershipId: string,
+  shopLocationId: string,
 ) {
   return prisma.membership.findFirst({
     where: {
@@ -45,6 +46,11 @@ export async function findTechnicianMembership(
       role: {
         in: ["TECHNICIAN", "MANAGER", "OWNER"],
       },
+      user: { isActive: true },
+      OR: [
+        { role: "OWNER" },
+        { membershipLocations: { some: { organizationId, shopLocationId } } },
+      ],
     },
   });
 }

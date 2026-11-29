@@ -18,6 +18,7 @@ import type {
 
 export async function getDashboardOverview(
   organizationId: string,
+  shopLocationId: string,
 ): Promise<DashboardOverview> {
   const now = new Date();
 
@@ -29,6 +30,7 @@ export async function getDashboardOverview(
 
   const data = await getDashboardRepositoryData(
     organizationId,
+    shopLocationId,
     monthStart,
     monthEnd,
     now,

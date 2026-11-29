@@ -1,3 +1,5 @@
+import { requireAuthorizedShopLocation } from "../locations/location-access.middleware.js";
+
 import type {
   Response,
 } from "express";
@@ -88,6 +90,7 @@ export async function listServiceAppointmentsHandler(
   const appointments =
     await listServiceAppointments(
       organizationId,
+      requireAuthorizedShopLocation(request).id,
       query,
     );
 
@@ -146,6 +149,7 @@ export async function createServiceAppointmentHandler(
   const appointment =
     await createServiceAppointment(
       organizationId,
+      requireAuthorizedShopLocation(request).id,
       input,
     );
 

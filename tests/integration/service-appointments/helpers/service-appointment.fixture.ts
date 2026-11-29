@@ -1,3 +1,4 @@
+import { defaultShopLocationId } from "../../helpers/service-bay-location.fixture.js";
 import assert from "node:assert/strict";
 
 import { randomUUID } from "node:crypto";
@@ -97,7 +98,7 @@ export async function createFixtureAppointment(
   const response = await fixture.agent
     .post(
       `/api/v1/organizations/${fixture.organizationId}/scheduling/appointments`,
-    )
+    ).set("X-Shop-Location-Id", await defaultShopLocationId(fixture.organizationId))
     .send({
       customerId: fixture.customer.id,
 
@@ -138,7 +139,7 @@ export async function confirmFixtureAppointment(
 ) {
   const response = await fixture.agent.post(
     `/api/v1/organizations/${fixture.organizationId}/scheduling/appointments/${appointmentId}/confirm`,
-  );
+  ).set("X-Shop-Location-Id", await defaultShopLocationId(fixture.organizationId));
 
   assert.equal(response.status, 200);
 

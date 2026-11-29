@@ -1,3 +1,4 @@
+import { defaultShopLocationId } from "../helpers/service-bay-location.fixture.js";
 import assert from "node:assert/strict";
 
 import { describe, it } from "node:test";
@@ -21,7 +22,7 @@ describe("Schedule cancellation integration", () => {
     const cancellationResponse = await fixture.agent
       .post(
         `/api/v1/organizations/${fixture.organizationId}/scheduling/repair-orders/${fixture.repairOrder.id}/cancel`,
-      )
+      ).set("X-Shop-Location-Id", await defaultShopLocationId(fixture.organizationId))
       .send({
         notes: "Customer requested schedule cancellation.",
       });
@@ -44,7 +45,7 @@ describe("Schedule cancellation integration", () => {
 
     const repairOrderResponse = await fixture.agent.get(
       `/api/v1/organizations/${fixture.organizationId}/repair-orders/${fixture.repairOrder.id}`,
-    );
+    ).set("X-Shop-Location-Id", await defaultShopLocationId(fixture.organizationId));
 
     assert.equal(repairOrderResponse.status, 200);
 
