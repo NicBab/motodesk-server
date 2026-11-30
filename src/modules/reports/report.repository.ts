@@ -7,10 +7,12 @@ export async function findReportRepairOrders(
   organizationId: string,
   start: Date,
   end: Date,
+  shopLocationId?: string,
 ) {
   return prisma.repairOrder.findMany({
     where: {
       organizationId,
+      ...(shopLocationId === undefined ? {} : { shopLocationId }),
 
       createdAt: {
         gte: start,
@@ -54,10 +56,12 @@ export async function findReportSales(
   organizationId: string,
   start: Date,
   end: Date,
+  shopLocationId?: string,
 ) {
   return prisma.sale.findMany({
     where: {
       organizationId,
+      ...(shopLocationId === undefined ? {} : { shopLocationId }),
 
       createdAt: {
         gte: start,
@@ -87,10 +91,12 @@ export async function findReportTimeEntries(
   organizationId: string,
   start: Date,
   end: Date,
+  shopLocationId?: string,
 ) {
   return prisma.employeeTimeEntry.findMany({
     where: {
       organizationId,
+      ...(shopLocationId === undefined ? {} : { shopLocationId }),
 
       clockInAt: {
         gte: start,
@@ -132,10 +138,12 @@ export async function findReportCashieredRepairOrders(
   organizationId: string,
   start: Date,
   end: Date,
+  shopLocationId?: string,
 ) {
   return prisma.repairOrder.findMany({
     where: {
       organizationId,
+      ...(shopLocationId === undefined ? {} : { shopLocationId }),
 
       cashierStatus: "COMPLETED",
 
@@ -191,10 +199,12 @@ export async function findReportPickedUpRepairOrders(
   organizationId: string,
   start: Date,
   end: Date,
+  shopLocationId?: string,
 ) {
   return prisma.repairOrder.findMany({
     where: {
       organizationId,
+      ...(shopLocationId === undefined ? {} : { shopLocationId }),
 
       pickupStatus: "COMPLETED",
 
@@ -240,11 +250,12 @@ export async function findReportPickedUpRepairOrders(
 //************************************************************** */
 // Reporting Years
 
-export async function findReportYearSources(organizationId: string) {
+export async function findReportYearSources(organizationId: string, shopLocationId?: string) {
   const [repairOrders, sales, timeEntries] = await Promise.all([
     prisma.repairOrder.findMany({
       where: {
         organizationId,
+      ...(shopLocationId === undefined ? {} : { shopLocationId }),
       },
 
       select: {
@@ -259,6 +270,7 @@ export async function findReportYearSources(organizationId: string) {
     prisma.sale.findMany({
       where: {
         organizationId,
+      ...(shopLocationId === undefined ? {} : { shopLocationId }),
       },
 
       select: {
@@ -269,6 +281,7 @@ export async function findReportYearSources(organizationId: string) {
     prisma.employeeTimeEntry.findMany({
       where: {
         organizationId,
+      ...(shopLocationId === undefined ? {} : { shopLocationId }),
       },
 
       select: {

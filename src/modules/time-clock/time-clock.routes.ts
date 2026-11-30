@@ -1,3 +1,4 @@
+import { requireLocationAccess } from "../locations/location-access.middleware.js";
 import { Router } from "express";
 
 import { authenticateRequest } from "../auth/index.js";
@@ -49,6 +50,7 @@ router.get(
   authenticateRequest,
   initializeRequestContext,
   requireOrganizationAccess,
+  requireLocationAccess,
   getCurrentlyClockedInHandler,
 );
 
@@ -59,6 +61,7 @@ router.get(
   authenticateRequest,
   initializeRequestContext,
   requireOrganizationAccess,
+  requireLocationAccess,
   requirePermissions(Permissions.TIME_CLOCK_MANAGE),
   validateQuery(timeClockReportQuerySchema),
   getTimeClockReportHandler,
@@ -71,6 +74,7 @@ router.post(
   authenticateRequest,
   initializeRequestContext,
   requireOrganizationAccess,
+  requireLocationAccess,
   validateBody(createManualTimeEntrySchema),
   createManualTimeEntryHandler,
 );
@@ -82,6 +86,7 @@ router.patch(
   authenticateRequest,
   initializeRequestContext,
   requireOrganizationAccess,
+  requireLocationAccess,
   validateParams(timeClockEntryParamsSchema),
   validateBody(correctTimeEntrySchema),
   correctTimeEntryHandler,
@@ -94,6 +99,7 @@ router.get(
   authenticateRequest,
   initializeRequestContext,
   requireOrganizationAccess,
+  requireLocationAccess,
   validateParams(timeClockEmployeeParamsSchema),
   getTimeClockStatusHandler,
 );
@@ -105,6 +111,7 @@ router.get(
   authenticateRequest,
   initializeRequestContext,
   requireOrganizationAccess,
+  requireLocationAccess,
   validateParams(timeClockEmployeeParamsSchema),
   getEmployeeTimeHistoryHandler,
 );
@@ -116,6 +123,7 @@ router.post(
   authenticateRequest,
   initializeRequestContext,
   requireOrganizationAccess,
+  requireLocationAccess,
   validateParams(timeClockEmployeeParamsSchema),
   validateBody(timeClockActionSchema),
   clockEmployeeInHandler,
@@ -128,6 +136,7 @@ router.post(
   authenticateRequest,
   initializeRequestContext,
   requireOrganizationAccess,
+  requireLocationAccess,
   validateParams(timeClockEmployeeParamsSchema),
   validateBody(timeClockActionSchema),
   clockEmployeeOutHandler,

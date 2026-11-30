@@ -39,8 +39,9 @@ import type {
 async function assertPartValid(
   organizationId: string,
   partId: string,
+  shopLocationId: string,
 ): Promise<void> {
-  const part = await findPartById(organizationId, partId);
+  const part = await findPartById(organizationId, partId, shopLocationId);
 
   if (!part) {
     throw new AppError(
@@ -66,10 +67,11 @@ export async function createRepairOrderPartLine(
   repairOrderId: string,
   input: CreateRepairOrderPartLineInput,
 ) {
-  await getRepairOrderById(organizationId, repairOrderId);
+  const order = await getRepairOrderById(organizationId, repairOrderId);
+  if (!order.shopLocationId) throw new AppError(409, "Repair order has no shop location.");
 
   if (input.partId) {
-    await assertPartValid(organizationId, input.partId);
+    await assertPartValid(organizationId, input.partId, order.shopLocationId);
   }
 
   return createRepairOrderPartLineRecord(repairOrderId, input);
@@ -81,9 +83,10 @@ export async function listRepairOrderPartLines(
   organizationId: string,
   repairOrderId: string,
 ) {
-  await getRepairOrderById(organizationId, repairOrderId);
-
-  return findRepairOrderPartLines(repairOrderId);
+  const order = await getRepairOrderById(organizationId, repairOrderId);
+  const lines = await findRepairOrderPartLines(repairOrderId);
+  for (const line of lines) assertLinkedPartLocation(order.shopLocationId, line.part);
+  return lines;
 }
 
 //************************************************************** */
@@ -93,7 +96,7 @@ export async function getRepairOrderPartLineById(
   repairOrderId: string,
   partLineId: string,
 ) {
-  await getRepairOrderById(organizationId, repairOrderId);
+  const order = await getRepairOrderById(organizationId, repairOrderId);
 
   const partLine = await findRepairOrderPartLineById(repairOrderId, partLineId);
 
@@ -103,6 +106,7 @@ export async function getRepairOrderPartLineById(
     });
   }
 
+  assertLinkedPartLocation(order.shopLocationId, partLine.part);
   return partLine;
 }
 
@@ -612,3 +616,9 @@ export async function deleteRepairOrderPartLine(
 }
 
 //************************************************************** */
+
+function assertLinkedPartLocation(shopLocationId: string | null, part: { shopLocationId: string | null } | null): void {
+  if (!shopLocationId || (part && part.shopLocationId !== shopLocationId)) {
+    throw new AppError(409, "Repair order inventory location mismatch.", { code: "REPAIR_ORDER_PART_LOCATION_MISMATCH" });
+  }
+}

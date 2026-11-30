@@ -1,3 +1,5 @@
+import { requireLocationAccess } from "../locations/location-access.middleware.js";
+import { requireRepairOrderLocationAccess } from "./repair-order-location-access.middleware.js";
 import {
   Router,
 } from "express";
@@ -55,6 +57,8 @@ router.post(
   authenticateRequest,
   initializeRequestContext,
   requireOrganizationAccess,
+  requireLocationAccess,
+  requireRepairOrderLocationAccess,
   validateParams(
     repairOrderPartCancelParamsSchema,
   ),

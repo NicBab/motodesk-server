@@ -34,6 +34,7 @@ type CashierContext = {
 
 export async function createPosSale(
   organizationId: string,
+  shopLocationId: string,
   input: CreatePosSaleInput,
   cashier: CashierContext,
 ) {
@@ -62,7 +63,7 @@ export async function createPosSale(
   const lines: PosSaleLineSnapshot[] = [];
 
   for (const inputLine of input.lines) {
-    const part = await findPartById(organizationId, inputLine.partId);
+    const part = await findPartById(organizationId, inputLine.partId, shopLocationId);
 
     if (!part) {
       throw new AppError(
@@ -182,7 +183,7 @@ export async function createPosSale(
 
   //************************************************************** */
 
-  const result = await createPosSaleRecord(organizationId, {
+  const result = await createPosSaleRecord(organizationId,shopLocationId, {
     customerId: customer?.id ?? null,
 
     customerName,
@@ -251,11 +252,12 @@ export async function createPosSale(
 
 export async function createSaleReturn(
   organizationId: string,
+  shopLocationId: string,
   saleId: string,
   input: CreateSaleReturnInput,
   processor: CashierContext,
 ) {
-  const originalSale = await getSaleById(organizationId, saleId);
+  const originalSale = await getSaleById(organizationId,shopLocationId, saleId);
 
   if (originalSale.type !== "POS") {
     throw new AppError(
@@ -424,7 +426,7 @@ export async function createSaleReturn(
 
   //************************************************************** */
 
-  const result = await createSaleReturnRecord(organizationId, {
+  const result = await createSaleReturnRecord(organizationId,shopLocationId, {
     originalSaleId: originalSale.id,
 
     originalSaleNumber: originalSale.saleNumber,
@@ -507,8 +509,8 @@ export async function createSaleReturn(
 
 //************************************************************** */
 
-export async function getSaleById(organizationId: string, saleId: string) {
-  const sale = await findSaleById(organizationId, saleId);
+export async function getSaleById(organizationId: string,shopLocationId: string, saleId: string) {
+  const sale = await findSaleById(organizationId,shopLocationId, saleId);
 
   if (!sale) {
     throw new AppError(404, "Sale not found.", {
@@ -523,9 +525,10 @@ export async function getSaleById(organizationId: string, saleId: string) {
 
 export async function listSales(
   organizationId: string,
+  shopLocationId: string,
   query: ListSalesQueryInput,
 ) {
-  return findSalesByOrganization(organizationId, query);
+  return findSalesByOrganization(organizationId,shopLocationId, query);
 }
 
 //************************************************************** */

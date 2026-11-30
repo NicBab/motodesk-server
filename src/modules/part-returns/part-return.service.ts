@@ -53,8 +53,8 @@ function requiresVendor(returnType: PartReturnTypeValue): boolean {
 
 //************************************************************** */
 
-async function requirePart(organizationId: string, partId: string) {
-  const part = await findPartById(organizationId, partId);
+async function requirePart(organizationId: string,shopLocationId: string, partId: string) {
+  const part = await findPartById(organizationId, partId, shopLocationId);
 
   if (!part) {
     throw new AppError(
@@ -71,8 +71,8 @@ async function requirePart(organizationId: string, partId: string) {
 
 //************************************************************** */
 
-async function requireVendor(organizationId: string, vendorId: string) {
-  const vendor = await findVendorById(organizationId, vendorId);
+async function requireVendor(organizationId: string,shopLocationId: string, vendorId: string) {
+  const vendor = await findVendorById(organizationId, vendorId, shopLocationId);
 
   if (!vendor) {
     throw new AppError(
@@ -91,11 +91,13 @@ async function requireVendor(organizationId: string, vendorId: string) {
 
 async function requirePurchaseOrder(
   organizationId: string,
+  shopLocationId: string,
   purchaseOrderId: string,
 ) {
   const purchaseOrder = await findPurchaseOrderById(
     organizationId,
     purchaseOrderId,
+    shopLocationId,
   );
 
   if (!purchaseOrder) {
@@ -115,11 +117,12 @@ async function requirePurchaseOrder(
 
 async function requireRepairOrder(
   organizationId: string,
+  shopLocationId: string,
   repairOrderId: string,
 ) {
   const repairOrder = await findRepairOrderById(organizationId, repairOrderId);
 
-  if (!repairOrder) {
+  if (!repairOrder || repairOrder.shopLocationId !== shopLocationId) {
     throw new AppError(
       400,
       "The selected repair order does not belong to this organization.",
@@ -171,9 +174,10 @@ function repairOrderContainsPart(
 
 async function buildCreateSnapshot(
   organizationId: string,
+  shopLocationId: string,
   input: CreatePartReturnInput,
 ): Promise<PartReturnSnapshot> {
-  const part = await requirePart(organizationId, input.partId);
+  const part = await requirePart(organizationId,shopLocationId, input.partId);
 
   let vendorId: string | undefined;
   let vendorName: string | undefined;
@@ -185,7 +189,7 @@ async function buildCreateSnapshot(
   let roNumber: number | undefined;
 
   if (input.vendorId !== undefined) {
-    const vendor = await requireVendor(organizationId, input.vendorId);
+    const vendor = await requireVendor(organizationId,shopLocationId, input.vendorId);
 
     vendorId = vendor.id;
     vendorName = vendor.name;
@@ -194,6 +198,7 @@ async function buildCreateSnapshot(
   if (input.purchaseOrderId !== undefined) {
     const purchaseOrder = await requirePurchaseOrder(
       organizationId,
+      shopLocationId,
       input.purchaseOrderId,
     );
 
@@ -229,6 +234,7 @@ async function buildCreateSnapshot(
   if (input.repairOrderId !== undefined) {
     const repairOrder = await requireRepairOrder(
       organizationId,
+      shopLocationId,
       input.repairOrderId,
     );
 
@@ -302,20 +308,22 @@ async function buildCreateSnapshot(
 
 export async function createPartReturn(
   organizationId: string,
+  shopLocationId: string,
   input: CreatePartReturnInput,
 ) {
-  const snapshot = await buildCreateSnapshot(organizationId, input);
+  const snapshot = await buildCreateSnapshot(organizationId,shopLocationId, input);
 
-  return createPartReturnRecord(organizationId, input, snapshot);
+  return createPartReturnRecord(organizationId,shopLocationId, input, snapshot);
 }
 
 //************************************************************** */
 
 export async function getPartReturnById(
   organizationId: string,
+  shopLocationId: string,
   partReturnId: string,
 ) {
-  const partReturn = await findPartReturnById(organizationId, partReturnId);
+  const partReturn = await findPartReturnById(organizationId,shopLocationId, partReturnId);
 
   if (!partReturn) {
     throw new AppError(404, "Part return not found.", {
@@ -330,19 +338,21 @@ export async function getPartReturnById(
 
 export async function listPartReturns(
   organizationId: string,
+  shopLocationId: string,
   query: ListPartReturnsQueryInput,
 ) {
-  return findPartReturnsByOrganization(organizationId, query);
+  return findPartReturnsByOrganization(organizationId,shopLocationId, query);
 }
 
 //************************************************************** */
 
 export async function updatePartReturn(
   organizationId: string,
+  shopLocationId: string,
   partReturnId: string,
   input: UpdatePartReturnInput,
 ) {
-  const existing = await getPartReturnById(organizationId, partReturnId);
+  const existing = await getPartReturnById(organizationId,shopLocationId, partReturnId);
 
   if (existing.status !== "PENDING") {
     throw new AppError(400, "Only pending part returns can be edited.", {
@@ -357,12 +367,12 @@ export async function updatePartReturn(
   const snapshot: Partial<PartReturnSnapshot> = {};
 
   const part = existing.partId
-    ? await requirePart(organizationId, existing.partId)
+    ? await requirePart(organizationId,shopLocationId, existing.partId)
     : null;
 
   if (input.vendorId !== undefined) {
     if (input.vendorId !== null) {
-      const vendor = await requireVendor(organizationId, input.vendorId);
+      const vendor = await requireVendor(organizationId,shopLocationId, input.vendorId);
 
       snapshot.vendorName = vendor.name;
     }
@@ -381,6 +391,7 @@ export async function updatePartReturn(
 
     const purchaseOrder = await requirePurchaseOrder(
       organizationId,
+      shopLocationId,
       input.purchaseOrderId,
     );
 
@@ -428,6 +439,7 @@ export async function updatePartReturn(
 
     const repairOrder = await requireRepairOrder(
       organizationId,
+      shopLocationId,
       input.repairOrderId,
     );
 
@@ -459,6 +471,7 @@ export async function updatePartReturn(
   if (finalPurchaseOrderId && finalVendorId) {
     const purchaseOrder = await requirePurchaseOrder(
       organizationId,
+      shopLocationId,
       finalPurchaseOrderId,
     );
 
@@ -481,21 +494,23 @@ export async function updatePartReturn(
 
   await updatePartReturnRecord(
     organizationId,
+    shopLocationId,
     partReturnId,
     normalizedInput,
     snapshot,
   );
 
-  return getPartReturnById(organizationId, partReturnId);
+  return getPartReturnById(organizationId,shopLocationId, partReturnId);
 }
 
 //************************************************************** */
 
 export async function shipPartReturn(
   organizationId: string,
+  shopLocationId: string,
   partReturnId: string,
 ) {
-  const partReturn = await getPartReturnById(organizationId, partReturnId);
+  const partReturn = await getPartReturnById(organizationId,shopLocationId, partReturnId);
 
   if (partReturn.status !== "PENDING") {
     throw new AppError(400, "Only pending part returns can be shipped.", {
@@ -523,19 +538,20 @@ export async function shipPartReturn(
     );
   }
 
-  await updatePartReturnStatusRecord(organizationId, partReturnId, "SHIPPED");
+  await updatePartReturnStatusRecord(organizationId,shopLocationId, partReturnId, "SHIPPED");
 
-  return getPartReturnById(organizationId, partReturnId);
+  return getPartReturnById(organizationId,shopLocationId, partReturnId);
 }
 
 //************************************************************** */
 
 export async function updatePartReturnCredit(
   organizationId: string,
+  shopLocationId: string,
   partReturnId: string,
   input: UpdatePartReturnCreditInput,
 ) {
-  const partReturn = await getPartReturnById(organizationId, partReturnId);
+  const partReturn = await getPartReturnById(organizationId,shopLocationId, partReturnId);
 
   if (partReturn.status !== "SHIPPED") {
     throw new AppError(
@@ -559,6 +575,7 @@ export async function updatePartReturnCredit(
 
   const result = await recordPartReturnCreditRecord(
     organizationId,
+    shopLocationId,
     partReturnId,
     input,
   );
@@ -573,17 +590,18 @@ export async function updatePartReturnCredit(
     );
   }
 
-  return getPartReturnById(organizationId, partReturnId);
+  return getPartReturnById(organizationId,shopLocationId, partReturnId);
 }
 
 //************************************************************** */
 
 export async function closePartReturn(
   organizationId: string,
+  shopLocationId: string,
   partReturnId: string,
   membershipId: string | null,
 ) {
-  const partReturn = await getPartReturnById(organizationId, partReturnId);
+  const partReturn = await getPartReturnById(organizationId,shopLocationId, partReturnId);
 
   if (isInventoryReturnType(partReturn.returnType)) {
     if (partReturn.status !== "PENDING") {
@@ -608,6 +626,7 @@ export async function closePartReturn(
 
     const result = await closePartReturnToInventoryRecord(
       organizationId,
+      shopLocationId,
       partReturnId,
       membershipId,
     );
@@ -635,18 +654,19 @@ export async function closePartReturn(
     );
   }
 
-  await updatePartReturnStatusRecord(organizationId, partReturnId, "CLOSED");
+  await updatePartReturnStatusRecord(organizationId,shopLocationId, partReturnId, "CLOSED");
 
-  return getPartReturnById(organizationId, partReturnId);
+  return getPartReturnById(organizationId,shopLocationId, partReturnId);
 }
 
 //************************************************************** */
 
 export async function archivePartReturn(
   organizationId: string,
+  shopLocationId: string,
   partReturnId: string,
 ) {
-  const partReturn = await getPartReturnById(organizationId, partReturnId);
+  const partReturn = await getPartReturnById(organizationId,shopLocationId, partReturnId);
 
   if (!partReturn.isActive) {
     throw new AppError(400, "Part return is already archived.", {
@@ -664,9 +684,9 @@ export async function archivePartReturn(
     );
   }
 
-  await archivePartReturnRecord(organizationId, partReturnId);
+  await archivePartReturnRecord(organizationId,shopLocationId, partReturnId);
 
-  return getPartReturnById(organizationId, partReturnId);
+  return getPartReturnById(organizationId,shopLocationId, partReturnId);
 }
 
 //************************************************************** */

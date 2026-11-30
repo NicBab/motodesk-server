@@ -1,3 +1,5 @@
+import { requireAuthorizedShopLocation } from "../locations/location-access.middleware.js";
+
 import type { Response } from "express";
 
 import { AppError } from "../../platform/errors/app-error.js";
@@ -52,6 +54,7 @@ export async function createPosSaleHandler(
   response: Response,
 ): Promise<void> {
   const organizationId = requireOrganizationId(request);
+  const shopLocationId = requireAuthorizedShopLocation(request).id;
 
   const input = requireValidatedBody<CreatePosSaleInput>(request);
 
@@ -63,7 +66,7 @@ export async function createPosSaleHandler(
       .join(" ")
       .trim() || null;
 
-  const sale = await createPosSale(organizationId, input, {
+  const sale = await createPosSale(organizationId,shopLocationId, input, {
     membershipId: context.membership?.id ?? null,
 
     name: cashierName,
@@ -79,6 +82,7 @@ export async function createSaleReturnHandler(
   response: Response,
 ): Promise<void> {
   const organizationId = requireOrganizationId(request);
+  const shopLocationId = requireAuthorizedShopLocation(request).id;
 
   const { saleId } = requireValidatedParams<SaleIdInput>(request);
 
@@ -92,7 +96,7 @@ export async function createSaleReturnHandler(
       .join(" ")
       .trim() || null;
 
-  const refund = await createSaleReturn(organizationId, saleId, input, {
+  const refund = await createSaleReturn(organizationId,shopLocationId, saleId, input, {
     membershipId: context.membership?.id ?? null,
 
     name: processorName,
@@ -108,10 +112,11 @@ export async function listSalesHandler(
   response: Response,
 ): Promise<void> {
   const organizationId = requireOrganizationId(request);
+  const shopLocationId = requireAuthorizedShopLocation(request).id;
 
   const query = requireValidatedQuery<ListSalesQueryInput>(request);
 
-  const sales = await listSales(organizationId, query);
+  const sales = await listSales(organizationId,shopLocationId, query);
 
   ok(response, sales);
 }
@@ -123,10 +128,11 @@ export async function getSaleHandler(
   response: Response,
 ): Promise<void> {
   const organizationId = requireOrganizationId(request);
+  const shopLocationId = requireAuthorizedShopLocation(request).id;
 
   const { saleId } = requireValidatedParams<SaleIdInput>(request);
 
-  const sale = await getSaleById(organizationId, saleId);
+  const sale = await getSaleById(organizationId,shopLocationId, saleId);
 
   ok(response, sale);
 }

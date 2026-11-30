@@ -87,6 +87,7 @@ export const Permissions = {
   DOCUMENTS_DELETE: "documents:delete",
 
   // Reports
+  REPORTS_EXECUTIVE: "reports:executive",
   REPORTS_VIEW: "reports:view",
   REPORTS_EXPORT: "reports:export",
 

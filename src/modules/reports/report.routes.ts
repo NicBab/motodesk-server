@@ -12,7 +12,9 @@ import { initializeRequestContext } from "../../platform/request/request.middlew
 
 import { validateQuery } from "../../platform/validation/index.js";
 
-import { getReportOverviewHandler } from "./report.controller.js";
+import { requireLocationAccess } from "../locations/location-access.middleware.js";
+
+import { getExecutiveReportHandler, getReportOverviewHandler } from "./report.controller.js";
 
 import { reportOverviewQuerySchema } from "./report.schemas.js";
 
@@ -30,11 +32,22 @@ router.get(
   initializeRequestContext,
   requireOrganizationAccess,
   requirePermissions(Permissions.REPORTS_VIEW),
+  requireLocationAccess,
   validateQuery(reportOverviewQuerySchema),
   getReportOverviewHandler,
 );
 
 //************************************************************** */
+
+router.get(
+  "/executive",
+  authenticateRequest,
+  initializeRequestContext,
+  requireOrganizationAccess,
+  requirePermissions(Permissions.REPORTS_VIEW, Permissions.REPORTS_EXECUTIVE),
+  validateQuery(reportOverviewQuerySchema),
+  getExecutiveReportHandler,
+);
 
 export default router;
 

@@ -39,7 +39,7 @@ model Vendor {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  @@unique([organizationId, name])
+  @@unique([organizationId, shopLocationId, name])
   @@index([organizationId])
   @@index([organizationId, isActive])
   @@index([organizationId, accountNumber])

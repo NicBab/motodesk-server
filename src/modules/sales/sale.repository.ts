@@ -169,6 +169,7 @@ const saleInclude = {
 
 export async function createPosSaleRecord(
   organizationId: string,
+  shopLocationId: string,
   data: CreatePosSaleRecordData,
 ) {
   return prisma.$transaction(async (transaction) => {
@@ -183,6 +184,7 @@ export async function createPosSaleRecord(
           id: line.partId,
 
           organizationId,
+          shopLocationId,
 
           isActive: true,
         },
@@ -240,6 +242,7 @@ export async function createPosSaleRecord(
     const sale = await transaction.sale.create({
       data: {
         organizationId,
+        shopLocationId,
 
         saleNumber,
 
@@ -352,12 +355,13 @@ export async function createPosSaleRecord(
 
 //************************************************************** */
 
-export async function findSaleById(organizationId: string, saleId: string) {
+export async function findSaleById(organizationId: string,shopLocationId: string, saleId: string) {
   return prisma.sale.findFirst({
     where: {
       id: saleId,
 
       organizationId,
+      shopLocationId,
     },
 
     include: saleInclude,
@@ -368,6 +372,7 @@ export async function findSaleById(organizationId: string, saleId: string) {
 
 export async function findSalesByOrganization(
   organizationId: string,
+  shopLocationId: string,
   query: ListSalesQueryInput,
 ) {
   const numericSearch =
@@ -376,6 +381,7 @@ export async function findSalesByOrganization(
   return prisma.sale.findMany({
     where: {
       organizationId,
+      shopLocationId,
 
       ...(query.type
         ? {
@@ -462,6 +468,7 @@ export async function findSalesByOrganization(
 
 export async function createSaleReturnRecord(
   organizationId: string,
+  shopLocationId: string,
   data: CreateSaleReturnRecordData,
 ) {
   return prisma.$transaction(async (transaction) => {
@@ -470,6 +477,7 @@ export async function createSaleReturnRecord(
         id: data.originalSaleId,
 
         organizationId,
+        shopLocationId,
 
         type: "POS",
       },
@@ -552,6 +560,7 @@ export async function createSaleReturnRecord(
     const refundSale = await transaction.sale.create({
       data: {
         organizationId,
+        shopLocationId,
 
         saleNumber,
 
@@ -641,6 +650,11 @@ export async function createSaleReturnRecord(
       });
 
       if (data.returnDisposition === "RETURN_TO_INVENTORY" && line.partId) {
+        const part = await transaction.part.findFirst({
+          where: { id: line.partId, organizationId, shopLocationId },
+          select: { id: true },
+        });
+        if (!part) throw new Error("Refund part does not belong to this shop.");
         const inventoryResult = await applyInventoryMutationWithTransaction(
           transaction,
           {

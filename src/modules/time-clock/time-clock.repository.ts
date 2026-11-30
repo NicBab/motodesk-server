@@ -5,6 +5,8 @@ import {
   EmployeeTimeEntryStatus,
 } from "../../generated/prisma/client.js";
 
+import type { Prisma } from "../../generated/prisma/client.js";
+
 import { prisma } from "../../config/prisma.js";
 
 //************************************************************** */
@@ -80,7 +82,7 @@ export type TimeEntryCorrectionData = {
 //************************************************************** */
 
 export async function findTimeClockEmployee(
-  organizationId: string,
+  organizationId: string, shopLocationId: string,
   employeeId: string,
 ) {
   return prisma.employee.findFirst({
@@ -88,6 +90,7 @@ export async function findTimeClockEmployee(
       id: employeeId,
 
       organizationId,
+      ...(await employeeLocationFilter(organizationId, shopLocationId)),
 
       status: EmployeeStatus.ACTIVE,
     },
@@ -113,13 +116,13 @@ export async function findTimeClockEmployee(
 //************************************************************** */
 
 export async function findActiveTimeEntry(
-  organizationId: string,
+  organizationId: string, shopLocationId: string,
   employeeId: string,
 ) {
   return prisma.employeeTimeEntry.findFirst({
     where: {
       organizationId,
-
+      shopLocationId,
       employeeId,
 
       status: {
@@ -140,11 +143,11 @@ export async function findActiveTimeEntry(
 
 //************************************************************** */
 
-export async function findCurrentlyClockedInEmployees(organizationId: string) {
+export async function findCurrentlyClockedInEmployees(organizationId: string, shopLocationId: string) {
   return prisma.employeeTimeEntry.findMany({
     where: {
       organizationId,
-
+      shopLocationId,
       status: {
         in: [
           EmployeeTimeEntryStatus.CLOCKED_IN,
@@ -164,7 +167,7 @@ export async function findCurrentlyClockedInEmployees(organizationId: string) {
 //************************************************************** */
 
 export async function findTimeEntryById(
-  organizationId: string,
+  organizationId: string, shopLocationId: string,
   timeEntryId: string,
 ) {
   return prisma.employeeTimeEntry.findFirst({
@@ -172,6 +175,8 @@ export async function findTimeEntryById(
       id: timeEntryId,
 
       organizationId,
+
+      shopLocationId,
     },
 
     include: timeEntryInclude,
@@ -181,7 +186,7 @@ export async function findTimeEntryById(
 //************************************************************** */
 
 export async function createClockInRecord(
-  organizationId: string,
+  organizationId: string, shopLocationId: string,
   employeeId: string,
   employeeName: string,
   clockInAt: Date,
@@ -213,6 +218,7 @@ export async function createClockInRecord(
     const entry = await transaction.employeeTimeEntry.create({
       data: {
         organizationId,
+        shopLocationId,
 
         employeeId,
 
@@ -239,7 +245,7 @@ export async function createClockInRecord(
 //************************************************************** */
 
 export async function clockOutRecord(
-  organizationId: string,
+  organizationId: string, shopLocationId: string,
   employeeId: string,
   clockOutAt: Date,
 ) {
@@ -247,7 +253,7 @@ export async function clockOutRecord(
     const activeEntry = await transaction.employeeTimeEntry.findFirst({
       where: {
         organizationId,
-
+        shopLocationId,
         employeeId,
 
         status: {
@@ -296,14 +302,14 @@ export async function clockOutRecord(
 //************************************************************** */
 
 export async function createManualTimeEntryRecord(
-  organizationId: string,
+  organizationId: string, shopLocationId: string,
   data: ManualTimeEntryRecordData,
 ) {
   return prisma.$transaction(async (transaction) => {
     const entry = await transaction.employeeTimeEntry.create({
       data: {
         organizationId,
-
+        shopLocationId,
         employeeId: data.employeeId,
 
         employeeName: data.employeeName,
@@ -357,7 +363,7 @@ export async function createManualTimeEntryRecord(
 //************************************************************** */
 
 export async function correctTimeEntryRecord(
-  organizationId: string,
+  organizationId: string, shopLocationId: string,
   timeEntryId: string,
   data: TimeEntryCorrectionData,
 ) {
@@ -367,6 +373,8 @@ export async function correctTimeEntryRecord(
         id: timeEntryId,
 
         organizationId,
+
+        shopLocationId,
       },
     });
 
@@ -510,13 +518,13 @@ export async function correctTimeEntryRecord(
 //************************************************************** */
 
 export async function findEmployeeTimeEntries(
-  organizationId: string,
+  organizationId: string, shopLocationId: string,
   employeeId: string,
 ) {
   return prisma.employeeTimeEntry.findMany({
     where: {
       organizationId,
-
+      shopLocationId,
       employeeId,
     },
 
@@ -543,13 +551,13 @@ export type TimeClockReportFilters = {
 //************************************************************** */
 
 export async function findTimeClockReportEntries(
-  organizationId: string,
+  organizationId: string, shopLocationId: string,
   filters: TimeClockReportFilters,
 ) {
   return prisma.employeeTimeEntry.findMany({
     where: {
       organizationId,
-
+      shopLocationId,
       clockInAt: {
         gte: filters.startDate,
 
@@ -588,12 +596,13 @@ export async function findTimeClockReportEntries(
 //************************************************************** */
 
 export async function findTimeClockReportEmployees(
-  organizationId: string,
+  organizationId: string, shopLocationId: string,
   includeInactive: boolean,
 ) {
   return prisma.employee.findMany({
     where: {
       organizationId,
+      OR: [await employeeLocationFilter(organizationId, shopLocationId), { timeEntries: { some: { organizationId, shopLocationId } } }],
 
       ...(!includeInactive
         ? {
@@ -645,3 +654,15 @@ function calculateWorkedMinutes(
 }
 
 //************************************************************** */
+
+async function employeeLocationFilter(organizationId: string, shopLocationId: string): Promise<Prisma.EmployeeWhereInput> {
+  const location = await prisma.shopLocation.findFirst({ where: { id: shopLocationId, organizationId, status: "ACTIVE" }, select: { isDefault: true } });
+  return { OR: [
+    { membership: { is: { status: "ACTIVE", OR: [{ role: "OWNER" }, { membershipLocations: { some: { organizationId, shopLocationId } } }] } } },
+    ...(location?.isDefault ? [{ membershipId: null }] : []),
+  ] };
+}
+
+export async function findLocationTimeClockEmployee(organizationId: string, shopLocationId: string, employeeId: string) {
+  return prisma.employee.findFirst({ where: { id: employeeId, organizationId, ...(await employeeLocationFilter(organizationId, shopLocationId)) } });
+}

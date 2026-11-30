@@ -1,3 +1,5 @@
+import { requireAuthorizedShopLocation } from "../locations/location-access.middleware.js";
+
 import type { Response } from "express";
 
 import { AppError } from "../../platform/errors/app-error.js";
@@ -57,10 +59,11 @@ export async function createPartReturnHandler(
   response: Response,
 ): Promise<void> {
   const organizationId = requireOrganizationId(request);
+  const shopLocationId = requireAuthorizedShopLocation(request).id;
 
   const input = requireValidatedBody<CreatePartReturnInput>(request);
 
-  const partReturn = await createPartReturn(organizationId, input);
+  const partReturn = await createPartReturn(organizationId,shopLocationId, input);
 
   created(response, partReturn);
 }
@@ -72,10 +75,11 @@ export async function listPartReturnsHandler(
   response: Response,
 ): Promise<void> {
   const organizationId = requireOrganizationId(request);
+  const shopLocationId = requireAuthorizedShopLocation(request).id;
 
   const query = requireValidatedQuery<ListPartReturnsQueryInput>(request);
 
-  const partReturns = await listPartReturns(organizationId, query);
+  const partReturns = await listPartReturns(organizationId,shopLocationId, query);
 
   ok(response, partReturns);
 }
@@ -87,10 +91,11 @@ export async function getPartReturnHandler(
   response: Response,
 ): Promise<void> {
   const organizationId = requireOrganizationId(request);
+  const shopLocationId = requireAuthorizedShopLocation(request).id;
 
   const { partReturnId } = requireValidatedParams<PartReturnIdInput>(request);
 
-  const partReturn = await getPartReturnById(organizationId, partReturnId);
+  const partReturn = await getPartReturnById(organizationId,shopLocationId, partReturnId);
 
   ok(response, partReturn);
 }
@@ -102,6 +107,7 @@ export async function updatePartReturnHandler(
   response: Response,
 ): Promise<void> {
   const organizationId = requireOrganizationId(request);
+  const shopLocationId = requireAuthorizedShopLocation(request).id;
 
   const { partReturnId } = requireValidatedParams<PartReturnIdInput>(request);
 
@@ -109,6 +115,7 @@ export async function updatePartReturnHandler(
 
   const partReturn = await updatePartReturn(
     organizationId,
+    shopLocationId,
     partReturnId,
     input,
   );
@@ -123,10 +130,11 @@ export async function shipPartReturnHandler(
   response: Response,
 ): Promise<void> {
   const organizationId = requireOrganizationId(request);
+  const shopLocationId = requireAuthorizedShopLocation(request).id;
 
   const { partReturnId } = requireValidatedParams<PartReturnIdInput>(request);
 
-  const partReturn = await shipPartReturn(organizationId, partReturnId);
+  const partReturn = await shipPartReturn(organizationId,shopLocationId, partReturnId);
 
   ok(response, partReturn);
 }
@@ -138,6 +146,7 @@ export async function updatePartReturnCreditHandler(
   response: Response,
 ): Promise<void> {
   const organizationId = requireOrganizationId(request);
+  const shopLocationId = requireAuthorizedShopLocation(request).id;
 
   const { partReturnId } = requireValidatedParams<PartReturnIdInput>(request);
 
@@ -145,6 +154,7 @@ export async function updatePartReturnCreditHandler(
 
   const partReturn = await updatePartReturnCredit(
     organizationId,
+    shopLocationId,
     partReturnId,
     input,
   );
@@ -159,6 +169,7 @@ export async function closePartReturnHandler(
   response: Response,
 ): Promise<void> {
   const organizationId = requireOrganizationId(request);
+  const shopLocationId = requireAuthorizedShopLocation(request).id;
 
   const { partReturnId } = requireValidatedParams<PartReturnIdInput>(request);
 
@@ -166,6 +177,7 @@ export async function closePartReturnHandler(
 
   const partReturn = await closePartReturn(
     organizationId,
+    shopLocationId,
     partReturnId,
     membershipId,
   );
@@ -180,10 +192,11 @@ export async function archivePartReturnHandler(
   response: Response,
 ): Promise<void> {
   const organizationId = requireOrganizationId(request);
+  const shopLocationId = requireAuthorizedShopLocation(request).id;
 
   const { partReturnId } = requireValidatedParams<PartReturnIdInput>(request);
 
-  const partReturn = await archivePartReturn(organizationId, partReturnId);
+  const partReturn = await archivePartReturn(organizationId,shopLocationId, partReturnId);
 
   ok(response, partReturn);
 }

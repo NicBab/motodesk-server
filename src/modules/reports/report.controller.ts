@@ -1,4 +1,5 @@
-import { getRequestContext } from "../../platform/request/request.context.js";
+import { requireAuthorizedShopLocation } from "../locations/location-access.middleware.js";
+import { prisma } from "../../config/prisma.js";
 import type { Response } from "express";
 
 import { AppError } from "../../platform/errors/app-error.js";
@@ -38,17 +39,32 @@ export async function getReportOverviewHandler(
 ): Promise<void> {
   const organizationId = requireOrganizationId(request);
 
-  if (getRequestContext().membership?.role !== "OWNER") {
-    throw new AppError(403, "Organization-wide reports require owner access.", {
-      code: "ORGANIZATION_REPORT_OWNER_REQUIRED",
-    });
-  }
+  const shopLocationId = requireAuthorizedShopLocation(request).id;
 
   const query = requireValidatedQuery<ReportOverviewQueryInput>(request);
 
-  const report = await getReportOverview(organizationId, query);
+  const report = await getReportOverview(organizationId, query, shopLocationId);
 
   ok(response, report);
 }
 
 //************************************************************** */
+
+export async function getExecutiveReportHandler(
+  request: AuthenticatedRequest,
+  response: Response,
+): Promise<void> {
+  const organizationId = requireOrganizationId(request);
+  const query = requireValidatedQuery<ReportOverviewQueryInput>(request);
+  const locations = await prisma.shopLocation.findMany({
+    where: { organizationId },
+    select: { id: true, name: true, code: true, status: true },
+    orderBy: { name: "asc" },
+  });
+  const reports = await Promise.all(locations.map(async (location) => ({
+    location,
+    summary: (await getReportOverview(organizationId, query, location.id)).summary,
+  })));
+  const consolidated = await getReportOverview(organizationId, query);
+  ok(response, { period: consolidated.period, summary: consolidated.summary, locations: reports });
+}

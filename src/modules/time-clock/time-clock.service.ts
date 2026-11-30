@@ -2,7 +2,7 @@ import { AppError } from "../../platform/errors/app-error.js";
 
 import { verifyPassword } from "../auth/security/password.service.js";
 
-import { findEmployeeById } from "../employees/employee.repository.js";
+import { findLocationTimeClockEmployee } from "./time-clock.repository.js";
 
 import {
   clockOutRecord,
@@ -28,12 +28,12 @@ import type {
 //************************************************************** */
 
 export async function getEmployeeClockStatus(
-  organizationId: string,
+  organizationId: string, shopLocationId: string,
   employeeId: string,
 ) {
-  const employee = await requireClockEmployee(organizationId, employeeId);
+  const employee = await requireClockEmployee(organizationId, shopLocationId, employeeId);
 
-  const activeEntry = await findActiveTimeEntry(organizationId, employeeId);
+  const activeEntry = await findActiveTimeEntry(organizationId, shopLocationId, employeeId);
 
   return {
     employee: {
@@ -56,23 +56,23 @@ export async function getEmployeeClockStatus(
 
 //************************************************************** */
 
-export async function getCurrentlyClockedIn(organizationId: string) {
-  return findCurrentlyClockedInEmployees(organizationId);
+export async function getCurrentlyClockedIn(organizationId: string, shopLocationId: string) {
+  return findCurrentlyClockedInEmployees(organizationId, shopLocationId);
 }
 
 //************************************************************** */
 
 export async function clockEmployeeIn(
-  organizationId: string,
+  organizationId: string, shopLocationId: string,
   employeeId: string,
   pin: string,
 ) {
-  const employee = await requireClockEmployee(organizationId, employeeId);
+  const employee = await requireClockEmployee(organizationId, shopLocationId, employeeId);
 
   await verifyEmployeePin(employee.pinHash, pin);
 
   const result = await createClockInRecord(
-    organizationId,
+    organizationId, shopLocationId,
     employee.id,
     formatEmployeeName(employee),
     new Date(),
@@ -96,15 +96,15 @@ export async function clockEmployeeIn(
 //************************************************************** */
 
 export async function clockEmployeeOut(
-  organizationId: string,
+  organizationId: string, shopLocationId: string,
   employeeId: string,
   pin: string,
 ) {
-  const employee = await requireClockEmployee(organizationId, employeeId);
+  const employee = await requireClockEmployee(organizationId, shopLocationId, employeeId);
 
   await verifyEmployeePin(employee.pinHash, pin);
 
-  const result = await clockOutRecord(organizationId, employeeId, new Date());
+  const result = await clockOutRecord(organizationId, shopLocationId, employeeId, new Date());
 
   if ("noActiveEntry" in result && result.noActiveEntry) {
     throw new AppError(409, "No active clock-in was found for this employee.", {
@@ -124,11 +124,11 @@ export async function clockEmployeeOut(
 //************************************************************** */
 
 export async function createManualTimeEntry(
-  organizationId: string,
+  organizationId: string, shopLocationId: string,
   input: CreateManualTimeEntryInput,
   manager: ManagerTimeContext,
 ) {
-  const employee = await findEmployeeById(organizationId, input.employeeId);
+  const employee = await findLocationTimeClockEmployee(organizationId, shopLocationId, input.employeeId);
 
   if (!employee) {
     throw new AppError(404, "Employee not found.", {
@@ -148,7 +148,7 @@ export async function createManualTimeEntry(
     input.breakMinutes,
   );
 
-  return createManualTimeEntryRecord(organizationId, {
+  return createManualTimeEntryRecord(organizationId, shopLocationId, {
     employeeId: employee.id,
 
     employeeName: formatEmployeeName(employee),
@@ -172,7 +172,7 @@ export async function createManualTimeEntry(
 //************************************************************** */
 
 export async function correctTimeEntry(
-  organizationId: string,
+  organizationId: string, shopLocationId: string,
   timeEntryId: string,
   input: CorrectTimeEntryInput,
   manager: ManagerTimeContext,
@@ -187,7 +187,7 @@ export async function correctTimeEntry(
     });
   }
 
-  const result = await correctTimeEntryRecord(organizationId, timeEntryId, {
+  const result = await correctTimeEntryRecord(organizationId, shopLocationId, timeEntryId, {
     ...(input.clockInAt !== undefined
       ? {
           clockInAt: input.clockInAt,
@@ -243,10 +243,10 @@ export async function correctTimeEntry(
 //************************************************************** */
 
 export async function getEmployeeTimeHistory(
-  organizationId: string,
+  organizationId: string, shopLocationId: string,
   employeeId: string,
 ) {
-  const employee = await findEmployeeById(organizationId, employeeId);
+  const employee = await findLocationTimeClockEmployee(organizationId, shopLocationId, employeeId);
 
   if (!employee) {
     throw new AppError(404, "Employee not found.", {
@@ -254,16 +254,16 @@ export async function getEmployeeTimeHistory(
     });
   }
 
-  return findEmployeeTimeEntries(organizationId, employeeId);
+  return findEmployeeTimeEntries(organizationId, shopLocationId, employeeId);
 }
 
 //************************************************************** */
 
 async function requireClockEmployee(
-  organizationId: string,
+  organizationId: string, shopLocationId: string,
   employeeId: string,
 ) {
-  const employee = await findTimeClockEmployee(organizationId, employeeId);
+  const employee = await findTimeClockEmployee(organizationId, shopLocationId, employeeId);
 
   if (!employee) {
     throw new AppError(404, "Active employee not found.", {
@@ -302,7 +302,7 @@ async function verifyEmployeePin(
 //************************************************************** */
 
 export async function getTimeClockReport(
-  organizationId: string,
+  organizationId: string, shopLocationId: string,
   query: TimeClockReportQueryInput,
 ) {
   const { startDate, endDate } = resolveReportRange(
@@ -325,7 +325,7 @@ export async function getTimeClockReport(
   //************************************************************** */
 
   if (query.employeeId) {
-    const employee = await findEmployeeById(organizationId, query.employeeId);
+    const employee = await findLocationTimeClockEmployee(organizationId, shopLocationId, query.employeeId);
 
     if (!employee) {
       throw new AppError(404, "Employee not found.", {
@@ -337,7 +337,7 @@ export async function getTimeClockReport(
   //************************************************************** */
 
   const [entries, employees] = await Promise.all([
-    findTimeClockReportEntries(organizationId, {
+    findTimeClockReportEntries(organizationId, shopLocationId, {
       startDate,
 
       endDate,
@@ -351,7 +351,7 @@ export async function getTimeClockReport(
       includeInactive: query.includeInactive,
     }),
 
-    findTimeClockReportEmployees(organizationId, query.includeInactive),
+    findTimeClockReportEmployees(organizationId, shopLocationId, query.includeInactive),
   ]);
 
   //************************************************************** */

@@ -1,3 +1,5 @@
+import { requireLocationAccess } from "../locations/location-access.middleware.js";
+
 import { Router } from "express";
 
 import { requireOrganizationAccess } from "../organizations/organization.middleware.js";
@@ -33,6 +35,7 @@ export const partReturnRouter = Router({
 
 partReturnRouter.use(
   requireOrganizationAccess,
+  requireLocationAccess,
 );
 
 //************************************************************** */

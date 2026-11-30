@@ -93,6 +93,7 @@ export async function getDashboardRepositoryData(
     prisma.part.count({
       where: {
         organizationId,
+        shopLocationId,
 
         isActive: true,
 
@@ -108,6 +109,7 @@ export async function getDashboardRepositoryData(
     prisma.part.findMany({
       where: {
         organizationId,
+        shopLocationId,
 
         isActive: true,
 
@@ -244,6 +246,7 @@ export async function getDashboardRepositoryData(
     prisma.sale.findMany({
       where: {
         organizationId,
+        shopLocationId,
 
         createdAt: {
           gte: monthStart,
@@ -334,6 +337,7 @@ export async function getDashboardRepositoryData(
     prisma.purchaseOrder.findMany({
       where: {
         organizationId,
+        shopLocationId,
 
         isActive: true,
 

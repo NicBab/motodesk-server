@@ -1,3 +1,4 @@
+import { requireAuthorizedShopLocation } from "../locations/location-access.middleware.js";
 import type { Response } from "express";
 
 import { AppError } from "../../platform/errors/app-error.js";
@@ -80,7 +81,7 @@ export async function getTimeClockStatusHandler(
   const { employeeId } =
     requireValidatedParams<TimeClockEmployeeParamsInput>(request);
 
-  ok(response, await getEmployeeClockStatus(organizationId, employeeId));
+  ok(response, await getEmployeeClockStatus(organizationId, requireAuthorizedShopLocation(request).id, employeeId));
 }
 
 //************************************************************** */
@@ -89,7 +90,7 @@ export async function getCurrentlyClockedInHandler(
   request: AuthenticatedRequest,
   response: Response,
 ): Promise<void> {
-  ok(response, await getCurrentlyClockedIn(requireOrganizationId(request)));
+  ok(response, await getCurrentlyClockedIn(requireOrganizationId(request), requireAuthorizedShopLocation(request).id));
 }
 
 //************************************************************** */
@@ -105,7 +106,7 @@ export async function clockEmployeeInHandler(
 
   const { pin } = requireValidatedBody<TimeClockActionInput>(request);
 
-  created(response, await clockEmployeeIn(organizationId, employeeId, pin));
+  created(response, await clockEmployeeIn(organizationId, requireAuthorizedShopLocation(request).id, employeeId, pin));
 }
 
 //************************************************************** */
@@ -121,7 +122,7 @@ export async function clockEmployeeOutHandler(
 
   const { pin } = requireValidatedBody<TimeClockActionInput>(request);
 
-  ok(response, await clockEmployeeOut(organizationId, employeeId, pin));
+  ok(response, await clockEmployeeOut(organizationId, requireAuthorizedShopLocation(request).id, employeeId, pin));
 }
 
 //************************************************************** */
@@ -135,7 +136,7 @@ export async function createManualTimeEntryHandler(
   created(
     response,
     await createManualTimeEntry(
-      requireOrganizationId(request),
+      requireOrganizationId(request), requireAuthorizedShopLocation(request).id,
       input,
       getManagerContext(),
     ),
@@ -156,7 +157,7 @@ export async function correctTimeEntryHandler(
   ok(
     response,
     await correctTimeEntry(
-      requireOrganizationId(request),
+      requireOrganizationId(request), requireAuthorizedShopLocation(request).id,
       timeEntryId,
       input,
       getManagerContext(),
@@ -175,7 +176,7 @@ export async function getEmployeeTimeHistoryHandler(
   const { employeeId } =
     requireValidatedParams<TimeClockEmployeeParamsInput>(request);
 
-  ok(response, await getEmployeeTimeHistory(organizationId, employeeId));
+  ok(response, await getEmployeeTimeHistory(organizationId, requireAuthorizedShopLocation(request).id, employeeId));
 }
 
 //************************************************************** */
@@ -196,7 +197,7 @@ export async function getTimeClockReportHandler(
 
   const report =
     await getTimeClockReport(
-      organizationId,
+      organizationId, requireAuthorizedShopLocation(request).id,
       query,
     );
 

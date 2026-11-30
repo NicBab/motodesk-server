@@ -84,7 +84,7 @@ export async function findPartById(organizationId: string, partId: string, shopL
     where: {
       id: partId,
       organizationId,
-      shopLocationId,
+      ...(shopLocationId !== undefined ? { shopLocationId } : {}),
     },
   });
 }

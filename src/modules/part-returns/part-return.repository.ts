@@ -54,6 +54,7 @@ const partReturnInclude = {
 
 export async function createPartReturnRecord(
   organizationId: string,
+  shopLocationId: string,
   input: CreatePartReturnInput,
   snapshot: PartReturnSnapshot,
 ) {
@@ -81,6 +82,7 @@ export async function createPartReturnRecord(
     return transaction.partReturn.create({
       data: {
         organizationId,
+        shopLocationId,
 
         returnNumber,
 
@@ -128,6 +130,7 @@ export async function createPartReturnRecord(
 
 export async function findPartReturnById(
   organizationId: string,
+  shopLocationId: string,
   partReturnId: string,
 ) {
   return prisma.partReturn.findFirst({
@@ -135,6 +138,7 @@ export async function findPartReturnById(
       id: partReturnId,
 
       organizationId,
+      shopLocationId,
     },
 
     include: partReturnInclude,
@@ -145,11 +149,13 @@ export async function findPartReturnById(
 
 export async function findPartReturnsByOrganization(
   organizationId: string,
+  shopLocationId: string,
   query: ListPartReturnsQueryInput,
 ) {
   return prisma.partReturn.findMany({
     where: {
       organizationId,
+      shopLocationId,
 
       ...(query.returnType !== undefined
         ? {
@@ -268,6 +274,7 @@ export async function findPartReturnsByOrganization(
 
 export async function updatePartReturnRecord(
   organizationId: string,
+  shopLocationId: string,
   partReturnId: string,
   input: UpdatePartReturnInput,
   snapshot?: Partial<PartReturnSnapshot>,
@@ -277,6 +284,7 @@ export async function updatePartReturnRecord(
       id: partReturnId,
 
       organizationId,
+      shopLocationId,
     },
 
     data: {
@@ -347,6 +355,7 @@ export async function updatePartReturnRecord(
 
 export async function updatePartReturnCreditRecord(
   organizationId: string,
+  shopLocationId: string,
   partReturnId: string,
   input: UpdatePartReturnCreditInput,
 ) {
@@ -355,6 +364,7 @@ export async function updatePartReturnCreditRecord(
       id: partReturnId,
 
       organizationId,
+      shopLocationId,
     },
 
     data: {
@@ -369,6 +379,7 @@ export async function updatePartReturnCreditRecord(
 
 export async function updatePartReturnStatusRecord(
   organizationId: string,
+  shopLocationId: string,
   partReturnId: string,
   status: "PENDING" | "SHIPPED" | "CREDITED" | "CLOSED",
 ) {
@@ -377,6 +388,7 @@ export async function updatePartReturnStatusRecord(
       id: partReturnId,
 
       organizationId,
+      shopLocationId,
     },
 
     data: {
@@ -389,6 +401,7 @@ export async function updatePartReturnStatusRecord(
 
 export async function archivePartReturnRecord(
   organizationId: string,
+  shopLocationId: string,
   partReturnId: string,
 ) {
   return prisma.partReturn.updateMany({
@@ -396,6 +409,7 @@ export async function archivePartReturnRecord(
       id: partReturnId,
 
       organizationId,
+      shopLocationId,
     },
 
     data: {
@@ -408,6 +422,7 @@ export async function archivePartReturnRecord(
 
 export async function recordPartReturnCreditRecord(
   organizationId: string,
+  shopLocationId: string,
   partReturnId: string,
   input: UpdatePartReturnCreditInput,
 ) {
@@ -416,6 +431,7 @@ export async function recordPartReturnCreditRecord(
       id: partReturnId,
 
       organizationId,
+      shopLocationId,
 
       status: "SHIPPED",
     },
@@ -438,6 +454,7 @@ export async function recordPartReturnCreditRecord(
 
 export async function closePartReturnToInventoryRecord(
   organizationId: string,
+  shopLocationId: string,
   partReturnId: string,
   membershipId: string | null,
 ) {
@@ -447,6 +464,7 @@ export async function closePartReturnToInventoryRecord(
         id: partReturnId,
 
         organizationId,
+        shopLocationId,
 
         status: "PENDING",
       },
@@ -456,11 +474,18 @@ export async function closePartReturnToInventoryRecord(
       return null;
     }
 
+    const part = await transaction.part.findFirst({
+      where: { id: partReturn.partId, organizationId, shopLocationId },
+      select: { id: true },
+    });
+    if (!part) return null;
+
     const closeResult = await transaction.partReturn.updateMany({
       where: {
         id: partReturnId,
 
         organizationId,
+        shopLocationId,
 
         status: "PENDING",
       },

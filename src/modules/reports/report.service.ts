@@ -45,6 +45,7 @@ type ReportTimeEntry = Awaited<
 export async function getReportOverview(
   organizationId: string,
   query: ReportOverviewQueryInput,
+  shopLocationId?: string,
 ): Promise<ReportsOverview> {
   const [
     repairOrders,
@@ -54,17 +55,17 @@ export async function getReportOverview(
     pickedUpRepairOrders,
     yearSources,
   ] = await Promise.all([
-    findReportRepairOrders(organizationId, query.start, query.end),
+    findReportRepairOrders(organizationId, query.start, query.end, shopLocationId),
 
-    findReportSales(organizationId, query.start, query.end),
+    findReportSales(organizationId, query.start, query.end, shopLocationId),
 
-    findReportTimeEntries(organizationId, query.start, query.end),
+    findReportTimeEntries(organizationId, query.start, query.end, shopLocationId),
 
-    findReportCashieredRepairOrders(organizationId, query.start, query.end),
+    findReportCashieredRepairOrders(organizationId, query.start, query.end, shopLocationId),
 
-    findReportPickedUpRepairOrders(organizationId, query.start, query.end),
+    findReportPickedUpRepairOrders(organizationId, query.start, query.end, shopLocationId),
 
-    findReportYearSources(organizationId),
+    findReportYearSources(organizationId, shopLocationId),
   ]);
 
   //************************************************************** */

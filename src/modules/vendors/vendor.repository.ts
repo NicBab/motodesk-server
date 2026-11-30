@@ -58,7 +58,7 @@ export async function findVendorById(organizationId: string, vendorId: string, s
       id: vendorId,
 
       organizationId,
-      shopLocationId,
+      ...(shopLocationId !== undefined ? { shopLocationId } : {}),
     },
   });
 }
@@ -69,6 +69,7 @@ export async function findVendorByName(organizationId: string, shopLocationId: s
   return prisma.vendor.findFirst({
     where: {
       organizationId,
+      shopLocationId,
       name,
     },
   });

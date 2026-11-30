@@ -1,3 +1,5 @@
+import { deliverMembershipInvitation } from "../../platform/email/membership-invitation-email.service.js";
+
 import type { Response } from "express";
 
 import type {
@@ -172,7 +174,7 @@ export async function createMembershipInvitationHandler(
 
   // The service explicitly constructs this response, including
   // the newly generated token used by the invitation workflow.
-  created(response, result);
+  created(response, { ...result, emailDelivery: await deliverMembershipInvitation(result) });
 }
 
 //************************************************************** */
@@ -250,7 +252,7 @@ export async function refreshMembershipInvitationHandler(
 
   // As with creation, this service explicitly constructs the
   // public invitation and newly generated replacement token.
-  ok(response, result);
+  ok(response, { ...result, emailDelivery: await deliverMembershipInvitation(result) });
 }
 
 //************************************************************** */
