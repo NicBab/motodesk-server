@@ -1,3 +1,4 @@
+import { defaultShopLocationId } from "../helpers/service-bay-location.fixture.js";
 import assert from "node:assert/strict";
 
 import { describe, it } from "node:test";
@@ -237,6 +238,7 @@ describe("Reports overview integration", () => {
     await prisma.employeeTimeEntry.create({
       data: {
         organizationId: fixture.organizationId,
+        shopLocationId: await defaultShopLocationId(fixture.organizationId),
 
         employeeId: employee.id,
 
@@ -464,7 +466,7 @@ describe("Reports overview integration", () => {
     const fixture = await createReportFixture();
 
     const response = await fixture.agent
-      .get(`/api/v1/organizations/${fixture.organizationId}/reports/overview`)
+      .get(`/api/v1/organizations/${fixture.organizationId}/reports/overview`).set("X-Shop-Location-Id", await defaultShopLocationId(fixture.organizationId))
       .query({
         start: fixture.periodEnd.toISOString(),
 

@@ -1,3 +1,4 @@
+import { defaultShopLocationId } from "../helpers/service-bay-location.fixture.js";
 import assert from "node:assert/strict";
 
 import { describe, it } from "node:test";
@@ -30,7 +31,7 @@ describe("Purchase Order draft editing integration", () => {
     const updateResponse = await agent
       .patch(
         `/api/v1/organizations/${organizationId}/purchase-orders/${purchaseOrderId}`,
-      )
+      ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
       .send({
         vendorId,
         vendorReference: "EDITED-DRAFT",
@@ -95,7 +96,7 @@ describe("Purchase Order draft editing integration", () => {
     const orderResponse = await agent
       .post(
         `/api/v1/organizations/${organizationId}/purchase-orders/${purchaseOrderId}/order`,
-      )
+      ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
       .send({});
 
     assert.equal(orderResponse.status, 200);
@@ -104,7 +105,7 @@ describe("Purchase Order draft editing integration", () => {
     const rejectedEditResponse = await agent
       .patch(
         `/api/v1/organizations/${organizationId}/purchase-orders/${purchaseOrderId}`,
-      )
+      ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
       .send({
         notes: "This must not be accepted after ordering.",
         lines: [
@@ -121,7 +122,7 @@ describe("Purchase Order draft editing integration", () => {
 
     const finalResponse = await agent.get(
       `/api/v1/organizations/${organizationId}/purchase-orders/${purchaseOrderId}`,
-    );
+    ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId));
 
     assert.equal(finalResponse.status, 200);
     assert.equal(finalResponse.body.data.status, "ORDERED");

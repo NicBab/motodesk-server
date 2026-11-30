@@ -1,3 +1,4 @@
+import { defaultShopLocationId } from "../helpers/service-bay-location.fixture.js";
 import assert from "node:assert/strict";
 
 import { describe, it } from "node:test";
@@ -16,7 +17,7 @@ describe("Purchase Order receipt history integration", () => {
     // Vendor
 
     const vendorResponse = await agent
-      .post(`/api/v1/organizations/${organizationId}/vendors`)
+      .post(`/api/v1/organizations/${organizationId}/vendors`).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
       .send({
         name: `Receipt History Vendor ${unique}`,
       });
@@ -67,7 +68,7 @@ describe("Purchase Order receipt history integration", () => {
     // Repair Order
 
     const repairOrderResponse = await agent
-      .post(`/api/v1/organizations/${organizationId}/repair-orders`)
+      .post(`/api/v1/organizations/${organizationId}/repair-orders`).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
       .send({
         customerId,
         vehicleId,
@@ -83,7 +84,7 @@ describe("Purchase Order receipt history integration", () => {
     // Inventory parts
 
     const partOneResponse = await agent
-      .post(`/api/v1/organizations/${organizationId}/parts`)
+      .post(`/api/v1/organizations/${organizationId}/parts`).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
       .send({
         partNumber: `RECEIPT-A-${unique}`,
 
@@ -101,7 +102,7 @@ describe("Purchase Order receipt history integration", () => {
     const partOneId = partOneResponse.body.data.id;
 
     const partTwoResponse = await agent
-      .post(`/api/v1/organizations/${organizationId}/parts`)
+      .post(`/api/v1/organizations/${organizationId}/parts`).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
       .send({
         partNumber: `RECEIPT-B-${unique}`,
 
@@ -124,7 +125,7 @@ describe("Purchase Order receipt history integration", () => {
     const roPartOneResponse = await agent
       .post(
         `/api/v1/organizations/${organizationId}/repair-orders/${repairOrderId}/part-lines`,
-      )
+      ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
       .send({
         partId: partOneId,
 
@@ -154,7 +155,7 @@ describe("Purchase Order receipt history integration", () => {
     const roPartTwoResponse = await agent
       .post(
         `/api/v1/organizations/${organizationId}/repair-orders/${repairOrderId}/part-lines`,
-      )
+      ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
       .send({
         partId: partTwoId,
 
@@ -185,7 +186,7 @@ describe("Purchase Order receipt history integration", () => {
       const toBeOrderedResponse = await agent
         .post(
           `/api/v1/organizations/${organizationId}/repair-orders/${repairOrderId}/part-lines/${partLineId}/to-be-ordered`,
-        )
+        ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
         .send({});
 
       assert.equal(toBeOrderedResponse.status, 200);
@@ -197,7 +198,7 @@ describe("Purchase Order receipt history integration", () => {
     const requestApprovalResponse = await agent
       .post(
         `/api/v1/organizations/${organizationId}/repair-orders/${repairOrderId}/approval/request`,
-      )
+      ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
       .send({
         notes: "Receipt history estimate ready.",
       });
@@ -207,7 +208,7 @@ describe("Purchase Order receipt history integration", () => {
     const approveResponse = await agent
       .post(
         `/api/v1/organizations/${organizationId}/repair-orders/${repairOrderId}/approval/approve`,
-      )
+      ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
       .send({
         approvalMethod: "PHONE",
 
@@ -221,7 +222,7 @@ describe("Purchase Order receipt history integration", () => {
     const partsReviewResponse = await agent
       .post(
         `/api/v1/organizations/${organizationId}/repair-orders/${repairOrderId}/parts-review/complete`,
-      )
+      ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
       .send({
         notes: "Both blocking parts must be ordered.",
       });
@@ -234,7 +235,7 @@ describe("Purchase Order receipt history integration", () => {
     // Create two-line PO
 
     const createPurchaseOrderResponse = await agent
-      .post(`/api/v1/organizations/${organizationId}/purchase-orders`)
+      .post(`/api/v1/organizations/${organizationId}/purchase-orders`).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
       .send({
         vendorId,
 
@@ -275,7 +276,7 @@ describe("Purchase Order receipt history integration", () => {
 
     const orderResponse = await agent.post(
       `/api/v1/organizations/${organizationId}/purchase-orders/${purchaseOrderId}/order`,
-    );
+    ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId));
 
     assert.equal(orderResponse.status, 200);
 
@@ -289,7 +290,7 @@ describe("Purchase Order receipt history integration", () => {
     const receiveResponse = await agent
       .post(
         `/api/v1/organizations/${organizationId}/purchase-orders/${purchaseOrderId}/receive`,
-      )
+      ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
       .send({
         invoiceNumber: "INV-HISTORY-1001",
 
@@ -384,7 +385,7 @@ describe("Purchase Order receipt history integration", () => {
 
     const partOneAfter = await agent.get(
       `/api/v1/organizations/${organizationId}/parts/${partOneId}`,
-    );
+    ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId));
 
     assert.equal(partOneAfter.status, 200);
     assert.equal(Number(partOneAfter.body.data.qtyOnHand), 2);
@@ -392,7 +393,7 @@ describe("Purchase Order receipt history integration", () => {
 
     const partTwoAfter = await agent.get(
       `/api/v1/organizations/${organizationId}/parts/${partTwoId}`,
-    );
+    ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId));
 
     assert.equal(partTwoAfter.status, 200);
     assert.equal(Number(partTwoAfter.body.data.qtyOnHand), 1);
@@ -403,7 +404,7 @@ describe("Purchase Order receipt history integration", () => {
 
     const roPartOneAfter = await agent.get(
       `/api/v1/organizations/${organizationId}/repair-orders/${repairOrderId}/part-lines/${roPartOneId}`,
-    );
+    ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId));
 
     assert.equal(roPartOneAfter.status, 200);
     assert.equal(roPartOneAfter.body.data.status, "RECEIVED");
@@ -411,29 +412,51 @@ describe("Purchase Order receipt history integration", () => {
 
     const roPartTwoAfter = await agent.get(
       `/api/v1/organizations/${organizationId}/repair-orders/${repairOrderId}/part-lines/${roPartTwoId}`,
-    );
+    ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId));
 
     assert.equal(roPartTwoAfter.status, 200);
     assert.equal(roPartTwoAfter.body.data.status, "RECEIVED");
     assert.equal(Number(roPartTwoAfter.body.data.receivedQty), 1);
 
     //************************************************************** */
-    // Corrected lifecycle: final blocking receipt releases RO directly
+    // Received parts must be staged before the RO is ready.
 
     const repairOrderAfter = await agent.get(
       `/api/v1/organizations/${organizationId}/repair-orders/${repairOrderId}`,
-    );
+    ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId));
 
     assert.equal(repairOrderAfter.status, 200);
 
-    assert.equal(repairOrderAfter.body.data.status, "READY_TO_WORK");
+    assert.equal(repairOrderAfter.body.data.status, "WAITING_ON_PARTS");
+    for (const [partLineId, quantity] of [[roPartOneId, 2], [roPartTwoId, 1]] as const) {
+      const partLineUrl = `/api/v1/organizations/${organizationId}/repair-orders/${repairOrderId}/part-lines/${partLineId}`;
+      const locationId = await defaultShopLocationId(organizationId);
+      const allocation = await agent.post(`${partLineUrl}/allocate`)
+        .set("X-Shop-Location-Id", locationId).send({ quantity });
+      assert.equal(allocation.status, 200, JSON.stringify(allocation.body));
+      assert.equal(Number(allocation.body.data.allocatedQty), quantity);
+      const pull = await agent.post(`${partLineUrl}/pull`)
+        .set("X-Shop-Location-Id", locationId).send({ quantity });
+      assert.equal(pull.status, 200, JSON.stringify(pull.body));
+      assert.equal(Number(pull.body.data.pulledQty), quantity);
+      const staged = await agent.post(
+        `/api/v1/organizations/${organizationId}/repair-orders/${repairOrderId}/part-lines/${partLineId}/stage`,
+      ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId)).send({ notes: "Receipt staged." });
+      assert.equal(staged.status, 200, JSON.stringify(staged.body));
+      assert.equal(staged.body.data.status, "STAGED");
+    }
+    const ready = await agent.get(
+      `/api/v1/organizations/${organizationId}/repair-orders/${repairOrderId}`,
+    ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId));
+    assert.equal(ready.status, 200);
+    assert.equal(ready.body.data.status, "READY_TO_WORK");
 
     //************************************************************** */
     // Receipt persists when PO is fetched later
 
     const fetchedPurchaseOrder = await agent.get(
       `/api/v1/organizations/${organizationId}/purchase-orders/${purchaseOrderId}`,
-    );
+    ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId));
 
     assert.equal(fetchedPurchaseOrder.status, 200);
 
@@ -461,7 +484,7 @@ describe("Purchase Order receipt history integration", () => {
     // Vendor
 
     const vendorResponse = await agent
-      .post(`/api/v1/organizations/${organizationId}/vendors`)
+      .post(`/api/v1/organizations/${organizationId}/vendors`).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
       .send({
         name: `Special Order Receipt Vendor ${unique}`,
       });
@@ -474,7 +497,7 @@ describe("Purchase Order receipt history integration", () => {
     // Manual / special-order PO line
 
     const createResponse = await agent
-      .post(`/api/v1/organizations/${organizationId}/purchase-orders`)
+      .post(`/api/v1/organizations/${organizationId}/purchase-orders`).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
       .send({
         vendorId,
 
@@ -504,7 +527,7 @@ describe("Purchase Order receipt history integration", () => {
 
     const orderResponse = await agent.post(
       `/api/v1/organizations/${organizationId}/purchase-orders/${purchaseOrderId}/order`,
-    );
+    ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId));
 
     assert.equal(orderResponse.status, 200);
 
@@ -516,7 +539,7 @@ describe("Purchase Order receipt history integration", () => {
     const receiveResponse = await agent
       .post(
         `/api/v1/organizations/${organizationId}/purchase-orders/${purchaseOrderId}/receive`,
-      )
+      ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
       .send({
         invoiceNumber: "SPECIAL-INV-1",
 
@@ -583,7 +606,7 @@ describe("Purchase Order receipt history integration", () => {
     const unique = Date.now().toString();
 
     const vendorResponse = await agent
-      .post(`/api/v1/organizations/${organizationId}/vendors`)
+      .post(`/api/v1/organizations/${organizationId}/vendors`).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
       .send({
         name: `Atomic Receipt Vendor ${unique}`,
       });
@@ -593,7 +616,7 @@ describe("Purchase Order receipt history integration", () => {
     const vendorId = vendorResponse.body.data.id;
 
     const partResponse = await agent
-      .post(`/api/v1/organizations/${organizationId}/parts`)
+      .post(`/api/v1/organizations/${organizationId}/parts`).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
       .send({
         partNumber: `ATOMIC-RECEIPT-${unique}`,
 
@@ -611,7 +634,7 @@ describe("Purchase Order receipt history integration", () => {
     const partId = partResponse.body.data.id;
 
     const createResponse = await agent
-      .post(`/api/v1/organizations/${organizationId}/purchase-orders`)
+      .post(`/api/v1/organizations/${organizationId}/purchase-orders`).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
       .send({
         vendorId,
 
@@ -634,7 +657,7 @@ describe("Purchase Order receipt history integration", () => {
 
     const orderResponse = await agent.post(
       `/api/v1/organizations/${organizationId}/purchase-orders/${purchaseOrderId}/order`,
-    );
+    ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId));
 
     assert.equal(orderResponse.status, 200);
 
@@ -644,7 +667,7 @@ describe("Purchase Order receipt history integration", () => {
     const receiveResponse = await agent
       .post(
         `/api/v1/organizations/${organizationId}/purchase-orders/${purchaseOrderId}/receive`,
-      )
+      ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
       .send({
         invoiceNumber: "INVALID-OVER-RECEIPT",
 
@@ -669,7 +692,7 @@ describe("Purchase Order receipt history integration", () => {
 
     const fetchedPurchaseOrder = await agent.get(
       `/api/v1/organizations/${organizationId}/purchase-orders/${purchaseOrderId}`,
-    );
+    ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId));
 
     assert.equal(fetchedPurchaseOrder.status, 200);
 
@@ -679,7 +702,7 @@ describe("Purchase Order receipt history integration", () => {
 
     const fetchedPart = await agent.get(
       `/api/v1/organizations/${organizationId}/parts/${partId}`,
-    );
+    ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId));
 
     assert.equal(fetchedPart.status, 200);
 

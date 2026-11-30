@@ -1,3 +1,4 @@
+import { defaultShopLocationId } from "../helpers/service-bay-location.fixture.js";
 import assert from "node:assert/strict";
 
 import { describe, it } from "node:test";
@@ -39,7 +40,7 @@ async function createSaleFixture(
   label: string,
 ) {
   const partResponse = await agent
-    .post(`/api/v1/organizations/${organizationId}/parts`)
+    .post(`/api/v1/organizations/${organizationId}/parts`).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
     .send({
       partNumber: `RETURN-${label}-${suffix}`,
       description: `${label} protected return part`,
@@ -55,7 +56,7 @@ async function createSaleFixture(
   //************************************************************** */
 
   const saleResponse = await agent
-    .post(`/api/v1/organizations/${organizationId}/sales`)
+    .post(`/api/v1/organizations/${organizationId}/sales`).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
     .send({
       taxRate: 0,
 
@@ -227,7 +228,7 @@ describe("Sale return tenant isolation integration", () => {
       await agent
         .post(
           `/api/v1/organizations/${organizationAId}/sales/${fixtureB.saleId}/returns`,
-        )
+        ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationAId))
         .send({
           reason: "WRONG_PART",
 
@@ -271,7 +272,7 @@ describe("Sale return tenant isolation integration", () => {
       await agent
         .post(
           `/api/v1/organizations/${organizationAId}/sales/${fixtureA.saleId}/returns`,
-        )
+        ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationAId))
         .send({
           reason: "WRONG_PART",
 
@@ -336,7 +337,7 @@ describe("Sale return tenant isolation integration", () => {
       await agent
         .post(
           `/api/v1/organizations/${organizationAId}/sales/${fixtureA.saleId}/returns`,
-        )
+        ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationAId))
         .send({
           reason: "WRONG_PART",
 

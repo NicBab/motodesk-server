@@ -1,3 +1,4 @@
+import { defaultShopLocationId } from "../helpers/service-bay-location.fixture.js";
 import assert from "node:assert/strict";
 
 import { describe, it } from "node:test";
@@ -18,7 +19,7 @@ describe("Vendor integration", () => {
     // Create
 
     const createResponse = await agent
-      .post(`/api/v1/organizations/${organizationId}/vendors`)
+      .post(`/api/v1/organizations/${organizationId}/vendors`).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
       .send({
         name: vendorName,
 
@@ -66,7 +67,7 @@ describe("Vendor integration", () => {
 
     const getResponse = await agent.get(
       `/api/v1/organizations/${organizationId}/vendors/${vendorId}`,
-    );
+    ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId));
 
     assert.equal(getResponse.status, 200);
 
@@ -76,7 +77,7 @@ describe("Vendor integration", () => {
     // Search active
 
     const searchResponse = await agent
-      .get(`/api/v1/organizations/${organizationId}/vendors`)
+      .get(`/api/v1/organizations/${organizationId}/vendors`).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
       .query({
         search: vendorName,
 
@@ -96,7 +97,7 @@ describe("Vendor integration", () => {
     // Update
 
     const updateResponse = await agent
-      .patch(`/api/v1/organizations/${organizationId}/vendors/${vendorId}`)
+      .patch(`/api/v1/organizations/${organizationId}/vendors/${vendorId}`).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
       .send({
         phone: "3375559999",
 
@@ -115,7 +116,7 @@ describe("Vendor integration", () => {
     // Reject duplicate
 
     const duplicateResponse = await agent
-      .post(`/api/v1/organizations/${organizationId}/vendors`)
+      .post(`/api/v1/organizations/${organizationId}/vendors`).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
       .send({
         name: vendorName,
       });
@@ -129,7 +130,7 @@ describe("Vendor integration", () => {
 
     const archiveResponse = await agent.post(
       `/api/v1/organizations/${organizationId}/vendors/${vendorId}/archive`,
-    );
+    ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId));
 
     assert.equal(archiveResponse.status, 200);
 
@@ -139,7 +140,7 @@ describe("Vendor integration", () => {
     // No longer in active list
 
     const activeAfterArchiveResponse = await agent
-      .get(`/api/v1/organizations/${organizationId}/vendors`)
+      .get(`/api/v1/organizations/${organizationId}/vendors`).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
       .query({
         isActive: "true",
       });
@@ -157,7 +158,7 @@ describe("Vendor integration", () => {
     // Appears in archived list
 
     const archivedResponse = await agent
-      .get(`/api/v1/organizations/${organizationId}/vendors`)
+      .get(`/api/v1/organizations/${organizationId}/vendors`).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
       .query({
         isActive: "false",
       });
@@ -176,7 +177,7 @@ describe("Vendor integration", () => {
 
     const secondArchiveResponse = await agent.post(
       `/api/v1/organizations/${organizationId}/vendors/${vendorId}/archive`,
-    );
+    ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId));
 
     assert.equal(secondArchiveResponse.status, 400);
 
@@ -187,7 +188,7 @@ describe("Vendor integration", () => {
 
     const restoreResponse = await agent.post(
       `/api/v1/organizations/${organizationId}/vendors/${vendorId}/restore`,
-    );
+    ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId));
 
     assert.equal(restoreResponse.status, 200);
 
@@ -197,7 +198,7 @@ describe("Vendor integration", () => {
     // Back in active list
 
     const activeAfterRestoreResponse = await agent
-      .get(`/api/v1/organizations/${organizationId}/vendors`)
+      .get(`/api/v1/organizations/${organizationId}/vendors`).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
       .query({
         isActive: "true",
       });
@@ -215,7 +216,7 @@ describe("Vendor integration", () => {
     // No longer archived
 
     const archivedAfterRestoreResponse = await agent
-      .get(`/api/v1/organizations/${organizationId}/vendors`)
+      .get(`/api/v1/organizations/${organizationId}/vendors`).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
       .query({
         isActive: "false",
       });
@@ -234,7 +235,7 @@ describe("Vendor integration", () => {
 
     const secondRestoreResponse = await agent.post(
       `/api/v1/organizations/${organizationId}/vendors/${vendorId}/restore`,
-    );
+    ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId));
 
     assert.equal(secondRestoreResponse.status, 400);
 

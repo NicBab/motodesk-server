@@ -1,3 +1,4 @@
+import { defaultShopLocationId } from "../helpers/service-bay-location.fixture.js";
 import assert from "node:assert/strict";
 
 import { describe, it } from "node:test";
@@ -126,7 +127,7 @@ describe(
           await agent
             .post(
               `/api/v1/organizations/${organizationBId}/time-clock/entries/manual`,
-            )
+            ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationBId))
             .send({
               employeeId:
                 employeeB.id,
@@ -162,7 +163,7 @@ describe(
           await agent
             .post(
               `/api/v1/organizations/${organizationBId}/time-clock/employees/${employeeB.id}/clock-in`,
-            )
+            ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationBId))
             .send({
               pin: "4826",
             });
@@ -224,7 +225,7 @@ describe(
         const foreignStatusResponse =
           await agent.get(
             `/api/v1/organizations/${organizationAId}/time-clock/employees/${employeeB.id}/status`,
-          );
+          ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationAId));
 
         assert.equal(
           foreignStatusResponse.status,
@@ -237,7 +238,7 @@ describe(
         const foreignHistoryResponse =
           await agent.get(
             `/api/v1/organizations/${organizationAId}/time-clock/employees/${employeeB.id}/history`,
-          );
+          ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationAId));
 
         assert.equal(
           foreignHistoryResponse.status,
@@ -254,7 +255,7 @@ describe(
           await agent
             .post(
               `/api/v1/organizations/${organizationAId}/time-clock/employees/${employeeB.id}/clock-in`,
-            )
+            ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationAId))
             .send({
               pin: "4826",
             });
@@ -271,7 +272,7 @@ describe(
           await agent
             .post(
               `/api/v1/organizations/${organizationAId}/time-clock/employees/${employeeB.id}/clock-out`,
-            )
+            ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationAId))
             .send({
               pin: "4826",
             });
@@ -288,7 +289,7 @@ describe(
           await agent
             .post(
               `/api/v1/organizations/${organizationAId}/time-clock/entries/manual`,
-            )
+            ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationAId))
             .send({
               employeeId:
                 employeeB.id,
@@ -326,7 +327,7 @@ describe(
           await agent
             .patch(
               `/api/v1/organizations/${organizationAId}/time-clock/entries/${entryB.id}/correction`,
-            )
+            ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationAId))
             .send({
               notes:
                 "CROSS TENANT MUTATION",
@@ -354,7 +355,7 @@ describe(
         const currentResponse =
           await agent.get(
             `/api/v1/organizations/${organizationAId}/time-clock/current`,
-          );
+          ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationAId));
 
         assert.equal(
           currentResponse.status,
@@ -381,7 +382,7 @@ describe(
           await agent
             .get(
               `/api/v1/organizations/${organizationAId}/time-clock/report`,
-            )
+            ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationAId))
             .query({
               range:
                 "MONTHLY",
@@ -407,7 +408,7 @@ describe(
         const localStatusResponse =
           await agent.get(
             `/api/v1/organizations/${organizationAId}/time-clock/employees/${employeeA.id}/status`,
-          );
+          ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationAId));
 
         assert.equal(
           localStatusResponse.status,

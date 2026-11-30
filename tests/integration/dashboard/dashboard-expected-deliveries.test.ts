@@ -46,7 +46,7 @@ describe("Dashboard expected deliveries integration", () => {
     const updateResponse = await agent
       .patch(
         `/api/v1/organizations/${organizationId}/purchase-orders/${purchaseOrderId}`,
-      )
+      ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
       .send({
         expectedAt: expectedAt.toISOString(),
       });
@@ -81,7 +81,7 @@ describe("Dashboard expected deliveries integration", () => {
 
     const orderResponse = await agent.post(
       `/api/v1/organizations/${organizationId}/purchase-orders/${purchaseOrderId}/order`,
-    );
+    ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId));
 
     assert.equal(orderResponse.status, 200);
 

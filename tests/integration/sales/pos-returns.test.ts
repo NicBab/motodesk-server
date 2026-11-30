@@ -1,3 +1,4 @@
+import { defaultShopLocationId } from "../helpers/service-bay-location.fixture.js";
 import assert from "node:assert/strict";
 
 import {
@@ -37,7 +38,7 @@ describe(
           await agent
             .post(
               `/api/v1/organizations/${organizationId}/parts`,
-            )
+            ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
             .send({
               partNumber:
                 `POS-RETURN-${suffix}`,
@@ -73,7 +74,7 @@ describe(
           await agent
             .post(
               `/api/v1/organizations/${organizationId}/sales`,
-            )
+            ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
             .send({
               taxRate:
                 0,
@@ -130,7 +131,7 @@ describe(
           await agent
             .post(
               `/api/v1/organizations/${organizationId}/sales/${sale.id}/returns`,
-            )
+            ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
             .send({
               reason:
                 "WRONG_PART",
@@ -221,12 +222,12 @@ describe(
         );
 
         //************************************************************** */
-        // Original sale should remain completed after partial refund.
+        // Original sale should be partially refunded.
 
         const originalAfterResponse =
           await agent.get(
             `/api/v1/organizations/${organizationId}/sales/${sale.id}`,
-          );
+          ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId));
 
         assert.equal(
           originalAfterResponse.status,
@@ -238,7 +239,7 @@ describe(
 
         assert.equal(
           originalAfter.status,
-          "COMPLETED",
+          "PARTIALLY_REFUNDED",
         );
 
         assert.equal(
@@ -334,7 +335,7 @@ describe(
           await agent
             .post(
               `/api/v1/organizations/${organizationId}/parts`,
-            )
+            ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
             .send({
               partNumber:
                 `POS-SCRAP-${suffix}`,
@@ -364,7 +365,7 @@ describe(
           await agent
             .post(
               `/api/v1/organizations/${organizationId}/sales`,
-            )
+            ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
             .send({
               lines: [
                 {
@@ -413,7 +414,7 @@ describe(
           await agent
             .post(
               `/api/v1/organizations/${organizationId}/sales/${sale.id}/returns`,
-            )
+            ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
             .send({
               reason:
                 "DEFECTIVE_PART",
@@ -511,7 +512,7 @@ describe(
           await agent
             .post(
               `/api/v1/organizations/${organizationId}/parts`,
-            )
+            ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
             .send({
               partNumber:
                 `POS-FULL-REFUND-${suffix}`,
@@ -538,7 +539,7 @@ describe(
           await agent
             .post(
               `/api/v1/organizations/${organizationId}/sales`,
-            )
+            ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
             .send({
               lines: [
                 {
@@ -573,7 +574,7 @@ describe(
           await agent
             .post(
               `/api/v1/organizations/${organizationId}/sales/${sale.id}/returns`,
-            )
+            ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
             .send({
               reason:
                 "CUSTOMER_CANCELLED",
@@ -610,7 +611,7 @@ describe(
         const originalAfterResponse =
           await agent.get(
             `/api/v1/organizations/${organizationId}/sales/${sale.id}`,
-          );
+          ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId));
 
         assert.equal(
           originalAfterResponse.status,
@@ -656,7 +657,7 @@ describe(
           await agent
             .post(
               `/api/v1/organizations/${organizationId}/parts`,
-            )
+            ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
             .send({
               partNumber:
                 `POS-OVERRETURN-${suffix}`,
@@ -686,7 +687,7 @@ describe(
           await agent
             .post(
               `/api/v1/organizations/${organizationId}/sales`,
-            )
+            ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
             .send({
               lines: [
                 {
@@ -728,7 +729,7 @@ describe(
           await agent
             .post(
               `/api/v1/organizations/${organizationId}/sales/${sale.id}/returns`,
-            )
+            ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
             .send({
               reason:
                 "WRONG_PART",

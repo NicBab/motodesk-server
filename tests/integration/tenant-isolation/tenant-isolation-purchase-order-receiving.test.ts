@@ -1,3 +1,4 @@
+import { defaultShopLocationId } from "../helpers/service-bay-location.fixture.js";
 import assert from "node:assert/strict";
 
 import { describe, it } from "node:test";
@@ -40,7 +41,7 @@ async function createPurchasingFixture(
   // Vendor
 
   const vendorResponse = await agent
-    .post(`/api/v1/organizations/${organizationId}/vendors`)
+    .post(`/api/v1/organizations/${organizationId}/vendors`).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
     .send({
       name: `${label} Receiving Vendor ${suffix}`,
     });
@@ -55,7 +56,7 @@ async function createPurchasingFixture(
   const partNumber = `${label}-RECEIVING-${suffix}`;
 
   const partResponse = await agent
-    .post(`/api/v1/organizations/${organizationId}/parts`)
+    .post(`/api/v1/organizations/${organizationId}/parts`).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
     .send({
       partNumber,
       description: `${label} receiving protected inventory part`,
@@ -104,7 +105,7 @@ async function createPurchasingFixture(
   // Repair Order
 
   const repairOrderResponse = await agent
-    .post(`/api/v1/organizations/${organizationId}/repair-orders`)
+    .post(`/api/v1/organizations/${organizationId}/repair-orders`).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
     .send({
       customerId,
       vehicleId,
@@ -121,7 +122,7 @@ async function createPurchasingFixture(
   const repairOrderPartLineResponse = await agent
     .post(
       `/api/v1/organizations/${organizationId}/repair-orders/${repairOrderId}/part-lines`,
-    )
+    ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
     .send({
       partId,
       partNumber,
@@ -140,7 +141,7 @@ async function createPurchasingFixture(
   const toBeOrderedResponse = await agent
     .post(
       `/api/v1/organizations/${organizationId}/repair-orders/${repairOrderId}/part-lines/${repairOrderPartLineId}/to-be-ordered`,
-    )
+    ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
     .send({});
 
   assert.equal(toBeOrderedResponse.status, 200);
@@ -149,7 +150,7 @@ async function createPurchasingFixture(
   // Purchase Order
 
   const purchaseOrderResponse = await agent
-    .post(`/api/v1/organizations/${organizationId}/purchase-orders`)
+    .post(`/api/v1/organizations/${organizationId}/purchase-orders`).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
     .send({
       vendorId,
 
@@ -177,7 +178,7 @@ async function createPurchasingFixture(
 
   const orderResponse = await agent.post(
     `/api/v1/organizations/${organizationId}/purchase-orders/${purchaseOrderId}/order`,
-  );
+  ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId));
 
   assert.equal(orderResponse.status, 200);
 
@@ -312,7 +313,7 @@ describe("Purchase Order receiving tenant isolation integration", () => {
     const foreignPurchaseOrderResponse = await agent
       .post(
         `/api/v1/organizations/${organizationAId}/purchase-orders/${fixtureB.purchaseOrderId}/receive`,
-      )
+      ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationAId))
       .send({
         lines: [
           {
@@ -339,7 +340,7 @@ describe("Purchase Order receiving tenant isolation integration", () => {
     const foreignLineResponse = await agent
       .post(
         `/api/v1/organizations/${organizationAId}/purchase-orders/${fixtureA.purchaseOrderId}/receive`,
-      )
+      ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationAId))
       .send({
         invoiceNumber: "CROSS-TENANT-FOREIGN-LINE",
 
@@ -375,7 +376,7 @@ describe("Purchase Order receiving tenant isolation integration", () => {
     const mixedReceiptResponse = await agent
       .post(
         `/api/v1/organizations/${organizationAId}/purchase-orders/${fixtureA.purchaseOrderId}/receive`,
-      )
+      ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationAId))
       .send({
         invoiceNumber: "CROSS-TENANT-MIXED-RECEIPT",
 

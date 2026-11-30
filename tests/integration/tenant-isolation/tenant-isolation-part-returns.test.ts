@@ -1,3 +1,4 @@
+import { defaultShopLocationId } from "../helpers/service-bay-location.fixture.js";
 import assert from "node:assert/strict";
 
 import { describe, it } from "node:test";
@@ -44,7 +45,7 @@ async function createReturnFixture(
   const vendorResponse = await agent
     .post(
       `/api/v1/organizations/${organizationId}/vendors`,
-    )
+    ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
     .send({
       name: `${label} Return Vendor ${suffix}`,
     });
@@ -63,7 +64,7 @@ async function createReturnFixture(
   const partResponse = await agent
     .post(
       `/api/v1/organizations/${organizationId}/parts`,
-    )
+    ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
     .send({
       partNumber,
 
@@ -134,7 +135,7 @@ async function createReturnFixture(
   const repairOrderResponse = await agent
     .post(
       `/api/v1/organizations/${organizationId}/repair-orders`,
-    )
+    ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
     .send({
       customerId,
 
@@ -160,7 +161,7 @@ async function createReturnFixture(
   const roPartLineResponse = await agent
     .post(
       `/api/v1/organizations/${organizationId}/repair-orders/${repairOrderId}/part-lines`,
-    )
+    ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
     .send({
       partId,
 
@@ -194,7 +195,7 @@ async function createReturnFixture(
   const purchaseOrderResponse = await agent
     .post(
       `/api/v1/organizations/${organizationId}/purchase-orders`,
-    )
+    ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
     .send({
       vendorId,
 
@@ -301,7 +302,7 @@ describe(
           await agent
             .post(
               `/api/v1/organizations/${organizationBId}/part-returns`,
-            )
+            ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationBId))
             .send({
               returnType:
                 "TO_VENDOR",
@@ -362,7 +363,7 @@ describe(
           await agent
             .post(
               `/api/v1/organizations/${organizationAId}/part-returns`,
-            )
+            ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationAId))
             .send({
               returnType:
                 "TO_VENDOR",
@@ -406,7 +407,7 @@ describe(
         const foreignReadResponse =
           await agent.get(
             `/api/v1/organizations/${organizationAId}/part-returns/${partReturnBId}`,
-          );
+          ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationAId));
 
         assert.equal(
           foreignReadResponse.status,
@@ -425,7 +426,7 @@ describe(
           await agent
             .patch(
               `/api/v1/organizations/${organizationAId}/part-returns/${partReturnBId}`,
-            )
+            ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationAId))
             .send({
               quantity: 99,
 
@@ -449,7 +450,7 @@ describe(
         const listResponse =
           await agent.get(
             `/api/v1/organizations/${organizationAId}/part-returns`,
-          );
+          ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationAId));
 
         assert.equal(
           listResponse.status,
@@ -499,7 +500,7 @@ describe(
             await agent
               .get(
                 `/api/v1/organizations/${organizationAId}/part-returns`,
-              )
+              ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationAId))
               .query(query);
 
           assert.equal(
@@ -531,7 +532,7 @@ describe(
           await agent
             .post(
               `/api/v1/organizations/${organizationAId}/part-returns`,
-            )
+            ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationAId))
             .send({
               returnType:
                 "TO_INVENTORY",
@@ -560,7 +561,7 @@ describe(
           await agent
             .post(
               `/api/v1/organizations/${organizationAId}/part-returns`,
-            )
+            ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationAId))
             .send({
               returnType:
                 "TO_VENDOR",
@@ -592,7 +593,7 @@ describe(
           await agent
             .post(
               `/api/v1/organizations/${organizationAId}/part-returns`,
-            )
+            ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationAId))
             .send({
               returnType:
                 "TO_VENDOR",
@@ -627,7 +628,7 @@ describe(
           await agent
             .post(
               `/api/v1/organizations/${organizationAId}/part-returns`,
-            )
+            ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationAId))
             .send({
               returnType:
                 "TO_VENDOR",
@@ -662,7 +663,7 @@ describe(
           await agent
             .patch(
               `/api/v1/organizations/${organizationAId}/part-returns/${partReturnAId}`,
-            )
+            ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationAId))
             .send({
               vendorId:
                 fixtureB.vendorId,
@@ -685,7 +686,7 @@ describe(
           await agent
             .patch(
               `/api/v1/organizations/${organizationAId}/part-returns/${partReturnAId}`,
-            )
+            ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationAId))
             .send({
               purchaseOrderId:
                 fixtureB.purchaseOrderId,
@@ -708,7 +709,7 @@ describe(
           await agent
             .patch(
               `/api/v1/organizations/${organizationAId}/part-returns/${partReturnAId}`,
-            )
+            ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationAId))
             .send({
               repairOrderId:
                 fixtureB.repairOrderId,

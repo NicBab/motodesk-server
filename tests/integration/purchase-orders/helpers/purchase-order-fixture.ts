@@ -1,3 +1,4 @@
+import { defaultShopLocationId } from "../../helpers/service-bay-location.fixture.js";
 import { createAuthenticatedAgent } from "../../helpers/authenticated-agent.js";
 
 type AuthenticatedAgentResult = Awaited<
@@ -41,6 +42,9 @@ export async function createPurchaseOrderFixture(
   options: PurchaseOrderFixtureOptions = {},
 ): Promise<PurchaseOrderFixture> {
   const { agent, organizationId } = await createAuthenticatedAgent();
+
+  const shopLocationId = await defaultShopLocationId(organizationId);
+  agent.set("X-Shop-Location-Id", shopLocationId);
 
   const uniqueSuffix = Date.now().toString();
 

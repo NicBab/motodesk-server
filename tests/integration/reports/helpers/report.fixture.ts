@@ -212,7 +212,7 @@ export async function createReportPosSale(
   // Inventory Part
 
   const partResponse = await fixture.agent
-    .post(`/api/v1/organizations/${fixture.organizationId}/parts`)
+    .post(`/api/v1/organizations/${fixture.organizationId}/parts`).set("X-Shop-Location-Id", await defaultShopLocationId(fixture.organizationId))
     .send({
       partNumber: `REPORT-POS-${fixture.suffix}`,
 
@@ -239,7 +239,7 @@ export async function createReportPosSale(
   // 2 x $20 = $40
 
   const saleResponse = await fixture.agent
-    .post(`/api/v1/organizations/${fixture.organizationId}/sales`)
+    .post(`/api/v1/organizations/${fixture.organizationId}/sales`).set("X-Shop-Location-Id", await defaultShopLocationId(fixture.organizationId))
     .send({
       taxRate: 0,
 
@@ -291,7 +291,7 @@ export async function createReportPosSale(
   const refundResponse = await fixture.agent
     .post(
       `/api/v1/organizations/${fixture.organizationId}/sales/${sale.id}/returns`,
-    )
+    ).set("X-Shop-Location-Id", await defaultShopLocationId(fixture.organizationId))
     .send({
       reason: "WRONG_PART",
 
@@ -352,7 +352,7 @@ export async function getFixtureReport(
   fixture: Awaited<ReturnType<typeof createReportFixture>>,
 ) {
   return fixture.agent
-    .get(`/api/v1/organizations/${fixture.organizationId}/reports/overview`)
+    .get(`/api/v1/organizations/${fixture.organizationId}/reports/overview`).set("X-Shop-Location-Id", await defaultShopLocationId(fixture.organizationId))
     .query({
       start: fixture.periodStart.toISOString(),
 

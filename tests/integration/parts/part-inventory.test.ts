@@ -1,3 +1,4 @@
+import { defaultShopLocationId } from "../helpers/service-bay-location.fixture.js";
 import assert from "node:assert/strict";
 import {
   describe,
@@ -32,7 +33,7 @@ describe(
           await agent
             .post(
               `/api/v1/organizations/${organizationId}/parts`,
-            )
+            ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
             .send({
               partNumber:
                 `INV-${uniqueSuffix}`,
@@ -63,7 +64,7 @@ describe(
           await agent
             .post(
               `/api/v1/organizations/${organizationId}/parts/${partId}/inventory/adjust`,
-            )
+            ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
             .send({
               quantity: 2,
               notes:
@@ -89,7 +90,7 @@ describe(
           await agent
             .post(
               `/api/v1/organizations/${organizationId}/parts/${partId}/inventory/receive`,
-            )
+            ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
             .send({
               quantity: 5,
               referenceType:
@@ -117,7 +118,7 @@ describe(
           await agent
             .post(
               `/api/v1/organizations/${organizationId}/parts/${partId}/inventory/allocate`,
-            )
+            ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
             .send({
               quantity: 4,
               referenceType:
@@ -145,7 +146,7 @@ describe(
           await agent
             .post(
               `/api/v1/organizations/${organizationId}/parts/${partId}/inventory/issue`,
-            )
+            ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
             .send({
               quantity: 3,
               referenceType:
@@ -180,7 +181,7 @@ describe(
           await agent
             .post(
               `/api/v1/organizations/${organizationId}/parts/${partId}/inventory/deallocate`,
-            )
+            ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
             .send({
               quantity: 1,
               referenceType:
@@ -208,7 +209,7 @@ describe(
           await agent
             .post(
               `/api/v1/organizations/${organizationId}/parts/${partId}/inventory/return`,
-            )
+            ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
             .send({
               quantity: 1,
             });
@@ -232,7 +233,7 @@ describe(
           await agent
             .post(
               `/api/v1/organizations/${organizationId}/parts/${partId}/inventory/damage`,
-            )
+            ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
             .send({
               quantity: 2,
               notes:
@@ -258,7 +259,7 @@ describe(
           await agent
             .post(
               `/api/v1/organizations/${organizationId}/parts/${partId}/inventory/cycle-count`,
-            )
+            ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
             .send({
               countedQuantity:
                 12,
@@ -285,7 +286,7 @@ describe(
           await agent
             .post(
               `/api/v1/organizations/${organizationId}/parts/${partId}/inventory/allocate`,
-            )
+            ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
             .send({
               quantity:
                 1000,
@@ -307,7 +308,7 @@ describe(
         const transactionsResponse =
           await agent.get(
             `/api/v1/organizations/${organizationId}/parts/${partId}/inventory/transactions`,
-          );
+          ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId));
 
         assert.equal(
           transactionsResponse.status,

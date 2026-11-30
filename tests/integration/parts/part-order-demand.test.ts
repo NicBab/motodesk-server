@@ -1,3 +1,4 @@
+import { defaultShopLocationId } from "../helpers/service-bay-location.fixture.js";
 import assert from "node:assert/strict";
 
 import { describe, it } from "node:test";
@@ -56,7 +57,7 @@ describe("Part order demand integration", () => {
     // Repair Order
 
     const repairOrderResponse = await agent
-      .post(`/api/v1/organizations/${organizationId}/repair-orders`)
+      .post(`/api/v1/organizations/${organizationId}/repair-orders`).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
       .send({
         customerId,
 
@@ -82,7 +83,7 @@ describe("Part order demand integration", () => {
     const partNumber = `DEMAND-PART-${suffix}`;
 
     const partResponse = await agent
-      .post(`/api/v1/organizations/${organizationId}/parts`)
+      .post(`/api/v1/organizations/${organizationId}/parts`).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
       .send({
         partNumber,
 
@@ -105,7 +106,7 @@ describe("Part order demand integration", () => {
     const allocationResponse = await agent
       .post(
         `/api/v1/organizations/${organizationId}/parts/${partId}/inventory/allocate`,
-      )
+      ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
       .send({
         quantity: 2,
 
@@ -132,7 +133,7 @@ describe("Part order demand integration", () => {
     const partLineResponse = await agent
       .post(
         `/api/v1/organizations/${organizationId}/repair-orders/${repairOrderId}/part-lines`,
-      )
+      ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
       .send({
         partId,
 
@@ -165,7 +166,7 @@ describe("Part order demand integration", () => {
     const toBeOrderedResponse = await agent
       .post(
         `/api/v1/organizations/${organizationId}/repair-orders/${repairOrderId}/part-lines/${partLineId}/to-be-ordered`,
-      )
+      ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
       .send({});
 
     assert.equal(toBeOrderedResponse.status, 200);
@@ -177,7 +178,7 @@ describe("Part order demand integration", () => {
 
     const demandResponse = await agent.get(
       `/api/v1/organizations/${organizationId}/parts/order-demand`,
-    );
+    ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId));
 
     assert.equal(demandResponse.status, 200);
 
@@ -273,7 +274,7 @@ describe("Part order demand integration", () => {
     // Repair Order
 
     const repairOrderResponse = await agent
-      .post(`/api/v1/organizations/${organizationId}/repair-orders`)
+      .post(`/api/v1/organizations/${organizationId}/repair-orders`).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
       .send({
         customerId,
 
@@ -292,7 +293,7 @@ describe("Part order demand integration", () => {
     const partNumber = `DEMAND-REVIEW-${suffix}`;
 
     const partResponse = await agent
-      .post(`/api/v1/organizations/${organizationId}/parts`)
+      .post(`/api/v1/organizations/${organizationId}/parts`).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
       .send({
         partNumber,
 
@@ -315,7 +316,7 @@ describe("Part order demand integration", () => {
     const partLineResponse = await agent
       .post(
         `/api/v1/organizations/${organizationId}/repair-orders/${repairOrderId}/part-lines`,
-      )
+      ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
       .send({
         partId,
 
@@ -347,7 +348,7 @@ describe("Part order demand integration", () => {
 
     const demandResponse = await agent.get(
       `/api/v1/organizations/${organizationId}/parts/order-demand`,
-    );
+    ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId));
 
     assert.equal(demandResponse.status, 200);
 
@@ -396,7 +397,7 @@ describe("Part order demand integration", () => {
     assert.equal(vehicleResponse.status, 201);
 
     const repairOrderResponse = await agent
-      .post(`/api/v1/organizations/${organizationId}/repair-orders`)
+      .post(`/api/v1/organizations/${organizationId}/repair-orders`).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
       .send({
         customerId: customerResponse.body.data.id,
 
@@ -408,7 +409,7 @@ describe("Part order demand integration", () => {
     const partNumber = `SPECIAL-DEMAND-${suffix}`;
 
     const partResponse = await agent
-      .post(`/api/v1/organizations/${organizationId}/parts`)
+      .post(`/api/v1/organizations/${organizationId}/parts`).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
       .send({
         partNumber,
 
@@ -426,7 +427,7 @@ describe("Part order demand integration", () => {
     const partLineResponse = await agent
       .post(
         `/api/v1/organizations/${organizationId}/repair-orders/${repairOrderResponse.body.data.id}/part-lines`,
-      )
+      ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
       .send({
         partId: partResponse.body.data.id,
 
@@ -454,7 +455,7 @@ describe("Part order demand integration", () => {
     const toBeOrderedResponse = await agent
       .post(
         `/api/v1/organizations/${organizationId}/repair-orders/${repairOrderResponse.body.data.id}/part-lines/${partLineId}/to-be-ordered`,
-      )
+      ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
       .send({});
 
     assert.equal(toBeOrderedResponse.status, 200);
@@ -462,7 +463,7 @@ describe("Part order demand integration", () => {
     //************************************************************** */
 
     const searchResponse = await agent
-      .get(`/api/v1/organizations/${organizationId}/parts/order-demand`)
+      .get(`/api/v1/organizations/${organizationId}/parts/order-demand`).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
       .query({
         search: "SPECIAL-DEMAND",
       });
@@ -480,7 +481,7 @@ describe("Part order demand integration", () => {
     // A search that cannot match this line should exclude it.
 
     const noMatchResponse = await agent
-      .get(`/api/v1/organizations/${organizationId}/parts/order-demand`)
+      .get(`/api/v1/organizations/${organizationId}/parts/order-demand`).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
       .query({
         search: `NO-MATCH-${suffix}`,
       });

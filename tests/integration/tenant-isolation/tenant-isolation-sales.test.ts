@@ -1,3 +1,4 @@
+import { defaultShopLocationId } from "../helpers/service-bay-location.fixture.js";
 import assert from "node:assert/strict";
 
 import { describe, it } from "node:test";
@@ -77,7 +78,7 @@ describe("Sales tenant isolation integration", () => {
     // Part B
 
     const partBResponse = await agent
-      .post(`/api/v1/organizations/${organizationBId}/parts`)
+      .post(`/api/v1/organizations/${organizationBId}/parts`).set("X-Shop-Location-Id", await defaultShopLocationId(organizationBId))
       .send({
         partNumber: `POS-TENANT-B-${suffix}`,
 
@@ -100,7 +101,7 @@ describe("Sales tenant isolation integration", () => {
     // 2 x $25 = $50.
 
     const saleBResponse = await agent
-      .post(`/api/v1/organizations/${organizationBId}/sales`)
+      .post(`/api/v1/organizations/${organizationBId}/sales`).set("X-Shop-Location-Id", await defaultShopLocationId(organizationBId))
       .send({
         customerId: customerBId,
 
@@ -164,7 +165,7 @@ describe("Sales tenant isolation integration", () => {
     // Part A
 
     const partAResponse = await agent
-      .post(`/api/v1/organizations/${organizationAId}/parts`)
+      .post(`/api/v1/organizations/${organizationAId}/parts`).set("X-Shop-Location-Id", await defaultShopLocationId(organizationAId))
       .send({
         partNumber: `POS-TENANT-A-${suffix}`,
 
@@ -188,7 +189,7 @@ describe("Sales tenant isolation integration", () => {
 
     const foreignSaleReadResponse = await agent.get(
       `/api/v1/organizations/${organizationAId}/sales/${saleBId}`,
-    );
+    ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationAId));
 
     assert.equal(foreignSaleReadResponse.status, 404);
 
@@ -199,7 +200,7 @@ describe("Sales tenant isolation integration", () => {
 
     const saleListResponse = await agent.get(
       `/api/v1/organizations/${organizationAId}/sales`,
-    );
+    ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationAId));
 
     assert.equal(saleListResponse.status, 200);
 
@@ -217,7 +218,7 @@ describe("Sales tenant isolation integration", () => {
     // Organization B sales to leak through Organization A's endpoint.
 
     const foreignCustomerFilterResponse = await agent
-      .get(`/api/v1/organizations/${organizationAId}/sales`)
+      .get(`/api/v1/organizations/${organizationAId}/sales`).set("X-Shop-Location-Id", await defaultShopLocationId(organizationAId))
       .query({
         customerId: customerBId,
       });
@@ -249,7 +250,7 @@ describe("Sales tenant isolation integration", () => {
     });
 
     const foreignCustomerCheckoutResponse = await agent
-      .post(`/api/v1/organizations/${organizationAId}/sales`)
+      .post(`/api/v1/organizations/${organizationAId}/sales`).set("X-Shop-Location-Id", await defaultShopLocationId(organizationAId))
       .send({
         customerId: customerBId,
 
@@ -311,7 +312,7 @@ describe("Sales tenant isolation integration", () => {
     });
 
     const foreignPartCheckoutResponse = await agent
-      .post(`/api/v1/organizations/${organizationAId}/sales`)
+      .post(`/api/v1/organizations/${organizationAId}/sales`).set("X-Shop-Location-Id", await defaultShopLocationId(organizationAId))
       .send({
         customerId: customerAId,
 
@@ -392,7 +393,7 @@ describe("Sales tenant isolation integration", () => {
       });
 
     const mixedCheckoutResponse = await agent
-      .post(`/api/v1/organizations/${organizationAId}/sales`)
+      .post(`/api/v1/organizations/${organizationAId}/sales`).set("X-Shop-Location-Id", await defaultShopLocationId(organizationAId))
       .send({
         taxRate: 0,
 

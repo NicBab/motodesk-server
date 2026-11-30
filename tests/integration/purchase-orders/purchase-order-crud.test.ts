@@ -1,3 +1,4 @@
+import { defaultShopLocationId } from "../helpers/service-bay-location.fixture.js";
 import assert from "node:assert/strict";
 
 import { describe, it } from "node:test";
@@ -24,7 +25,7 @@ describe("Purchase Order CRUD integration", () => {
 
     const firstPurchaseOrderResponse = await agent.get(
       `/api/v1/organizations/${organizationId}/purchase-orders/${purchaseOrderId}`,
-    );
+    ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId));
 
     assert.equal(firstPurchaseOrderResponse.status, 200);
 
@@ -42,7 +43,7 @@ describe("Purchase Order CRUD integration", () => {
     // Search
 
     const listResponse = await agent
-      .get(`/api/v1/organizations/${organizationId}/purchase-orders`)
+      .get(`/api/v1/organizations/${organizationId}/purchase-orders`).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
       .query({
         search: partNumber,
 
@@ -69,7 +70,7 @@ describe("Purchase Order CRUD integration", () => {
     const updateResponse = await agent
       .patch(
         `/api/v1/organizations/${organizationId}/purchase-orders/${purchaseOrderId}`,
-      )
+      ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
       .send({
         vendorReference: "UPDATED-REFERENCE",
 
@@ -99,7 +100,7 @@ describe("Purchase Order CRUD integration", () => {
     // this organization so the sequential-number test is stable.
 
     const secondResponse = await agent
-      .post(`/api/v1/organizations/${organizationId}/purchase-orders`)
+      .post(`/api/v1/organizations/${organizationId}/purchase-orders`).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
       .send({
         vendorId,
 
@@ -132,7 +133,7 @@ describe("Purchase Order CRUD integration", () => {
     const manualDescription = "Special order vendor-only component";
 
     const manualPurchaseOrderResponse = await agent
-      .post(`/api/v1/organizations/${organizationId}/purchase-orders`)
+      .post(`/api/v1/organizations/${organizationId}/purchase-orders`).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
       .send({
         vendorId,
 
@@ -184,7 +185,7 @@ describe("Purchase Order CRUD integration", () => {
 
     const manualGetResponse = await agent.get(
       `/api/v1/organizations/${organizationId}/purchase-orders/${manualPurchaseOrder.id}`,
-    );
+    ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId));
 
     assert.equal(manualGetResponse.status, 200);
 
@@ -201,7 +202,7 @@ describe("Purchase Order CRUD integration", () => {
     // Search manual line by part number
 
     const manualSearchResponse = await agent
-      .get(`/api/v1/organizations/${organizationId}/purchase-orders`)
+      .get(`/api/v1/organizations/${organizationId}/purchase-orders`).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
       .query({
         search: manualPartNumber,
 

@@ -1,3 +1,4 @@
+import { defaultShopLocationId } from "../helpers/service-bay-location.fixture.js";
 
 import assert from "node:assert/strict";
 
@@ -141,7 +142,7 @@ describe("Core tenant isolation integration", () => {
     // Part B
 
     const partResponse = await agent
-      .post(`/api/v1/organizations/${organizationBId}/parts`)
+      .post(`/api/v1/organizations/${organizationBId}/parts`).set("X-Shop-Location-Id", await defaultShopLocationId(organizationBId))
       .send({
         partNumber: `TENANT-PART-${suffix}`,
 
@@ -170,7 +171,7 @@ describe("Core tenant isolation integration", () => {
     // Vendor B
 
     const vendorResponse = await agent
-      .post(`/api/v1/organizations/${organizationBId}/vendors`)
+      .post(`/api/v1/organizations/${organizationBId}/vendors`).set("X-Shop-Location-Id", await defaultShopLocationId(organizationBId))
       .send({
         name: `Tenant Vendor B ${suffix}`,
 
@@ -307,7 +308,7 @@ describe("Core tenant isolation integration", () => {
 
     const getForeignPartResponse = await agent.get(
       `/api/v1/organizations/${organizationAId}/parts/${partBId}`,
-    );
+    ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationAId));
 
     assert.equal(getForeignPartResponse.status, 404);
 
@@ -317,7 +318,7 @@ describe("Core tenant isolation integration", () => {
     // Organization A must not be able to update Part B.
 
     const updateForeignPartResponse = await agent
-      .patch(`/api/v1/organizations/${organizationAId}/parts/${partBId}`)
+      .patch(`/api/v1/organizations/${organizationAId}/parts/${partBId}`).set("X-Shop-Location-Id", await defaultShopLocationId(organizationAId))
       .send({
         description: "CROSS TENANT MUTATION",
 
@@ -333,7 +334,7 @@ describe("Core tenant isolation integration", () => {
 
     const archiveForeignPartResponse = await agent.post(
       `/api/v1/organizations/${organizationAId}/parts/${partBId}/archive`,
-    );
+    ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationAId));
 
     assert.equal(archiveForeignPartResponse.status, 404);
 
@@ -345,7 +346,7 @@ describe("Core tenant isolation integration", () => {
 
     const getForeignVendorResponse = await agent.get(
       `/api/v1/organizations/${organizationAId}/vendors/${vendorBId}`,
-    );
+    ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationAId));
 
     assert.equal(getForeignVendorResponse.status, 404);
 
@@ -355,7 +356,7 @@ describe("Core tenant isolation integration", () => {
     // Organization A must not be able to update Vendor B.
 
     const updateForeignVendorResponse = await agent
-      .patch(`/api/v1/organizations/${organizationAId}/vendors/${vendorBId}`)
+      .patch(`/api/v1/organizations/${organizationAId}/vendors/${vendorBId}`).set("X-Shop-Location-Id", await defaultShopLocationId(organizationAId))
       .send({
         phone: "3375559999",
 
@@ -371,7 +372,7 @@ describe("Core tenant isolation integration", () => {
 
     const archiveForeignVendorResponse = await agent.post(
       `/api/v1/organizations/${organizationAId}/vendors/${vendorBId}/archive`,
-    );
+    ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationAId));
 
     assert.equal(archiveForeignVendorResponse.status, 404);
 
@@ -490,7 +491,7 @@ describe("Core tenant isolation integration", () => {
 
     const partListResponse = await agent.get(
       `/api/v1/organizations/${organizationAId}/parts`,
-    );
+    ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationAId));
 
     assert.equal(partListResponse.status, 200);
 
@@ -503,7 +504,7 @@ describe("Core tenant isolation integration", () => {
 
     const vendorListResponse = await agent.get(
       `/api/v1/organizations/${organizationAId}/vendors`,
-    );
+    ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationAId));
 
     assert.equal(vendorListResponse.status, 200);
 

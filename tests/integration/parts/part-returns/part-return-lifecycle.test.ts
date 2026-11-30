@@ -38,9 +38,14 @@ test("Part return lifecycle integration", async (t) => {
 
   //************************************************************** */
 
+  const shop = await prisma.shopLocation.create({
+    data: { organizationId: organization.id, name: "Main Shop", code: "MAIN", isDefault: true },
+  });
+
   const vendor = await prisma.vendor.create({
     data: {
       organizationId: organization.id,
+      shopLocationId: shop.id,
 
       name: `Return Vendor ${suffix}`,
 
@@ -53,6 +58,7 @@ test("Part return lifecycle integration", async (t) => {
   const part = await prisma.part.create({
     data: {
       organizationId: organization.id,
+      shopLocationId: shop.id,
 
       partNumber: `RET-${suffix}`,
 
@@ -79,7 +85,7 @@ test("Part return lifecycle integration", async (t) => {
   //************************************************************** */
 
   await t.test("creates sequential return numbers", async () => {
-    const first = await createPartReturn(organization.id, {
+    const first = await createPartReturn(organization.id, shop.id, {
       returnType: "TO_VENDOR",
 
       partId: part.id,
@@ -93,7 +99,7 @@ test("Part return lifecycle integration", async (t) => {
       creditAmount: 0,
     });
 
-    const second = await createPartReturn(organization.id, {
+    const second = await createPartReturn(organization.id, shop.id, {
       returnType: "TO_VENDOR",
 
       partId: part.id,
@@ -125,7 +131,7 @@ test("Part return lifecycle integration", async (t) => {
   await t.test(
     "vendor return progresses pending to shipped to credited to closed",
     async () => {
-      const partReturn = await createPartReturn(organization.id, {
+      const partReturn = await createPartReturn(organization.id, shop.id, {
         returnType: "TO_VENDOR",
 
         partId: part.id,
@@ -145,14 +151,14 @@ test("Part return lifecycle integration", async (t) => {
 
       //************************************************************** */
 
-      const shipped = await shipPartReturn(organization.id, partReturn.id);
+      const shipped = await shipPartReturn(organization.id, shop.id, partReturn.id);
 
       assert.equal(shipped.status, "SHIPPED");
 
       //************************************************************** */
 
       const credited = await updatePartReturnCredit(
-        organization.id,
+        organization.id, shop.id,
         partReturn.id,
         {
           creditAmount: 10,
@@ -170,7 +176,7 @@ test("Part return lifecycle integration", async (t) => {
       //************************************************************** */
 
       const closed = await closePartReturn(
-        organization.id,
+        organization.id, shop.id,
         partReturn.id,
         null,
       );
@@ -192,7 +198,7 @@ test("Part return lifecycle integration", async (t) => {
 
       //************************************************************** */
 
-      const partReturn = await createPartReturn(organization.id, {
+      const partReturn = await createPartReturn(organization.id, shop.id, {
         returnType: "TO_INVENTORY",
 
         partId: part.id,
@@ -209,7 +215,7 @@ test("Part return lifecycle integration", async (t) => {
       //************************************************************** */
 
       const closed = await closePartReturn(
-        organization.id,
+        organization.id, shop.id,
         partReturn.id,
         null,
       );
@@ -260,7 +266,7 @@ test("Part return lifecycle integration", async (t) => {
   //************************************************************** */
 
   await t.test("inventory returns cannot be shipped", async () => {
-    const partReturn = await createPartReturn(organization.id, {
+    const partReturn = await createPartReturn(organization.id, shop.id, {
       returnType: "TO_INVENTORY",
 
       partId: part.id,
@@ -273,7 +279,7 @@ test("Part return lifecycle integration", async (t) => {
     });
 
     await assert.rejects(
-      () => shipPartReturn(organization.id, partReturn.id),
+      () => shipPartReturn(organization.id, shop.id, partReturn.id),
       /Returns to inventory are not shipped to a vendor/,
     );
   });
@@ -283,7 +289,7 @@ test("Part return lifecycle integration", async (t) => {
   await t.test(
     "vendor return cannot close before credit is received",
     async () => {
-      const partReturn = await createPartReturn(organization.id, {
+      const partReturn = await createPartReturn(organization.id, shop.id, {
         returnType: "TO_VENDOR",
 
         partId: part.id,
@@ -297,12 +303,12 @@ test("Part return lifecycle integration", async (t) => {
         creditAmount: 0,
       });
 
-      const shipped = await shipPartReturn(organization.id, partReturn.id);
+      const shipped = await shipPartReturn(organization.id, shop.id, partReturn.id);
 
       assert.equal(shipped.status, "SHIPPED");
 
       await assert.rejects(
-        () => closePartReturn(organization.id, partReturn.id, null),
+        () => closePartReturn(organization.id, shop.id, partReturn.id, null),
         /Vendor returns must be credited before they can be closed/,
       );
     },
@@ -311,7 +317,7 @@ test("Part return lifecycle integration", async (t) => {
   //************************************************************** */
 
   await t.test("returns are organization scoped", async () => {
-    const partReturn = await createPartReturn(organization.id, {
+    const partReturn = await createPartReturn(organization.id, shop.id, {
       returnType: "TO_VENDOR",
 
       partId: part.id,
@@ -339,7 +345,7 @@ test("Part return lifecycle integration", async (t) => {
 
     try {
       await assert.rejects(
-        () => getPartReturnById(otherOrganization.id, partReturn.id),
+        () => getPartReturnById(otherOrganization.id, shop.id, partReturn.id),
         /Part return not found/,
       );
     } finally {

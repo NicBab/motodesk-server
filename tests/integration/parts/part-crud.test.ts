@@ -1,3 +1,4 @@
+import { defaultShopLocationId } from "../helpers/service-bay-location.fixture.js";
 import assert from "node:assert/strict";
 import {
   describe,
@@ -39,7 +40,7 @@ describe(
           await agent
             .post(
               `/api/v1/organizations/${organizationId}/parts`,
-            )
+            ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
             .send({
               partNumber,
               oemPartNumber:
@@ -146,7 +147,7 @@ describe(
         const getResponse =
           await agent.get(
             `/api/v1/organizations/${organizationId}/parts/${partId}`,
-          );
+          ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId));
 
         assert.equal(
           getResponse.status,
@@ -165,7 +166,7 @@ describe(
           await agent
             .get(
               `/api/v1/organizations/${organizationId}/parts`,
-            )
+            ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
             .query({
               search:
                 partNumber,
@@ -206,7 +207,7 @@ describe(
           await agent
             .patch(
               `/api/v1/organizations/${organizationId}/parts/${partId}`,
-            )
+            ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
             .send({
               description:
                 "Updated integration test oil filter",
@@ -245,7 +246,7 @@ describe(
           await agent
             .post(
               `/api/v1/organizations/${organizationId}/parts`,
-            )
+            ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
             .send({
               partNumber,
               description:
@@ -268,7 +269,7 @@ describe(
         const archiveResponse =
           await agent.post(
             `/api/v1/organizations/${organizationId}/parts/${partId}/archive`,
-          );
+          ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId));
 
         assert.equal(
           archiveResponse.status,
@@ -286,7 +287,7 @@ describe(
         const secondArchiveResponse =
           await agent.post(
             `/api/v1/organizations/${organizationId}/parts/${partId}/archive`,
-          );
+          ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId));
 
         assert.equal(
           secondArchiveResponse.status,

@@ -161,7 +161,7 @@ describe("Repair Order nested tenant isolation integration", () => {
     const partNumberB = `RO-LINES-PART-B-${suffix}`;
 
     const partBResponse = await agent
-      .post(`/api/v1/organizations/${organizationBId}/parts`)
+      .post(`/api/v1/organizations/${organizationBId}/parts`).set("X-Shop-Location-Id", await defaultShopLocationId(organizationBId))
       .send({
         partNumber: partNumberB,
         description: "Organization B protected inventory part",
@@ -269,7 +269,7 @@ describe("Repair Order nested tenant isolation integration", () => {
     const partNumberA = `RO-LINES-PART-A-${suffix}`;
 
     const partAResponse = await agent
-      .post(`/api/v1/organizations/${organizationAId}/parts`)
+      .post(`/api/v1/organizations/${organizationAId}/parts`).set("X-Shop-Location-Id", await defaultShopLocationId(organizationAId))
       .send({
         partNumber: partNumberA,
         description: "Organization A protected inventory part",

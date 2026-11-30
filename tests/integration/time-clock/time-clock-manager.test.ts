@@ -1,3 +1,4 @@
+import { defaultShopLocationId } from "../helpers/service-bay-location.fixture.js";
 import assert from "node:assert/strict";
 
 import {
@@ -80,7 +81,7 @@ describe(
           await agent
             .post(
               `/api/v1/organizations/${organizationId}/time-clock/entries/manual`,
-            )
+            ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
             .send({
               employeeId:
                 employee.id,
@@ -271,7 +272,7 @@ describe(
           await agent
             .post(
               `/api/v1/organizations/${organizationId}/time-clock/entries/manual`,
-            )
+            ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
             .send({
               employeeId:
                 employee.id,
@@ -316,7 +317,7 @@ describe(
           await agent
             .patch(
               `/api/v1/organizations/${organizationId}/time-clock/entries/${originalEntry.id}/correction`,
-            )
+            ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
             .send({
               clockInAt:
                 "2026-09-01T07:30:00.000Z",
@@ -448,7 +449,7 @@ describe(
         const historyResponse =
           await agent.get(
             `/api/v1/organizations/${organizationId}/time-clock/employees/${employee.id}/history`,
-          );
+          ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId));
 
         assert.equal(
           historyResponse.status,
@@ -524,7 +525,7 @@ describe(
           await agent
             .post(
               `/api/v1/organizations/${organizationId}/time-clock/entries/manual`,
-            )
+            ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
             .send({
               employeeId:
                 employee.id,
@@ -614,7 +615,7 @@ describe(
           await agent
             .post(
               `/api/v1/organizations/${organizationId}/time-clock/entries/manual`,
-            )
+            ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
             .send({
               employeeId:
                 employee.id,
@@ -641,7 +642,7 @@ describe(
           await agent
             .post(
               `/api/v1/organizations/${organizationId}/time-clock/entries/manual`,
-            )
+            ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
             .send({
               employeeId:
                 employee.id,
@@ -674,7 +675,7 @@ describe(
           await agent
             .patch(
               `/api/v1/organizations/${organizationId}/time-clock/entries/${timeEntryId}/correction`,
-            )
+            ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
             .send({
               breakMinutes:
                 45,

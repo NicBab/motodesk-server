@@ -111,6 +111,7 @@ async function createOperationalFixture(
   const part = await prisma.part.create({
     data: {
       organizationId,
+      shopLocationId: await defaultShopLocationId(organizationId),
 
       partNumber: `TENANT-LOW-${label}-${suffix}`,
 
@@ -295,7 +296,7 @@ describe("Reports and Dashboard tenant isolation integration", () => {
     // Wide range intentionally includes both fixtures.
 
     const reportResponse = await agent
-      .get(`/api/v1/organizations/${organizationAId}/reports/overview`)
+      .get(`/api/v1/organizations/${organizationAId}/reports/overview`).set("X-Shop-Location-Id", await defaultShopLocationId(organizationAId))
       .query({
         start: "2026-01-01T00:00:00.000Z",
 

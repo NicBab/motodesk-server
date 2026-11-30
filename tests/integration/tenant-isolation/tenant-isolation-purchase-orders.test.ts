@@ -1,3 +1,4 @@
+import { defaultShopLocationId } from "../helpers/service-bay-location.fixture.js";
 import assert from "node:assert/strict";
 
 import { describe, it } from "node:test";
@@ -59,7 +60,7 @@ describe("Purchase Order tenant isolation integration", () => {
     // Vendor B
 
     const vendorBResponse = await agent
-      .post(`/api/v1/organizations/${organizationBId}/vendors`)
+      .post(`/api/v1/organizations/${organizationBId}/vendors`).set("X-Shop-Location-Id", await defaultShopLocationId(organizationBId))
       .send({
         name: `PO Foreign Vendor ${suffix}`,
       });
@@ -74,7 +75,7 @@ describe("Purchase Order tenant isolation integration", () => {
     const partNumberB = `PO-TENANT-B-${suffix}`;
 
     const partBResponse = await agent
-      .post(`/api/v1/organizations/${organizationBId}/parts`)
+      .post(`/api/v1/organizations/${organizationBId}/parts`).set("X-Shop-Location-Id", await defaultShopLocationId(organizationBId))
       .send({
         partNumber: partNumberB,
         description: "Organization B protected PO part",
@@ -117,7 +118,7 @@ describe("Purchase Order tenant isolation integration", () => {
     const vehicleBId = vehicleBResponse.body.data.id;
 
     const repairOrderBResponse = await agent
-      .post(`/api/v1/organizations/${organizationBId}/repair-orders`)
+      .post(`/api/v1/organizations/${organizationBId}/repair-orders`).set("X-Shop-Location-Id", await defaultShopLocationId(organizationBId))
       .send({
         customerId: customerBId,
         vehicleId: vehicleBId,
@@ -134,7 +135,7 @@ describe("Purchase Order tenant isolation integration", () => {
     const roPartLineBResponse = await agent
       .post(
         `/api/v1/organizations/${organizationBId}/repair-orders/${repairOrderBId}/part-lines`,
-      )
+      ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationBId))
       .send({
         partId: partBId,
         partNumber: partNumberB,
@@ -153,7 +154,7 @@ describe("Purchase Order tenant isolation integration", () => {
     const toBeOrderedBResponse = await agent
       .post(
         `/api/v1/organizations/${organizationBId}/repair-orders/${repairOrderBId}/part-lines/${roPartLineBId}/to-be-ordered`,
-      )
+      ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationBId))
       .send({});
 
     assert.equal(toBeOrderedBResponse.status, 200);
@@ -162,7 +163,7 @@ describe("Purchase Order tenant isolation integration", () => {
     // Purchase Order B
 
     const purchaseOrderBResponse = await agent
-      .post(`/api/v1/organizations/${organizationBId}/purchase-orders`)
+      .post(`/api/v1/organizations/${organizationBId}/purchase-orders`).set("X-Shop-Location-Id", await defaultShopLocationId(organizationBId))
       .send({
         vendorId: vendorBId,
 
@@ -188,7 +189,7 @@ describe("Purchase Order tenant isolation integration", () => {
     await switchOrganization(agent, organizationAId);
 
     const vendorAResponse = await agent
-      .post(`/api/v1/organizations/${organizationAId}/vendors`)
+      .post(`/api/v1/organizations/${organizationAId}/vendors`).set("X-Shop-Location-Id", await defaultShopLocationId(organizationAId))
       .send({
         name: `PO Local Vendor ${suffix}`,
       });
@@ -200,7 +201,7 @@ describe("Purchase Order tenant isolation integration", () => {
     const partNumberA = `PO-TENANT-A-${suffix}`;
 
     const partAResponse = await agent
-      .post(`/api/v1/organizations/${organizationAId}/parts`)
+      .post(`/api/v1/organizations/${organizationAId}/parts`).set("X-Shop-Location-Id", await defaultShopLocationId(organizationAId))
       .send({
         partNumber: partNumberA,
         description: "Organization A protected PO part",
@@ -217,7 +218,7 @@ describe("Purchase Order tenant isolation integration", () => {
     // Local PO A
 
     const purchaseOrderAResponse = await agent
-      .post(`/api/v1/organizations/${organizationAId}/purchase-orders`)
+      .post(`/api/v1/organizations/${organizationAId}/purchase-orders`).set("X-Shop-Location-Id", await defaultShopLocationId(organizationAId))
       .send({
         vendorId: vendorAId,
 
@@ -239,7 +240,7 @@ describe("Purchase Order tenant isolation integration", () => {
 
     const foreignReadResponse = await agent.get(
       `/api/v1/organizations/${organizationAId}/purchase-orders/${purchaseOrderBId}`,
-    );
+    ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationAId));
 
     assert.equal(foreignReadResponse.status, 404);
 
@@ -251,7 +252,7 @@ describe("Purchase Order tenant isolation integration", () => {
     const foreignUpdateResponse = await agent
       .patch(
         `/api/v1/organizations/${organizationAId}/purchase-orders/${purchaseOrderBId}`,
-      )
+      ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationAId))
       .send({
         notes: "CROSS TENANT PO MUTATION",
       });
@@ -265,7 +266,7 @@ describe("Purchase Order tenant isolation integration", () => {
 
     const foreignOrderResponse = await agent.post(
       `/api/v1/organizations/${organizationAId}/purchase-orders/${purchaseOrderBId}/order`,
-    );
+    ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationAId));
 
     assert.equal(foreignOrderResponse.status, 404);
 
@@ -277,7 +278,7 @@ describe("Purchase Order tenant isolation integration", () => {
     const foreignCancelResponse = await agent
       .post(
         `/api/v1/organizations/${organizationAId}/purchase-orders/${purchaseOrderBId}/cancel`,
-      )
+      ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationAId))
       .send({
         reason: "CROSS TENANT CANCEL ATTEMPT",
       });
@@ -291,7 +292,7 @@ describe("Purchase Order tenant isolation integration", () => {
 
     const listResponse = await agent.get(
       `/api/v1/organizations/${organizationAId}/purchase-orders`,
-    );
+    ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationAId));
 
     assert.equal(listResponse.status, 200);
 
@@ -309,7 +310,7 @@ describe("Purchase Order tenant isolation integration", () => {
     // Valid Part A + Vendor B.
 
     const foreignVendorCreateResponse = await agent
-      .post(`/api/v1/organizations/${organizationAId}/purchase-orders`)
+      .post(`/api/v1/organizations/${organizationAId}/purchase-orders`).set("X-Shop-Location-Id", await defaultShopLocationId(organizationAId))
       .send({
         vendorId: vendorBId,
 
@@ -335,7 +336,7 @@ describe("Purchase Order tenant isolation integration", () => {
     // Valid Vendor A + Part B.
 
     const foreignPartCreateResponse = await agent
-      .post(`/api/v1/organizations/${organizationAId}/purchase-orders`)
+      .post(`/api/v1/organizations/${organizationAId}/purchase-orders`).set("X-Shop-Location-Id", await defaultShopLocationId(organizationAId))
       .send({
         vendorId: vendorAId,
 
@@ -362,7 +363,7 @@ describe("Purchase Order tenant isolation integration", () => {
     // fail on Part B before reaching the foreign RO demand check.
 
     const foreignDemandCreateResponse = await agent
-      .post(`/api/v1/organizations/${organizationAId}/purchase-orders`)
+      .post(`/api/v1/organizations/${organizationAId}/purchase-orders`).set("X-Shop-Location-Id", await defaultShopLocationId(organizationAId))
       .send({
         vendorId: vendorAId,
 
@@ -393,7 +394,7 @@ describe("Purchase Order tenant isolation integration", () => {
     const foreignVendorUpdateResponse = await agent
       .patch(
         `/api/v1/organizations/${organizationAId}/purchase-orders/${purchaseOrderAId}`,
-      )
+      ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationAId))
       .send({
         vendorId: vendorBId,
       });
@@ -411,7 +412,7 @@ describe("Purchase Order tenant isolation integration", () => {
     const foreignPartUpdateResponse = await agent
       .patch(
         `/api/v1/organizations/${organizationAId}/purchase-orders/${purchaseOrderAId}`,
-      )
+      ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationAId))
       .send({
         lines: [
           {

@@ -1,3 +1,4 @@
+import { defaultShopLocationId } from "../helpers/service-bay-location.fixture.js";
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
@@ -31,7 +32,7 @@ describe("Purchase Order ordering integration", () => {
 
     const orderResponse = await agent.post(
       `/api/v1/organizations/${organizationId}/purchase-orders/${purchaseOrderId}/order`,
-    );
+    ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId));
 
     assert.equal(orderResponse.status, 200);
 
@@ -44,7 +45,7 @@ describe("Purchase Order ordering integration", () => {
 
     const partResponse = await agent.get(
       `/api/v1/organizations/${organizationId}/parts/${partId}`,
-    );
+    ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId));
 
     assert.equal(partResponse.status, 200);
 
@@ -55,7 +56,7 @@ describe("Purchase Order ordering integration", () => {
 
     const transactionsResponse = await agent.get(
       `/api/v1/organizations/${organizationId}/parts/${partId}/inventory/transactions`,
-    );
+    ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId));
 
     assert.equal(transactionsResponse.status, 200);
 
@@ -77,7 +78,7 @@ describe("Purchase Order ordering integration", () => {
 
     const roPartLineResponse = await agent.get(
       `/api/v1/organizations/${organizationId}/repair-orders/${repairOrderId}/part-lines/${repairOrderPartLineId}`,
-    );
+    ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId));
 
     assert.equal(roPartLineResponse.status, 200);
 
@@ -90,7 +91,7 @@ describe("Purchase Order ordering integration", () => {
 
     const secondOrderResponse = await agent.post(
       `/api/v1/organizations/${organizationId}/purchase-orders/${purchaseOrderId}/order`,
-    );
+    ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId));
 
     assert.equal(secondOrderResponse.status, 400);
 
@@ -101,7 +102,7 @@ describe("Purchase Order ordering integration", () => {
 
     const finalPartResponse = await agent.get(
       `/api/v1/organizations/${organizationId}/parts/${partId}`,
-    );
+    ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId));
 
     assert.equal(Number(finalPartResponse.body.data.qtyOnOrder), 2);
   });

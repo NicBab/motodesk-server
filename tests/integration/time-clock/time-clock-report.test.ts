@@ -1,3 +1,4 @@
+import { defaultShopLocationId } from "../helpers/service-bay-location.fixture.js";
 import assert from "node:assert/strict";
 
 import {
@@ -7,7 +8,7 @@ import {
 
 import {
   createAuthenticatedAgent,
-} from "../helpers/authenticated-agent.js";
+} from "../helpers/billing-authenticated-agent.js";
 
 //************************************************************** */
 
@@ -93,7 +94,7 @@ describe(
           await agent
             .post(
               `/api/v1/organizations/${organizationId}/time-clock/entries/manual`,
-            )
+            ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
             .send({
               employeeId:
                 employeeOne.id,
@@ -126,7 +127,7 @@ describe(
           await agent
             .post(
               `/api/v1/organizations/${organizationId}/time-clock/entries/manual`,
-            )
+            ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
             .send({
               employeeId:
                 employeeOne.id,
@@ -159,7 +160,7 @@ describe(
           await agent
             .post(
               `/api/v1/organizations/${organizationId}/time-clock/entries/manual`,
-            )
+            ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
             .send({
               employeeId:
                 employeeTwo.id,
@@ -188,7 +189,7 @@ describe(
         const reportResponse =
           await agent.get(
             `/api/v1/organizations/${organizationId}/time-clock/report`,
-          )
+          ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
             .query({
               range:
                 "WEEKLY",
@@ -397,7 +398,7 @@ describe(
           await agent
             .post(
               `/api/v1/organizations/${organizationId}/time-clock/entries/manual`,
-            )
+            ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
             .send({
               employeeId:
                 firstEmployee.id,
@@ -427,7 +428,7 @@ describe(
           await agent
             .post(
               `/api/v1/organizations/${organizationId}/time-clock/entries/manual`,
-            )
+            ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
             .send({
               employeeId:
                 secondEmployee.id,
@@ -457,7 +458,7 @@ describe(
           await agent
             .post(
               `/api/v1/organizations/${organizationId}/time-clock/entries/manual`,
-            )
+            ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
             .send({
               employeeId:
                 firstEmployee.id,
@@ -487,7 +488,7 @@ describe(
           await agent
             .get(
               `/api/v1/organizations/${organizationId}/time-clock/report`,
-            )
+            ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
             .query({
               range:
                 "DAILY",
@@ -521,7 +522,7 @@ describe(
           await agent
             .get(
               `/api/v1/organizations/${organizationId}/time-clock/report`,
-            )
+            ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
             .query({
               range:
                 "MONTHLY",
@@ -550,7 +551,7 @@ describe(
           await agent
             .get(
               `/api/v1/organizations/${organizationId}/time-clock/report`,
-            )
+            ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
             .query({
               range:
                 "ANNUAL",
@@ -579,7 +580,7 @@ describe(
           await agent
             .get(
               `/api/v1/organizations/${organizationId}/time-clock/report`,
-            )
+            ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
             .query({
               range:
                 "ANNUAL",
@@ -716,7 +717,7 @@ describe(
             await agent
               .post(
                 `/api/v1/organizations/${organizationId}/time-clock/entries/manual`,
-              )
+              ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
               .send({
                 employeeId:
                   employee.id,
@@ -760,7 +761,7 @@ describe(
           await agent
             .get(
               `/api/v1/organizations/${organizationId}/time-clock/report`,
-            )
+            ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
             .query({
               range:
                 "CUSTOM",
@@ -797,7 +798,7 @@ describe(
           await agent
             .get(
               `/api/v1/organizations/${organizationId}/time-clock/report`,
-            )
+            ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
             .query({
               range:
                 "CUSTOM",
@@ -856,7 +857,7 @@ describe(
           await agent
             .get(
               `/api/v1/organizations/${organizationId}/time-clock/report`,
-            )
+            ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
             .query({
               range:
                 "CUSTOM",

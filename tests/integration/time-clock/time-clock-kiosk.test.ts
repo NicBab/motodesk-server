@@ -1,3 +1,4 @@
+import { defaultShopLocationId } from "../helpers/service-bay-location.fixture.js";
 import assert from "node:assert/strict";
 
 import { describe, it } from "node:test";
@@ -44,7 +45,7 @@ describe("Time Clock kiosk integration", () => {
 
     const initialStatusResponse = await agent.get(
       `/api/v1/organizations/${organizationId}/time-clock/employees/${employee.id}/status`,
-    );
+    ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId));
 
     assert.equal(initialStatusResponse.status, 200);
 
@@ -58,7 +59,7 @@ describe("Time Clock kiosk integration", () => {
     const clockInResponse = await agent
       .post(
         `/api/v1/organizations/${organizationId}/time-clock/employees/${employee.id}/clock-in`,
-      )
+      ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
       .send({
         pin: "4826",
       });
@@ -84,7 +85,7 @@ describe("Time Clock kiosk integration", () => {
 
     const currentResponse = await agent.get(
       `/api/v1/organizations/${organizationId}/time-clock/current`,
-    );
+    ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId));
 
     assert.equal(currentResponse.status, 200);
 
@@ -101,7 +102,7 @@ describe("Time Clock kiosk integration", () => {
 
     const clockedInStatusResponse = await agent.get(
       `/api/v1/organizations/${organizationId}/time-clock/employees/${employee.id}/status`,
-    );
+    ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId));
 
     assert.equal(clockedInStatusResponse.status, 200);
 
@@ -118,7 +119,7 @@ describe("Time Clock kiosk integration", () => {
     const duplicateResponse = await agent
       .post(
         `/api/v1/organizations/${organizationId}/time-clock/employees/${employee.id}/clock-in`,
-      )
+      ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
       .send({
         pin: "4826",
       });
@@ -133,7 +134,7 @@ describe("Time Clock kiosk integration", () => {
     const clockOutResponse = await agent
       .post(
         `/api/v1/organizations/${organizationId}/time-clock/employees/${employee.id}/clock-out`,
-      )
+      ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
       .send({
         pin: "4826",
       });
@@ -155,7 +156,7 @@ describe("Time Clock kiosk integration", () => {
 
     const finalStatusResponse = await agent.get(
       `/api/v1/organizations/${organizationId}/time-clock/employees/${employee.id}/status`,
-    );
+    ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId));
 
     assert.equal(finalStatusResponse.status, 200);
 
@@ -168,7 +169,7 @@ describe("Time Clock kiosk integration", () => {
 
     const historyResponse = await agent.get(
       `/api/v1/organizations/${organizationId}/time-clock/employees/${employee.id}/history`,
-    );
+    ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId));
 
     assert.equal(historyResponse.status, 200);
 
@@ -215,7 +216,7 @@ describe("Time Clock kiosk integration", () => {
     const response = await agent
       .post(
         `/api/v1/organizations/${organizationId}/time-clock/employees/${employee.id}/clock-in`,
-      )
+      ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
       .send({
         pin: "9999",
       });
@@ -261,7 +262,7 @@ describe("Time Clock kiosk integration", () => {
     const response = await agent
       .post(
         `/api/v1/organizations/${organizationId}/time-clock/employees/${employee.id}/clock-in`,
-      )
+      ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
       .send({
         pin: "1234",
       });
@@ -297,7 +298,7 @@ describe("Time Clock kiosk integration", () => {
     const response = await agent
       .post(
         `/api/v1/organizations/${organizationId}/time-clock/employees/${employee.id}/clock-out`,
-      )
+      ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
       .send({
         pin: "2468",
       });

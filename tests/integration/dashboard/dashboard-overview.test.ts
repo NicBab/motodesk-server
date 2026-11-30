@@ -155,6 +155,7 @@ describe("Dashboard overview integration", () => {
     await prisma.part.create({
       data: {
         organizationId,
+      shopLocationId: await defaultShopLocationId(organizationId),
 
         partNumber: `DASH-LOW-${suffix}`,
 
@@ -180,7 +181,7 @@ describe("Dashboard overview integration", () => {
     // Inventory part used for POS
 
     const salePartResponse = await agent
-      .post(`/api/v1/organizations/${organizationId}/parts`)
+      .post(`/api/v1/organizations/${organizationId}/parts`).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
       .send({
         partNumber: `DASH-SALE-${suffix}`,
 
@@ -205,7 +206,7 @@ describe("Dashboard overview integration", () => {
     // $40 POS sale
 
     const saleResponse = await agent
-      .post(`/api/v1/organizations/${organizationId}/sales`)
+      .post(`/api/v1/organizations/${organizationId}/sales`).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
       .send({
         taxRate: 0,
 
@@ -236,7 +237,7 @@ describe("Dashboard overview integration", () => {
     // Refund one unit = $20
 
     const refundResponse = await agent
-      .post(`/api/v1/organizations/${organizationId}/sales/${sale.id}/returns`)
+      .post(`/api/v1/organizations/${organizationId}/sales/${sale.id}/returns`).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
       .send({
         reason: "WRONG_PART",
 

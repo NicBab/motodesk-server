@@ -1,3 +1,4 @@
+import { defaultShopLocationId } from "../helpers/service-bay-location.fixture.js";
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
@@ -32,7 +33,7 @@ describe("Purchase Order cancellation integration", () => {
 
     const orderResponse = await agent.post(
       `/api/v1/organizations/${organizationId}/purchase-orders/${purchaseOrderId}/order`,
-    );
+    ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId));
 
     assert.equal(orderResponse.status, 200);
 
@@ -44,11 +45,15 @@ describe("Purchase Order cancellation integration", () => {
     const receiveResponse = await agent
       .post(
         `/api/v1/organizations/${organizationId}/purchase-orders/${purchaseOrderId}/receive`,
-      )
+      ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
       .send({
+
+        lines: [{
+
         purchaseOrderLineId,
 
         quantity: 2,
+        }],
       });
 
     assert.equal(receiveResponse.status, 200);
@@ -60,7 +65,7 @@ describe("Purchase Order cancellation integration", () => {
 
     const partBeforeCancel = await agent.get(
       `/api/v1/organizations/${organizationId}/parts/${partId}`,
-    );
+    ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId));
 
     assert.equal(partBeforeCancel.status, 200);
 
@@ -74,7 +79,7 @@ describe("Purchase Order cancellation integration", () => {
     const cancelResponse = await agent
       .post(
         `/api/v1/organizations/${organizationId}/purchase-orders/${purchaseOrderId}/cancel`,
-      )
+      ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
       .send({
         notes: "Vendor cannot supply remaining quantity.",
       });
@@ -89,7 +94,7 @@ describe("Purchase Order cancellation integration", () => {
 
     const partAfterCancel = await agent.get(
       `/api/v1/organizations/${organizationId}/parts/${partId}`,
-    );
+    ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId));
 
     assert.equal(partAfterCancel.status, 200);
 
@@ -103,7 +108,7 @@ describe("Purchase Order cancellation integration", () => {
 
     const roPartLineAfterCancel = await agent.get(
       `/api/v1/organizations/${organizationId}/repair-orders/${repairOrderId}/part-lines/${repairOrderPartLineId}`,
-    );
+    ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId));
 
     assert.equal(roPartLineAfterCancel.status, 200);
 
@@ -118,7 +123,7 @@ describe("Purchase Order cancellation integration", () => {
 
     const transactionsResponse = await agent.get(
       `/api/v1/organizations/${organizationId}/parts/${partId}/inventory/transactions`,
-    );
+    ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId));
 
     assert.equal(transactionsResponse.status, 200);
 
@@ -143,7 +148,7 @@ describe("Purchase Order cancellation integration", () => {
     const secondCancelResponse = await agent
       .post(
         `/api/v1/organizations/${organizationId}/purchase-orders/${purchaseOrderId}/cancel`,
-      )
+      ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
       .send({});
 
     assert.equal(secondCancelResponse.status, 400);

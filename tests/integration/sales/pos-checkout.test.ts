@@ -1,3 +1,4 @@
+import { defaultShopLocationId } from "../helpers/service-bay-location.fixture.js";
 import assert from "node:assert/strict";
 
 import { describe, it } from "node:test";
@@ -21,7 +22,7 @@ describe("POS checkout integration", () => {
     // Part
 
     const partResponse = await agent
-      .post(`/api/v1/organizations/${organizationId}/parts`)
+      .post(`/api/v1/organizations/${organizationId}/parts`).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
       .send({
         partNumber,
 
@@ -51,7 +52,7 @@ describe("POS checkout integration", () => {
     // total = $38.50
 
     const saleResponse = await agent
-      .post(`/api/v1/organizations/${organizationId}/sales`)
+      .post(`/api/v1/organizations/${organizationId}/sales`).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
       .send({
         taxRate: 10,
 
@@ -155,7 +156,7 @@ describe("POS checkout integration", () => {
 
     const getResponse = await agent.get(
       `/api/v1/organizations/${organizationId}/sales/${sale.id}`,
-    );
+    ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId));
 
     assert.equal(getResponse.status, 200);
 
@@ -190,7 +191,7 @@ describe("POS checkout integration", () => {
     // Part
 
     const partResponse = await agent
-      .post(`/api/v1/organizations/${organizationId}/parts`)
+      .post(`/api/v1/organizations/${organizationId}/parts`).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
       .send({
         partNumber: `POS-SPLIT-${suffix}`,
 
@@ -212,7 +213,7 @@ describe("POS checkout integration", () => {
     // is tax exempt.
 
     const saleResponse = await agent
-      .post(`/api/v1/organizations/${organizationId}/sales`)
+      .post(`/api/v1/organizations/${organizationId}/sales`).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
       .send({
         customerId,
 
@@ -284,7 +285,7 @@ describe("POS checkout integration", () => {
     const suffix = Date.now().toString();
 
     const partResponse = await agent
-      .post(`/api/v1/organizations/${organizationId}/parts`)
+      .post(`/api/v1/organizations/${organizationId}/parts`).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
       .send({
         partNumber: `POS-PAYMENT-${suffix}`,
 
@@ -308,7 +309,7 @@ describe("POS checkout integration", () => {
     });
 
     const saleResponse = await agent
-      .post(`/api/v1/organizations/${organizationId}/sales`)
+      .post(`/api/v1/organizations/${organizationId}/sales`).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
       .send({
         taxRate: 0,
 
@@ -364,7 +365,7 @@ describe("POS checkout integration", () => {
     const suffix = Date.now().toString();
 
     const partResponse = await agent
-      .post(`/api/v1/organizations/${organizationId}/parts`)
+      .post(`/api/v1/organizations/${organizationId}/parts`).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
       .send({
         partNumber: `POS-OVERSELL-${suffix}`,
 
@@ -382,7 +383,7 @@ describe("POS checkout integration", () => {
     const partId = partResponse.body.data.id;
 
     const saleResponse = await agent
-      .post(`/api/v1/organizations/${organizationId}/sales`)
+      .post(`/api/v1/organizations/${organizationId}/sales`).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
       .send({
         taxRate: 0,
 
@@ -448,7 +449,7 @@ describe("POS checkout integration", () => {
     const suffix = Date.now().toString();
 
     const firstPartResponse = await agent
-      .post(`/api/v1/organizations/${organizationId}/parts`)
+      .post(`/api/v1/organizations/${organizationId}/parts`).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
       .send({
         partNumber: `POS-SEQ-A-${suffix}`,
 
@@ -462,7 +463,7 @@ describe("POS checkout integration", () => {
       });
 
     const secondPartResponse = await agent
-      .post(`/api/v1/organizations/${organizationId}/parts`)
+      .post(`/api/v1/organizations/${organizationId}/parts`).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
       .send({
         partNumber: `POS-SEQ-B-${suffix}`,
 
@@ -480,7 +481,7 @@ describe("POS checkout integration", () => {
     assert.equal(secondPartResponse.status, 201);
 
     const firstSaleResponse = await agent
-      .post(`/api/v1/organizations/${organizationId}/sales`)
+      .post(`/api/v1/organizations/${organizationId}/sales`).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
       .send({
         lines: [
           {
@@ -500,7 +501,7 @@ describe("POS checkout integration", () => {
       });
 
     const secondSaleResponse = await agent
-      .post(`/api/v1/organizations/${organizationId}/sales`)
+      .post(`/api/v1/organizations/${organizationId}/sales`).set("X-Shop-Location-Id", await defaultShopLocationId(organizationId))
       .send({
         lines: [
           {

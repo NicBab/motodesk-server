@@ -1,3 +1,4 @@
+import { defaultShopLocationId } from "../helpers/service-bay-location.fixture.js";
 
 import assert from "node:assert/strict";
 
@@ -64,7 +65,7 @@ describe("Part inventory tenant isolation integration", () => {
     await switchOrganization(agent, organizationBId);
 
     const partBResponse = await agent
-      .post(`/api/v1/organizations/${organizationBId}/parts`)
+      .post(`/api/v1/organizations/${organizationBId}/parts`).set("X-Shop-Location-Id", await defaultShopLocationId(organizationBId))
       .send({
         partNumber: `INV-TENANT-B-${suffix}`,
 
@@ -90,7 +91,7 @@ describe("Part inventory tenant isolation integration", () => {
     const allocationResponse = await agent
       .post(
         `/api/v1/organizations/${organizationBId}/parts/${partBId}/inventory/allocate`,
-      )
+      ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationBId))
       .send({
         quantity: 5,
 
@@ -133,7 +134,7 @@ describe("Part inventory tenant isolation integration", () => {
     const adjustResponse = await agent
       .post(
         `/api/v1/organizations/${organizationAId}/parts/${partBId}/inventory/adjust`,
-      )
+      ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationAId))
       .send({
         quantity: 100,
 
@@ -150,7 +151,7 @@ describe("Part inventory tenant isolation integration", () => {
     const receiveResponse = await agent
       .post(
         `/api/v1/organizations/${organizationAId}/parts/${partBId}/inventory/receive`,
-      )
+      ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationAId))
       .send({
         quantity: 100,
 
@@ -169,7 +170,7 @@ describe("Part inventory tenant isolation integration", () => {
     const allocateResponse = await agent
       .post(
         `/api/v1/organizations/${organizationAId}/parts/${partBId}/inventory/allocate`,
-      )
+      ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationAId))
       .send({
         quantity: 1,
 
@@ -188,7 +189,7 @@ describe("Part inventory tenant isolation integration", () => {
     const deallocateResponse = await agent
       .post(
         `/api/v1/organizations/${organizationAId}/parts/${partBId}/inventory/deallocate`,
-      )
+      ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationAId))
       .send({
         quantity: 1,
 
@@ -207,7 +208,7 @@ describe("Part inventory tenant isolation integration", () => {
     const issueResponse = await agent
       .post(
         `/api/v1/organizations/${organizationAId}/parts/${partBId}/inventory/issue`,
-      )
+      ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationAId))
       .send({
         quantity: 1,
 
@@ -226,7 +227,7 @@ describe("Part inventory tenant isolation integration", () => {
     const returnResponse = await agent
       .post(
         `/api/v1/organizations/${organizationAId}/parts/${partBId}/inventory/return`,
-      )
+      ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationAId))
       .send({
         quantity: 1,
 
@@ -243,7 +244,7 @@ describe("Part inventory tenant isolation integration", () => {
     const damageResponse = await agent
       .post(
         `/api/v1/organizations/${organizationAId}/parts/${partBId}/inventory/damage`,
-      )
+      ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationAId))
       .send({
         quantity: 1,
 
@@ -263,7 +264,7 @@ describe("Part inventory tenant isolation integration", () => {
     const cycleCountResponse = await agent
       .post(
         `/api/v1/organizations/${organizationAId}/parts/${partBId}/inventory/cycle-count`,
-      )
+      ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationAId))
       .send({
         countedQuantity: 999,
 
@@ -282,7 +283,7 @@ describe("Part inventory tenant isolation integration", () => {
 
     const transactionListResponse = await agent.get(
       `/api/v1/organizations/${organizationAId}/parts/${partBId}/inventory/transactions`,
-    );
+    ).set("X-Shop-Location-Id", await defaultShopLocationId(organizationAId));
 
     assert.equal(transactionListResponse.status, 404);
 
