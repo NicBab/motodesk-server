@@ -5,8 +5,12 @@ import { createAuthenticatedAgent } from "../../helpers/authenticated-agent.js";
 //************************************************************** */
 
 export async function createInProgressRepairOrderFixture() {
-  const { agent, organizationId, membershipId } =
+  const { agent, organizationId, membershipId, shopLocationId } =
     await createAuthenticatedAgent();
+
+  // This fixture and its dependent workflows operate in the same shop.
+  // Scope only this agent; negative authorization tests use separate agents.
+  agent.set("X-Shop-Location-Id", shopLocationId);
 
   const suffix = `${Date.now()}-${Math.random()}`;
 
@@ -60,7 +64,7 @@ export async function createInProgressRepairOrderFixture() {
       complaint: "Repair order work-status integration fixture.",
     });
 
-  assert.equal(repairOrderResponse.status, 201);
+  assert.equal(repairOrderResponse.status, 201, JSON.stringify(repairOrderResponse.body));
 
   const repairOrderId = repairOrderResponse.body.data.id;
 
