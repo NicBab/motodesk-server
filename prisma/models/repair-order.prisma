@@ -93,7 +93,7 @@ enum RepairOrderLaborStatus {
 model RepairOrder {
   id             String  @id @default(cuid())
   organizationId String
-  shopLocationId String?
+  shopLocationId String
   customerId     String
   vehicleId      String
 
@@ -138,7 +138,7 @@ model RepairOrder {
 
   organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
 
-  shopLocation ShopLocation? @relation(fields: [organizationId, shopLocationId], references: [organizationId, id], onDelete: Restrict)
+  shopLocation ShopLocation @relation(fields: [organizationId, shopLocationId], references: [organizationId, id], onDelete: Restrict)
 
   customer Customer @relation(fields: [customerId], references: [id], onDelete: Restrict)
 

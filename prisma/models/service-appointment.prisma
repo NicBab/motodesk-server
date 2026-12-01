@@ -41,7 +41,7 @@ enum ServiceAppointmentContactMethod {
 model ServiceAppointment {
   id             String  @id @default(cuid())
   organizationId String
-  shopLocationId String?
+  shopLocationId String
 
   appointmentNumber Int
 
@@ -82,7 +82,7 @@ model ServiceAppointment {
 
   organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
 
-  shopLocation ShopLocation? @relation(fields: [organizationId, shopLocationId], references: [organizationId, id], onDelete: Restrict)
+  shopLocation ShopLocation @relation(fields: [organizationId, shopLocationId], references: [organizationId, id], onDelete: Restrict)
 
   customer Customer? @relation(fields: [customerId], references: [id], onDelete: SetNull)
 

@@ -26,7 +26,7 @@ enum EmployeeTimeEntrySource {
 model EmployeeTimeEntry {
   id             String @id @default(cuid())
   organizationId String
-  shopLocationId String?
+  shopLocationId String
   employeeId     String
 
   employeeName String
@@ -46,7 +46,7 @@ model EmployeeTimeEntry {
 
   notes String?
 
-  shopLocation ShopLocation? @relation(fields: [organizationId, shopLocationId], references: [organizationId, id], onDelete: Restrict)
+  shopLocation ShopLocation @relation(fields: [organizationId, shopLocationId], references: [organizationId, id], onDelete: Restrict)
 
   organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
 

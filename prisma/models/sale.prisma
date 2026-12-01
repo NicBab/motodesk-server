@@ -61,7 +61,7 @@ enum SaleReturnDisposition {
 model Sale {
   id             String @id @default(cuid())
   organizationId String
-  shopLocationId String?
+  shopLocationId String
 
   saleNumber Int
 
@@ -102,7 +102,7 @@ model Sale {
   processedByMembershipId String?
   processedByName         String?
 
-  shopLocation ShopLocation? @relation(fields: [organizationId, shopLocationId], references: [organizationId, id], onDelete: Restrict)
+  shopLocation ShopLocation @relation(fields: [organizationId, shopLocationId], references: [organizationId, id], onDelete: Restrict)
 
   organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
 

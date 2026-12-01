@@ -1,0 +1,13 @@
+BEGIN;
+
+ALTER TABLE "Part" ALTER COLUMN "shopLocationId" SET NOT NULL;
+ALTER TABLE "Vendor" ALTER COLUMN "shopLocationId" SET NOT NULL;
+ALTER TABLE "PurchaseOrder" ALTER COLUMN "shopLocationId" SET NOT NULL;
+ALTER TABLE "PartReturn" ALTER COLUMN "shopLocationId" SET NOT NULL;
+ALTER TABLE "RepairOrder" ALTER COLUMN "shopLocationId" SET NOT NULL;
+ALTER TABLE "Sale" ALTER COLUMN "shopLocationId" SET NOT NULL;
+ALTER TABLE "ServiceAppointment" ALTER COLUMN "shopLocationId" SET NOT NULL;
+ALTER TABLE "ServiceBay" ALTER COLUMN "shopLocationId" SET NOT NULL;
+ALTER TABLE "EmployeeTimeEntry" ALTER COLUMN "shopLocationId" SET NOT NULL;
+
+COMMIT;

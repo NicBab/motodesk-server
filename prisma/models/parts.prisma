@@ -23,7 +23,7 @@ enum PartInventoryTransactionType {
 model Part {
   id             String @id @default(cuid())
   organizationId String
-  shopLocationId String?
+  shopLocationId String
 
   partNumber    String
   oemPartNumber String?
@@ -47,7 +47,7 @@ model Part {
 
   isActive Boolean @default(true)
 
-  shopLocation ShopLocation? @relation(fields: [organizationId, shopLocationId], references: [organizationId, id], onDelete: Restrict)
+  shopLocation ShopLocation @relation(fields: [organizationId, shopLocationId], references: [organizationId, id], onDelete: Restrict)
 
   organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
 

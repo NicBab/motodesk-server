@@ -15,7 +15,7 @@ enum PurchaseOrderStatus {
 model PurchaseOrder {
   id             String @id @default(cuid())
   organizationId String
-  shopLocationId String?
+  shopLocationId String
   vendorId       String
 
   poNumber Int
@@ -35,7 +35,7 @@ model PurchaseOrder {
 
   isActive Boolean @default(true)
 
-  shopLocation ShopLocation? @relation(fields: [organizationId, shopLocationId], references: [organizationId, id], onDelete: Restrict)
+  shopLocation ShopLocation @relation(fields: [organizationId, shopLocationId], references: [organizationId, id], onDelete: Restrict)
 
   organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
 
