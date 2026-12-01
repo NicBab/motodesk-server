@@ -221,11 +221,13 @@ describe("Repair order additional-work purchase-order integration", () => {
         `/api/v1/organizations/${organizationId}/purchase-orders/${purchaseOrderId}/receive`,
       )
       .send({
-        purchaseOrderLineId,
-
-        quantity: 1,
-
         notes: "Additional-work part received.",
+        lines: [
+          {
+            purchaseOrderLineId,
+            quantity: 1,
+          },
+        ],
       });
 
     assert.equal(receiveResponse.status, 200);

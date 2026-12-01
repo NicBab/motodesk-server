@@ -9,7 +9,10 @@ import { createInProgressRepairOrderFixture } from "./helpers/in-progress-repair
 
 describe("Repair order work-status guards integration", () => {
   it("rejects pausing a repair order that is not in progress", async () => {
-    const { agent, organizationId } = await createAuthenticatedAgent();
+    const { agent, organizationId, shopLocationId } =
+      await createAuthenticatedAgent();
+
+    agent.set("X-Shop-Location-Id", shopLocationId);
 
     const suffix = Date.now().toString();
 
