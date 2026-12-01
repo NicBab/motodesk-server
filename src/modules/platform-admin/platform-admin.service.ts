@@ -1,3 +1,5 @@
+import { isOrganizationBillingExempt } from "../billing/billing-access.service.js";
+import { getBillingPlan, isBillingPlanId } from "../billing/billing.constants.js";
 import {
   AppError,
 } from "../../platform/errors/app-error.js";
@@ -56,11 +58,25 @@ function billingAvailability() {
 
 //************************************************************** */
 
-function subscriptionAvailability() {
+function subscriptionAvailability(
+  billing: NonNullable<
+    Awaited<ReturnType<typeof findPlatformOrganizationDetail>>
+  >["billing"],
+  exempt: boolean,
+) {
+  const plan = isBillingPlanId(billing?.planId) ? getBillingPlan(billing.planId) : null;
   return {
-    status: "NOT_CONFIGURED" as const,
-    plan: null,
-    currentPeriodEnd: null,
+    status: billing?.status ?? "NOT_SUBSCRIBED",
+    plan: plan?.name ?? billing?.planId ?? null,
+    billingExempt: exempt,
+    currentPeriodEnd: billing?.currentPeriodEnd ?? null,
+    trialEndsAt: billing?.trialEndsAt ?? null,
+    cancelAtPeriodEnd: billing?.cancelAtPeriodEnd ?? false,
+    lastSyncedAt: billing?.lastSyncedAt ?? null,
+    additionalUsers: billing?.additionalUserQuantity ?? 0,
+    additionalLocations: billing?.additionalLocationQuantity ?? 0,
+    userLimit: exempt || !plan ? null : plan.usersIncluded + (billing?.additionalUserQuantity ?? 0),
+    locationLimit: exempt || !plan ? null : plan.locationsIncluded + (billing?.additionalLocationQuantity ?? 0),
   };
 }
 
@@ -208,15 +224,15 @@ export async function listPlatformOrganizations(
     filters,
   );
 
-  const items = result.items.map((organization) => {
-    const { _count, ...fields } = organization;
+  const items = await Promise.all(result.items.map(async (organization) => {
+    const { _count, billing, ...fields } = organization;
 
     return {
       ...fields,
       activeMembershipCount: _count.memberships,
-      subscription: subscriptionAvailability(),
+      subscription: subscriptionAvailability(billing, await isOrganizationBillingExempt(organization.id)),
     };
-  });
+  }));
 
   return createPaginatedData(
     items,
@@ -270,7 +286,7 @@ export async function getPlatformOrganization(
     );
   }
 
-  const { _count, ...fields } = organization;
+  const { _count, billing, ...fields } = organization;
 
   return {
     ...fields,
@@ -286,7 +302,7 @@ export async function getPlatformOrganization(
       sales: _count.sales,
     },
 
-    subscription: subscriptionAvailability(),
+    subscription: subscriptionAvailability(billing, await isOrganizationBillingExempt(organizationId)),
   };
 }
 

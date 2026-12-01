@@ -1,3 +1,5 @@
+import { platformAccountActionSchema, platformAccountActionHandler } from "./platform-account.controller.js";
+import { getPlatformBillingHandler } from "./platform-billing.controller.js";
 import { Router } from "express";
 
 import {
@@ -111,6 +113,12 @@ router.get(
 );
 
 router.get(
+  "/billing/overview",
+  validateQuery(platformOverviewQuerySchema),
+  getPlatformBillingHandler,
+);
+
+router.get(
   "/overview",
   validateQuery(platformOverviewQuerySchema),
   getPlatformOverviewHandler,
@@ -153,6 +161,13 @@ router.get(
   "/users/:userId/memberships",
   validateQuery(platformMembershipsQuerySchema),
   listPlatformUserMembershipsHandler,
+);
+
+router.post(
+  "/users/:userId/account-action",
+  requirePlatformAdmin("SUPER_ADMIN"),
+  validateBody(platformAccountActionSchema),
+  platformAccountActionHandler,
 );
 
 router.get(

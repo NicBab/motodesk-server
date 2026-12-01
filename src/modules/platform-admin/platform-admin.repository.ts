@@ -240,6 +240,7 @@ export async function findPlatformOrganizations(
         createdAt: true,
         updatedAt: true,
 
+        billing: { select: { status: true, planId: true, currentPeriodEnd: true, trialEndsAt: true, cancelAtPeriodEnd: true, lastSyncedAt: true, additionalUserQuantity: true, additionalLocationQuantity: true } },
         _count: {
           select: {
             memberships: {
@@ -316,6 +317,8 @@ export async function findPlatformOrganizationDetail(
       createdAt: true,
       updatedAt: true,
 
+      billing: { select: { status: true, planId: true, currentPeriodEnd: true, trialEndsAt: true, cancelAtPeriodEnd: true, lastSyncedAt: true, additionalUserQuantity: true, additionalLocationQuantity: true } },
+      shopLocations: { select: { id: true, name: true, code: true, status: true, isDefault: true }, orderBy: { name: "asc" } },
       _count: {
         select: {
           memberships: {

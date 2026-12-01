@@ -338,7 +338,7 @@ describe("Platform administration integration", () => {
 
     assert.equal(
       archived.body.data.items[0].subscription.status,
-      "NOT_CONFIGURED",
+      "NOT_SUBSCRIBED",
     );
 
     const detail = await agent.get(
