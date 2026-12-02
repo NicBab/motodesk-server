@@ -24,8 +24,11 @@ describe(
         const {
           agent,
           organizationId,
+          shopLocationId,
         } =
           await createAuthenticatedAgent();
+
+        agent.set("X-Shop-Location-Id", shopLocationId);
 
         //************************************************************** */
         // Initial Company Financial Settings

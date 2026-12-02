@@ -17,7 +17,7 @@ import {
   AUDIT_ENTITY_TYPES,
 } from "../../../src/modules/audit/audit.constants.js";
 
-import { createAuthenticatedAgent } from "../helpers/authenticated-agent.js";
+import { createAuthenticatedAgent } from "../helpers/billing-authenticated-agent.js";
 
 //************************************************************** */
 
@@ -39,6 +39,7 @@ async function createRegisteredUser(prefix: string) {
       firstName: "Audit",
       lastName: "Employee",
       isActive: true,
+      emailVerifiedAt: new Date(),
     },
   });
 
@@ -61,6 +62,12 @@ async function createUserAgent(email: string, password: string) {
   assert.equal(response.status, 200);
 
   assert.equal(response.body.success, true);
+
+  const cookies = response.headers["set-cookie"];
+  const lines = Array.isArray(cookies) ? cookies.map(String) : [String(cookies ?? "")];
+  const cookie = lines.find((line) => line.startsWith("motodesk_access_token="));
+  assert.ok(cookie, "Expected client access cookie.");
+  agent.set("Cookie", cookie.split(";")[0]!);
 
   return agent;
 }

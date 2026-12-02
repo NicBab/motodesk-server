@@ -17,6 +17,7 @@ import {
 import { getPermissionsForRole } from "../../../src/modules/permissions/permission.utils.js";
 
 import { createAuthenticatedAgent } from "../helpers/authenticated-agent.js";
+import { createTrialSubscriptionFixture } from "../helpers/subscription.fixture.js";
 
 //************************************************************** */
 
@@ -40,6 +41,8 @@ async function createOwnershipTestOrganization() {
   assert.equal(createResponse.status, 201);
 
   const organizationId = createResponse.body.data.id;
+
+  await createTrialSubscriptionFixture(organizationId);
 
   const switchResponse = await agent
     .post("/api/v1/auth/switch-organization")
