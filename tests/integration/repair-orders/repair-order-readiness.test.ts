@@ -8,7 +8,9 @@ import { createAuthenticatedAgent } from "../helpers/authenticated-agent.js";
 
 describe("Repair Order readiness integration", () => {
   it("keeps an RO waiting after receipt and automatically moves it to READY_TO_WORK when all blocking parts are allocated and pulled", async () => {
-    const { agent, organizationId } = await createAuthenticatedAgent();
+    const { agent, organizationId, shopLocationId } = await createAuthenticatedAgent();
+
+    agent.set("X-Shop-Location-Id", shopLocationId);
 
     const uniqueSuffix = Date.now().toString();
 

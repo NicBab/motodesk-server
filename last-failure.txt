@@ -1,0 +1,79 @@
+    not ok 3 - rejects a manual entry where clock-out is before clock-in
+      ---
+      duration_ms: 327.31327
+      type: 'test'
+      location: '/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/time-clock/time-clock-manager.test.ts:1:4974'
+      failureType: 'testCodeFailure'
+      error: 'socket hang up'
+      code: 'ECONNRESET'
+      stack: |-
+        Socket.socketOnEnd (node:_http_client:542:25)
+        Socket.emit (node:events:530:35)
+        endReadableNT (node:internal/streams/readable:1698:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+      ...
+# [0mPOST /api/v1/auth/login [32m200[0m 272.632 ms - 1924[0m
+# [0mGET /api/v1/organizations/me [32m200[0m 25.719 ms - 147372[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 22.906 ms - 1594[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/employees [32m201[0m 49.623 ms - 512[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/time-clock/entries/manual [33m400[0m 41.796 ms - 154[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/time-clock/entries/manual [32m201[0m 60.685 ms - 1018[0m
+# [0mPATCH /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/time-clock/entries/cmx5fdakw000jk4406fqaweus/correction [33m400[0m 40.636 ms - 154[0m
+    # Subtest: requires a reason for manual entries and corrections
+    ok 4 - requires a reason for manual entries and corrections
+      ---
+      duration_ms: 552.413075
+      type: 'test'
+      ...
+    1..4
+not ok 193 - Time Clock manager integration
+  ---
+  duration_ms: 2218.359483
+  type: 'suite'
+  location: '/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/time-clock/time-clock-manager.test.ts:1:275'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# [0mPOST /api/v1/auth/login [32m200[0m 304.249 ms - 1991[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 39.765 ms - 1629[0m
+# [0mPOST /api/v1/organizations/cmx5fdjeq0001kd40ud7didcd/employees [32m201[0m 67.271 ms - 504[0m
+# [0mPOST /api/v1/organizations/cmx5fdjeq0001kd40ud7didcd/employees [32m201[0m 55.606 ms - 512[0m
+# [0mPOST /api/v1/organizations/cmx5fdjeq0001kd40ud7didcd/time-clock/entries/manual [32m201[0m 73.629 ms - 1020[0m
+# [0mPOST /api/v1/organizations/cmx5fdjeq0001kd40ud7didcd/time-clock/entries/manual [32m201[0m 62.156 ms - 1020[0m
+# [0mPOST /api/v1/organizations/cmx5fdjeq0001kd40ud7didcd/time-clock/entries/manual [32m201[0m 64.317 ms - 1031[0m
+# [0mGET /api/v1/organizations/cmx5fdjeq0001kd40ud7didcd/time-clock/report?range=WEEKLY&anchorDate=2026-09-02T12%3A00%3A00.000Z&includeInactive=false [32m200[0m 70.391 ms - 3804[0m
+# Subtest: Time and Attendance reporting integration
+    # Subtest: returns weekly organization attendance totals and employee summaries
+    ok 1 - returns weekly organization attendance totals and employee summaries
+      ---
+      duration_ms: 1184.103932
+      type: 'test'
+      ...
+# [0mPOST /api/v1/auth/login [32m200[0m 271.699 ms - 1991[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 25.141 ms - 1629[0m
+# [0mPOST /api/v1/organizations/cmx5fdk8e000fkd4050xg2thv/employees [32m201[0m 48.119 ms - 501[0m
+# [0mPOST /api/v1/organizations/cmx5fdk8e000fkd4050xg2thv/employees [32m201[0m 46.595 ms - 498[0m
+# [0mPOST /api/v1/organizations/cmx5fdk8e000fkd4050xg2thv/time-clock/entries/manual [32m201[0m 56.180 ms - 1007[0m
+# [0mPOST /api/v1/organizations/cmx5fdk8e000fkd4050xg2thv/time-clock/entries/manual [32m201[0m 65.222 ms - 1004[0m
+# [0mPOST /api/v1/organizations/cmx5fdk8e000fkd4050xg2thv/time-clock/entries/manual [32m201[0m 55.329 ms - 1007[0m
+# [0mGET /api/v1/organizations/cmx5fdk8e000fkd4050xg2thv/time-clock/report?range=DAILY&anchorDate=2026-09-15T12%3A00%3A00.000Z&includeInactive=false [32m200[0m 52.819 ms - 1758[0m
+# [0mGET /api/v1/organizations/cmx5fdk8e000fkd4050xg2thv/time-clock/report?range=MONTHLY&anchorDate=2026-09-15T12%3A00%3A00.000Z&includeInactive=false [32m200[0m 51.932 ms - 2747[0m
+# [0mGET /api/v1/organizations/cmx5fdk8e000fkd4050xg2thv/time-clock/report?range=ANNUAL&anchorDate=2026-06-15T12%3A00%3A00.000Z&includeInactive=false [32m200[0m 45.386 ms - 3732[0m
+# [0mGET /api/v1/organizations/cmx5fdk8e000fkd4050xg2thv/time-clock/report?range=ANNUAL&anchorDate=2026-06-15T12%3A00%3A00.000Z&employeeId=cmx5fdkif000kkd406ozwfjqw&includeInactive=false [32m200[0m 52.391 ms - 2576[0m
+    # Subtest: supports daily, monthly, annual, and employee-specific report ranges
+    ok 2 - supports daily, monthly, annual, and employee-specific report ranges
+      ---
+      duration_ms: 1088.784364
+      type: 'test'
+      ...
+# [0mPOST /api/v1/auth/login [32m200[0m 270.413 ms - 1991[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 27.142 ms - 1629[0m
+# [0mPOST /api/v1/organizations/cmx5fdl2x000tkd406n0eh4uh/employees [32m201[0m 42.160 ms - 505[0m
+# [0mPOST /api/v1/organizations/cmx5fdl2x000tkd406n0eh4uh/employees [32m201[0m 46.187 ms - 513[0m
+# [0mPOST /api/v1/organizations/cmx5fdl2x000tkd406n0eh4uh/time-clock/entries/manual [32m201[0m 89.730 ms - 1023[0m
+# [0mPOST /api/v1/organizations/cmx5fdl2x000tkd406n0eh4uh/time-clock/entries/manual [32m201[0m 59.956 ms - 1033[0m
+# [0mPOST /api/v1/organizations/cmx5fdl2x000tkd406n0eh4uh/employees/cmx5fdle0000zkd40ky3yc8ko/deactivate [32m200[0m 46.839 ms - 516[0m
+# [0mGET /api/v1/organizations/cmx5fdl2x000tkd406n0eh4uh/time-clock/report?range=CUSTOM&startDate=2026-09-08T00%3A00%3A00.000Z&endDate=2026-09-08T23%3A59%3A59.999Z&includeInactive=false [32m200[0m 44.021 ms - 1587[0m
+# [0mGET /api/v1/organizations/cmx5fdl2x000tkd406n0eh4uh/time-clock/report?range=CUSTOM&startDate=2026-09-08T00%3A00%3A00.000Z&endDate=2026-09-08T23%3A59%3A59.999Z&includeInactive=true [32m200[0m 45.748 ms - 2813[0m
+    # Subtest: supports custom ranges and includeInactive

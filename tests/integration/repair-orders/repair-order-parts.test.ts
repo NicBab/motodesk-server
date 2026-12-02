@@ -8,7 +8,9 @@ import { createAuthenticatedAgent } from "../helpers/authenticated-agent.js";
 
 describe("Repair Order Parts integration", () => {
   it("creates, allocates, deallocates, updates, lists, and protects repair order part lines", async () => {
-    const { agent, organizationId } = await createAuthenticatedAgent();
+    const { agent, organizationId, shopLocationId } = await createAuthenticatedAgent();
+
+    agent.set("X-Shop-Location-Id", shopLocationId);
 
     const uniqueSuffix = Date.now().toString();
 
@@ -152,7 +154,9 @@ describe("Repair Order Parts integration", () => {
   //************************************************************** */
 
   it("issues allocated inventory and synchronizes the RO part line and inventory ledger", async () => {
-    const { agent, organizationId } = await createAuthenticatedAgent();
+    const { agent, organizationId, shopLocationId } = await createAuthenticatedAgent();
+
+    agent.set("X-Shop-Location-Id", shopLocationId);
 
     const uniqueSuffix = `${Date.now()}-issue`;
 

@@ -1,0 +1,850 @@
+    not ok 1 - updates open repair orders, preserves finalized repair orders, and applies current rates to new repair orders
+      ---
+      duration_ms: 697.912449
+      type: 'test'
+      location: '/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/company-settings/company-financial-settings.test.ts:1:252'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        400 !== 201
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 201
+      actual: 400
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/company-settings/company-financial-settings.test.ts:143:16)
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    1..1
+not ok 66 - Company financial settings integration
+  ---
+  duration_ms: 699.191333
+  type: 'suite'
+  location: '/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/company-settings/company-financial-settings.test.ts:1:197'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# [0mPOST /api/v1/auth/login [32m200[0m 424.197 ms - 1924[0m
+# [0mGET /api/v1/organizations/me [32m200[0m 46.387 ms - 129216[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 32.325 ms - 1594[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/customers [32m201[0m 52.031 ms - 537[0m
+# [0mGET /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/customers/cmx5d4jv00002m740ktadgov7 [32m200[0m 42.935 ms - 537[0m
+# [0mPATCH /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/customers/cmx5d4jv00002m740ktadgov7 [32m200[0m 45.338 ms - 559[0m
+# [0mGET /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/customers?search=Integration [32m200[0m 45.278 ms - 8089[0m
+# Subtest: Customer integration
+    # Subtest: creates, retrieves, updates, and lists a customer
+    ok 1 - creates, retrieves, updates, and lists a customer
+      ---
+      duration_ms: 746.86487
+      type: 'test'
+      ...
+# [0mPOST /api/v1/auth/login [32m200[0m 268.418 ms - 1924[0m
+# [0mGET /api/v1/organizations/me [32m200[0m 32.112 ms - 129216[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 26.882 ms - 1594[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/customers [32m201[0m 40.678 ms - 526[0m
+# [0mGET /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/customers?type=BUSINESS&isActive=true [32m200[0m 40.490 ms - 11143[0m
+    # Subtest: filters customers by type and active status
+    ok 2 - filters customers by type and active status
+      ---
+      duration_ms: 440.008782
+      type: 'test'
+      ...
+# [0mPOST /api/v1/auth/login [32m200[0m 269.137 ms - 1924[0m
+# [0mGET /api/v1/organizations/me [32m200[0m 24.703 ms - 129216[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 24.014 ms - 1594[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/customers [32m201[0m 39.554 ms - 495[0m
+# [0mPATCH /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/customers/cmx5d4klr0008m740rp6bsk1h [33m400[0m 34.967 ms - 773[0m
+# [0mGET /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/customers/cmx5d4klr0008m740rp6bsk1h [32m200[0m 34.010 ms - 495[0m
+    # Subtest: rejects an invalid business transition
+--
+    not ok 1 - records membership creation
+      ---
+      duration_ms: 981.847802
+      type: 'test'
+      location: '/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/membership-audit/membership-audit.test.ts:1:1402'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        409 !== 201
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 201
+      actual: 409
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/membership-audit/membership-audit.test.ts:88:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+# [0mPOST /api/v1/auth/login [32m200[0m 271.735 ms - 1924[0m
+# [0mGET /api/v1/organizations/me [32m200[0m 26.662 ms - 129216[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 22.631 ms - 1594[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/memberships [33m409[0m 71.631 ms - 1374[0m
+    # Subtest: records membership suspension
+    not ok 2 - records membership suspension
+      ---
+      duration_ms: 805.547108
+      type: 'test'
+      location: '/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/membership-audit/membership-audit.test.ts:1:2168'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        409 !== 201
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 201
+      actual: 409
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/membership-audit/membership-audit.test.ts:132:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# [0mPOST /api/v1/auth/login [32m200[0m 423.970 ms - 1924[0m
+# [0mGET /api/v1/organizations/me [32m200[0m 25.925 ms - 129216[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 26.340 ms - 1594[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/membership-invitations [33m409[0m 79.223 ms - 1460[0m
+    # Subtest: records membership invitation creation
+    not ok 3 - records membership invitation creation
+      ---
+      duration_ms: 1031.35617
+      type: 'test'
+      location: '/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/membership-audit/membership-audit.test.ts:1:3142'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        409 !== 201
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 201
+      actual: 409
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/membership-audit/membership-audit.test.ts:194:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# [0mPOST /api/v1/auth/login [32m200[0m 352.713 ms - 1924[0m
+# [0mGET /api/v1/organizations/me [32m200[0m 25.816 ms - 129216[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 25.727 ms - 1594[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/membership-invitations [33m409[0m 73.960 ms - 1460[0m
+    # Subtest: records membership invitation revocation
+    not ok 4 - records membership invitation revocation
+      ---
+      duration_ms: 846.432186
+      type: 'test'
+      location: '/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/membership-audit/membership-audit.test.ts:1:4025'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        409 !== 201
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 201
+      actual: 409
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/membership-audit/membership-audit.test.ts:249:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# [0mPOST /api/v1/auth/login [32m200[0m 453.655 ms - 1924[0m
+# [0mGET /api/v1/organizations/me [32m200[0m 27.004 ms - 129216[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 22.170 ms - 1594[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/membership-invitations [33m409[0m 72.795 ms - 1460[0m
+    # Subtest: records membership invitation acceptance
+    not ok 5 - records membership invitation acceptance
+      ---
+      duration_ms: 992.741033
+      type: 'test'
+      location: '/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/membership-audit/membership-audit.test.ts:1:5026'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        409 !== 201
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 201
+      actual: 409
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/membership-audit/membership-audit.test.ts:307:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..5
+not ok 73 - Membership and invitation audit integration
+  ---
+  duration_ms: 4659.353657
+  type: 'suite'
+  location: '/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/membership-audit/membership-audit.test.ts:1:1342'
+  failureType: 'subtestsFailed'
+  error: '5 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# [0mPOST /api/v1/auth/login [32m200[0m 301.142 ms - 1991[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 40.028 ms - 1629[0m
+# [0mPOST /api/v1/organizations/cmx5d6k200001nf401ful3e3c/memberships [32m201[0m 174.815 ms - 623[0m
+# Subtest: Membership creation integration
+    # Subtest: creates a membership for an existing user and provisions role permissions
+    ok 1 - creates a membership for an existing user and provisions role permissions
+      ---
+      duration_ms: 941.442656
+      type: 'test'
+      ...
+# [0mPOST /api/v1/auth/login [32m200[0m 324.765 ms - 1991[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 26.952 ms - 1629[0m
+# [0mPOST /api/v1/organizations/cmx5d6kp0000pnf402f0kobjy/memberships [33m404[0m 34.111 ms - 529[0m
+    # Subtest: rejects membership creation when the user does not exist
+    ok 2 - rejects membership creation when the user does not exist
+      ---
+      duration_ms: 664.741498
+      type: 'test'
+      ...
+# [0mPOST /api/v1/auth/login [32m200[0m 330.176 ms - 1991[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 25.046 ms - 1629[0m
+# [0mPOST /api/v1/organizations/cmx5d6l7y000vnf40e8oiaxq5/memberships [32m201[0m 212.029 ms - 618[0m
+# [0mPOST /api/v1/organizations/cmx5d6l7y000vnf40e8oiaxq5/memberships [33m409[0m 38.449 ms - 633[0m
+    # Subtest: rejects duplicate organization membership
+    ok 3 - rejects duplicate organization membership
+      ---
+      duration_ms: 1042.859779
+      type: 'test'
+      ...
+# [0mPOST /api/v1/auth/login [32m200[0m 405.288 ms - 1991[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 23.487 ms - 1629[0m
+# [0mPOST /api/v1/organizations/cmx5d6m0g001pnf40uffee939/memberships [33m403[0m 31.435 ms - 1680[0m
+--
+    not ok 4 - combines status, role, and search filters while preserving pagination totals
+      ---
+      duration_ms: 472.091347
+      type: 'test'
+      location: '/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/membership-listing-filters/membership-listing-filters.test.ts:1:4281'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        6 !== 2
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 2
+      actual: 6
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/membership-listing-filters/membership-listing-filters.test.ts:290:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..4
+not ok 81 - Membership listing filters integration
+  ---
+  duration_ms: 2093.629713
+  type: 'suite'
+  location: '/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/membership-listing-filters/membership-listing-filters.test.ts:1:983'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# [0mPOST /api/v1/auth/login [32m200[0m 418.430 ms - 1924[0m
+# [0mGET /api/v1/organizations/me [32m200[0m 47.100 ms - 129216[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 31.432 ms - 1594[0m
+# [0mPUT /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/memberships/cmx5d966t0003pa40p1h43o7w/permissions [32m200[0m 71.014 ms - 115[0m
+# [0mGET /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/memberships/cmx5d966t0003pa40p1h43o7w/permissions [32m200[0m 39.677 ms - 115[0m
+# Subtest: Membership permissions integration
+    # Subtest: allows an owner to assign and retrieve employee permissions
+    ok 1 - allows an owner to assign and retrieve employee permissions
+      ---
+      duration_ms: 679.570464
+      type: 'test'
+      ...
+# [0mPOST /api/v1/auth/login [32m200[0m 271.834 ms - 1924[0m
+# [0mGET /api/v1/organizations/me [32m200[0m 31.111 ms - 129216[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 27.291 ms - 1594[0m
+# [0mPUT /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/memberships/cmx5d96kc000bpa40qs5fs7nv/permissions [32m200[0m 81.147 ms - 75[0m
+# [0mPUT /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/memberships/cmx5d96kc000bpa40qs5fs7nv/permissions [32m200[0m 50.687 ms - 59[0m
+    # Subtest: replaces the previous employee permission set
+    ok 2 - replaces the previous employee permission set
+      ---
+      duration_ms: 506.368491
+      type: 'test'
+      ...
+# [0mPOST /api/v1/auth/login [32m200[0m 266.939 ms - 1924[0m
+# [0mGET /api/v1/organizations/me [32m200[0m 28.333 ms - 129216[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 25.698 ms - 1594[0m
+# [0mPUT /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/memberships/cmx5d96xz000ipa40mao0q9qg/permissions [32m200[0m 49.743 ms - 54[0m
+# [0mPUT /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/memberships/cmx5d96xz000ipa40mao0q9qg/permissions [32m200[0m 47.223 ms - 42[0m
+    # Subtest: allows an owner to remove all employee permissions
+    ok 3 - allows an owner to remove all employee permissions
+      ---
+      duration_ms: 457.631291
+--
+    not ok 1 - archives an active organization and records the audit event
+      ---
+      duration_ms: 658.728059
+      type: 'test'
+      location: '/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/organization-archive/organization-archive.test.ts:1:1490'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        403 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 403
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/organization-archive/organization-archive.test.ts:90:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+# [0mPOST /api/v1/auth/login [32m200[0m 274.408 ms - 1924[0m
+# [0mGET /api/v1/organizations/me [32m200[0m 26.555 ms - 129647[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 24.229 ms - 1594[0m
+# [0mPOST /api/v1/organizations [32m201[0m 34.167 ms - 332[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 26.637 ms - 1610[0m
+# [0mDELETE /api/v1/organizations/cmx5dah6i0008qk407ui4i9qs [33m403[0m 20.862 ms - 713[0m
+    # Subtest: requires recent authentication before archiving an organization
+    not ok 2 - requires recent authentication before archiving an organization
+      ---
+      duration_ms: 482.123088
+      type: 'test'
+      location: '/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/organization-archive/organization-archive.test.ts:1:2258'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        + actual - expected
+        
+        + 'SUBSCRIPTION_ACCESS_RESTRICTED'
+        - 'RECENT_AUTHENTICATION_REQUIRED'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'RECENT_AUTHENTICATION_REQUIRED'
+      actual: 'SUBSCRIPTION_ACCESS_RESTRICTED'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/organization-archive/organization-archive.test.ts:153:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# [0mPOST /api/v1/auth/login [32m200[0m 266.755 ms - 1924[0m
+# [0mGET /api/v1/organizations/me [32m200[0m 27.836 ms - 130078[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 23.010 ms - 1594[0m
+# [0mPOST /api/v1/organizations [32m201[0m 31.109 ms - 332[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 25.332 ms - 1610[0m
+# [0mGET /api/v1/organizations/me [32m200[0m 27.796 ms - 130509[0m
+# [0mDELETE /api/v1/organizations/cmx5dahjf000eqk40acumwdes [33m403[0m 19.256 ms - 713[0m
+    # Subtest: removes an archived organization from the current user organization list
+    not ok 3 - removes an archived organization from the current user organization list
+      ---
+      duration_ms: 455.087007
+      type: 'test'
+      location: '/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/organization-archive/organization-archive.test.ts:1:3119'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        403 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 403
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/organization-archive/organization-archive.test.ts:208:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# [0mPOST /api/v1/auth/login [32m200[0m 266.389 ms - 1924[0m
+# [0mGET /api/v1/organizations/me [32m200[0m 26.548 ms - 130509[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 25.841 ms - 1594[0m
+# [0mPOST /api/v1/organizations [32m201[0m 33.003 ms - 332[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 24.734 ms - 1610[0m
+# [0mDELETE /api/v1/organizations/cmx5dahw6000kqk40s771k07f [33m403[0m 18.343 ms - 713[0m
+    # Subtest: rejects updating an archived organization
+    not ok 4 - rejects updating an archived organization
+      ---
+      duration_ms: 427.745759
+      type: 'test'
+      location: '/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/organization-archive/organization-archive.test.ts:1:3820'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        403 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 403
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/organization-archive/organization-archive.test.ts:235:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# [0mPOST /api/v1/auth/login [32m200[0m 263.522 ms - 1924[0m
+# [0mGET /api/v1/organizations/me [32m200[0m 24.229 ms - 130940[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 24.096 ms - 1594[0m
+# [0mPOST /api/v1/organizations [32m201[0m 29.812 ms - 332[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 24.619 ms - 1610[0m
+# [0mDELETE /api/v1/organizations/cmx5dai7s000qqk40l2wi2hb9 [33m403[0m 18.284 ms - 713[0m
+    # Subtest: rejects a second archive attempt
+    not ok 5 - rejects a second archive attempt
+      ---
+      duration_ms: 416.489038
+      type: 'test'
+      location: '/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/organization-archive/organization-archive.test.ts:1:4311'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        403 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 403
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/organization-archive/organization-archive.test.ts:257:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# [0mPOST /api/v1/auth/login [32m200[0m 267.232 ms - 1924[0m
+# [0mGET /api/v1/organizations/me [32m200[0m 28.997 ms - 131371[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 24.282 ms - 1594[0m
+# [0mPOST /api/v1/organizations [32m201[0m 34.536 ms - 332[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 26.406 ms - 1610[0m
+# [0mGET /api/v1/organizations/cmx5daijo000wqk408siueijb [32m200[0m 20.641 ms - 332[0m
+# [0mDELETE /api/v1/organizations/cmx5daijo000wqk408siueijb [33m403[0m 16.477 ms - 713[0m
+    # Subtest: rejects organization scoped access after the organization is archived
+    not ok 6 - rejects organization scoped access after the organization is archived
+      ---
+      duration_ms: 450.893147
+      type: 'test'
+      location: '/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/organization-archive/organization-archive.test.ts:1:4745'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        403 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 403
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/organization-archive/organization-archive.test.ts:283:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..6
+not ok 86 - Organization archive integration
+  ---
+  duration_ms: 2892.320959
+  type: 'suite'
+  location: '/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/organization-archive/organization-archive.test.ts:1:1441'
+  failureType: 'subtestsFailed'
+  error: '6 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# [0mPOST /api/v1/auth/login [32m200[0m 427.162 ms - 1924[0m
+# [0mGET /api/v1/organizations/me [32m200[0m 45.170 ms - 131802[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 33.153 ms - 1594[0m
+# [0mPOST /api/v1/organizations [32m201[0m 41.249 ms - 344[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 27.284 ms - 1616[0m
+# [0mPOST /api/v1/organizations/cmx5darhn0002qr40jfex1r3d/transfer-ownership [33m403[0m 24.743 ms - 713[0m
+# Subtest: Organization ownership transfer integration
+    # Subtest: transfers ownership to an active membership and synchronizes both permission sets
+    not ok 1 - transfers ownership to an active membership and synchronizes both permission sets
+      ---
+      duration_ms: 699.294187
+      type: 'test'
+      location: '/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/organization-ownership-transfer/organization-ownership-transfer.test.ts:1:2503'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        403 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 403
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/organization-ownership-transfer/organization-ownership-transfer.test.ts:167:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+# [0mPOST /api/v1/auth/login [32m200[0m 269.047 ms - 1924[0m
+# [0mGET /api/v1/organizations/me [32m200[0m 26.487 ms - 132245[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 27.570 ms - 1594[0m
+# [0mPOST /api/v1/organizations [32m201[0m 30.271 ms - 344[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 26.030 ms - 1616[0m
+# [0mPOST /api/v1/organizations/cmx5darv7001rqr401ogsnog2/transfer-ownership [33m403[0m 21.262 ms - 713[0m
+    # Subtest: requires recent authentication before transferring organization ownership
+    not ok 2 - requires recent authentication before transferring organization ownership
+      ---
+      duration_ms: 470.174396
+      type: 'test'
+      location: '/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/organization-ownership-transfer/organization-ownership-transfer.test.ts:1:4856'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        + actual - expected
+        
+        + 'SUBSCRIPTION_ACCESS_RESTRICTED'
+        - 'RECENT_AUTHENTICATION_REQUIRED'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'RECENT_AUTHENTICATION_REQUIRED'
+      actual: 'SUBSCRIPTION_ACCESS_RESTRICTED'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/organization-ownership-transfer/organization-ownership-transfer.test.ts:320:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# [0mPOST /api/v1/auth/login [32m200[0m 267.107 ms - 1924[0m
+# [0mGET /api/v1/organizations/me [32m200[0m 25.409 ms - 132688[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 22.455 ms - 1594[0m
+# [0mPOST /api/v1/organizations [32m201[0m 33.168 ms - 344[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 24.468 ms - 1616[0m
+# [0mPOST /api/v1/organizations/cmx5das7z003gqr40l4bz7f5h/transfer-ownership [33m403[0m 21.042 ms - 713[0m
+    # Subtest: rejects transferring ownership to the current owner
+    not ok 3 - rejects transferring ownership to the current owner
+      ---
+      duration_ms: 425.528741
+      type: 'test'
+      location: '/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/organization-ownership-transfer/organization-ownership-transfer.test.ts:1:5863'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        403 !== 400
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 400
+      actual: 403
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/organization-ownership-transfer/organization-ownership-transfer.test.ts:354:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# [0mPOST /api/v1/auth/login [32m200[0m 265.555 ms - 1924[0m
+# [0mGET /api/v1/organizations/me [32m200[0m 28.416 ms - 133131[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 25.510 ms - 1594[0m
+# [0mPOST /api/v1/organizations [32m201[0m 32.320 ms - 344[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 24.367 ms - 1616[0m
+# [0mPOST /api/v1/organizations/cmx5dask1003mqr4077lk7nph/transfer-ownership [33m403[0m 18.459 ms - 713[0m
+    # Subtest: rejects transferring ownership to a suspended membership
+    not ok 4 - rejects transferring ownership to a suspended membership
+      ---
+      duration_ms: 441.869615
+      type: 'test'
+      location: '/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/organization-ownership-transfer/organization-ownership-transfer.test.ts:1:6256'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        403 !== 409
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 409
+      actual: 403
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/organization-ownership-transfer/organization-ownership-transfer.test.ts:378:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# [0mPOST /api/v1/auth/login [32m200[0m 271.316 ms - 1924[0m
+# [0mGET /api/v1/organizations/me [32m200[0m 29.079 ms - 133574[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 24.409 ms - 1594[0m
+# [0mPOST /api/v1/organizations [32m201[0m 33.501 ms - 344[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 28.242 ms - 1616[0m
+# [0mPOST /api/v1/organizations/cmx5daswc003uqr40be1q035d/transfer-ownership [33m403[0m 19.359 ms - 713[0m
+    # Subtest: rejects transferring ownership to a removed membership
+    not ok 5 - rejects transferring ownership to a removed membership
+      ---
+      duration_ms: 478.411449
+      type: 'test'
+      location: '/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/organization-ownership-transfer/organization-ownership-transfer.test.ts:1:6772'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        403 !== 409
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 409
+      actual: 403
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/organization-ownership-transfer/organization-ownership-transfer.test.ts:402:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..5
+not ok 87 - Organization ownership transfer integration
+  ---
+  duration_ms: 2516.589321
+  type: 'suite'
+  location: '/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/organization-ownership-transfer/organization-ownership-transfer.test.ts:1:2443'
+  failureType: 'subtestsFailed'
+  error: '5 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# [0mPOST /api/v1/auth/login [32m200[0m 416.800 ms - 1924[0m
+# [0mGET /api/v1/organizations/me [32m200[0m 48.846 ms - 134017[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 30.711 ms - 1594[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/parts [32m201[0m 69.432 ms - 583[0m
+# [0mGET /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/parts/cmx5db1vg0002qx40ij9jrjr8 [32m200[0m 39.876 ms - 583[0m
+# [0mGET /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/parts?search=TEST-1796170108670&isActive=true [32m200[0m 47.237 ms - 585[0m
+# [0mPATCH /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/parts/cmx5db1vg0002qx40ij9jrjr8 [32m200[0m 55.295 ms - 570[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/parts [33m409[0m 42.704 ms - 580[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/parts/cmx5db1vg0002qx40ij9jrjr8/archive [32m200[0m 50.572 ms - 571[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/parts/cmx5db1vg0002qx40ij9jrjr8/archive [33m400[0m 44.666 ms - 531[0m
+# Subtest: Parts integration
+    # Subtest: creates, retrieves, searches, updates, archives, and records initial inventory
+    ok 1 - creates, retrieves, searches, updates, archives, and records initial inventory
+      ---
+      duration_ms: 925.735528
+      type: 'test'
+      ...
+    1..1
+ok 88 - Parts integration
+  ---
+  duration_ms: 926.740951
+  type: 'suite'
+  ...
+# [0mPOST /api/v1/auth/login [32m200[0m 426.131 ms - 1924[0m
+# [0mGET /api/v1/organizations/me [32m200[0m 46.957 ms - 134017[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 31.876 ms - 1594[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/parts [32m201[0m 71.268 ms - 524[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/parts/cmx5dbb0u0002r340suzpl2lv/inventory/adjust [32m200[0m 63.321 ms - 936[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/parts/cmx5dbb0u0002r340suzpl2lv/inventory/receive [32m200[0m 63.335 ms - 941[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/parts/cmx5dbb0u0002r340suzpl2lv/inventory/allocate [32m200[0m 58.710 ms - 934[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/parts/cmx5dbb0u0002r340suzpl2lv/inventory/issue [32m200[0m 49.560 ms - 929[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/parts/cmx5dbb0u0002r340suzpl2lv/inventory/deallocate [32m200[0m 53.196 ms - 936[0m
+--
+    not ok 1 - updates and persists the organization application theme
+      ---
+      duration_ms: 440.078849
+      type: 'test'
+      location: '/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/settings/appearance-settings.test.ts:1:195'
+      failureType: 'testCodeFailure'
+      error: 'Organization lookup failed with status 401.'
+      code: 'ERR_TEST_FAILURE'
+      stack: |-
+        createAuthenticatedAgent (/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/helpers/authenticated-agent.ts:68:11)
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async TestContext.<anonymous> (/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/settings/appearance-settings.test.ts:14:9)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+# [0mPOST /api/v1/auth/login [32m200[0m 270.310 ms - 1924[0m
+# [0mGET /api/v1/organizations/me [32m200[0m 43.838 ms - 134017[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 31.152 ms - 1594[0m
+# [0mGET /api/v1/organizations/cmsqwixti0001td40tmaqsb9y [32m200[0m 29.284 ms - 332[0m
+# [0mPATCH /api/v1/organizations/cmsqwixti0001td40tmaqsb9y [32m200[0m 42.138 ms - 333[0m
+# [0mPATCH /api/v1/organizations/cmsqwixti0001td40tmaqsb9y [32m200[0m 36.567 ms - 332[0m
+# [0mPATCH /api/v1/organizations/cmsqwixti0001td40tmaqsb9y [32m200[0m 35.511 ms - 330[0m
+# [0mPATCH /api/v1/organizations/cmsqwixti0001td40tmaqsb9y [32m200[0m 33.487 ms - 331[0m
+# [0mPATCH /api/v1/organizations/cmsqwixti0001td40tmaqsb9y [32m200[0m 36.301 ms - 332[0m
+    # Subtest: accepts every supported application theme
+    ok 2 - accepts every supported application theme
+      ---
+      duration_ms: 614.131902
+      type: 'test'
+      ...
+# [0mPOST /api/v1/auth/login [32m200[0m 273.232 ms - 1924[0m
+# [0mGET /api/v1/organizations/me [32m200[0m 33.508 ms - 134017[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 25.969 ms - 1594[0m
+# [0mPATCH /api/v1/organizations/cmsqwixti0001td40tmaqsb9y [33m400[0m 19.661 ms - 187[0m
+    # Subtest: rejects an unsupported application theme
+    ok 3 - rejects an unsupported application theme
+      ---
+      duration_ms: 375.870998
+      type: 'test'
+--
+not ok 96 - Appearance settings integration
+  ---
+  duration_ms: 1431.163834
+  type: 'suite'
+  location: '/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/settings/appearance-settings.test.ts:1:147'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# [0mPOST /api/v1/auth/login [32m200[0m 417.564 ms - 1924[0m
+# [0mGET /api/v1/organizations/me [32m200[0m 61.051 ms - 134017[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 31.625 ms - 1594[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/employees [32m201[0m 312.420 ms - 508[0m
+# [0mGET /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/time-clock/employees/cmx5ddjw00002sk406rfxbehb/status [32m200[0m 76.722 ms - 198[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/time-clock/employees/cmx5ddjw00002sk406rfxbehb/clock-in [32m201[0m 332.026 ms - 651[0m
+# [0mGET /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/time-clock/current [32m200[0m 43.324 ms - 653[0m
+# [0mGET /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/time-clock/employees/cmx5ddjw00002sk406rfxbehb/status [32m200[0m 49.857 ms - 820[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/time-clock/employees/cmx5ddjw00002sk406rfxbehb/clock-in [33m409[0m 302.921 ms - 585[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/time-clock/employees/cmx5ddjw00002sk406rfxbehb/clock-out [32m200[0m 321.983 ms - 671[0m
+# [0mGET /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/time-clock/employees/cmx5ddjw00002sk406rfxbehb/status [32m200[0m 48.013 ms - 198[0m
+# [0mGET /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/time-clock/employees/cmx5ddjw00002sk406rfxbehb/history [32m200[0m 52.432 ms - 673[0m
+# Subtest: Time Clock kiosk integration
+    # Subtest: clocks an active employee in and out using the employee PIN
+    ok 1 - clocks an active employee in and out using the employee PIN
+      ---
+      duration_ms: 2149.672308
+      type: 'test'
+      ...
+# [0mPOST /api/v1/auth/login [32m200[0m 274.152 ms - 1924[0m
+# [0mGET /api/v1/organizations/me [32m200[0m 29.125 ms - 134017[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 25.528 ms - 1594[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/employees [32m201[0m 329.759 ms - 497[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/time-clock/employees/cmx5ddlem0006sk4036txtbub/clock-in [33m401[0m 294.553 ms - 626[0m
+    # Subtest: rejects an invalid PIN without creating a time entry
+    ok 2 - rejects an invalid PIN without creating a time entry
+      ---
+      duration_ms: 989.66359
+      type: 'test'
+      ...
+# [0mPOST /api/v1/auth/login [32m200[0m 269.834 ms - 1924[0m
+# [0mGET /api/v1/organizations/me [32m200[0m 23.358 ms - 134017[0m
+--
+    not ok 2 - supports daily, monthly, annual, and employee-specific report ranges
+      ---
+      duration_ms: 293.860368
+      type: 'test'
+      location: '/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/time-clock/time-clock-report.test.ts:1:3507'
+      failureType: 'testCodeFailure'
+      error: |-
+        Fixture login failed: {}
+        
+        404 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 404
+      operator: 'strictEqual'
+      stack: |-
+        createAuthenticatedAgent (/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/helpers/billing-authenticated-agent.ts:130:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async TestContext.<anonymous> (/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/time-clock/time-clock-report.test.ts:341:11)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# [0mPOST /api/v1/auth/login [32m200[0m 272.599 ms - 1991[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 29.757 ms - 1629[0m
+# [0mPOST /api/v1/organizations/cmx5de6p5000kt040hbx3tfgn/employees [32m201[0m 49.555 ms - 505[0m
+# [0mPOST /api/v1/organizations/cmx5de6p5000kt040hbx3tfgn/employees [32m201[0m 48.995 ms - 513[0m
+# [0mPOST /api/v1/organizations/cmx5de6p5000kt040hbx3tfgn/time-clock/entries/manual [32m201[0m 60.670 ms - 1023[0m
+# [0mPOST /api/v1/organizations/cmx5de6p5000kt040hbx3tfgn/time-clock/entries/manual [32m201[0m 62.759 ms - 1033[0m
+# [0mPOST /api/v1/organizations/cmx5de6p5000kt040hbx3tfgn/employees/cmx5de70u000qt0409qvgd3yr/deactivate [32m200[0m 47.499 ms - 516[0m
+# [0mGET /api/v1/organizations/cmx5de6p5000kt040hbx3tfgn/time-clock/report?range=CUSTOM&startDate=2026-09-08T00%3A00%3A00.000Z&endDate=2026-09-08T23%3A59%3A59.999Z&includeInactive=false [32m200[0m 55.647 ms - 1587[0m
+# [0mGET /api/v1/organizations/cmx5de6p5000kt040hbx3tfgn/time-clock/report?range=CUSTOM&startDate=2026-09-08T00%3A00%3A00.000Z&endDate=2026-09-08T23%3A59%3A59.999Z&includeInactive=true [32m200[0m 54.251 ms - 2813[0m
+    # Subtest: supports custom ranges and includeInactive
+    ok 3 - supports custom ranges and includeInactive
+      ---
+      duration_ms: 994.190052
+      type: 'test'
+      ...
+# [0mPOST /api/v1/auth/login [32m200[0m 270.610 ms - 1991[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 22.644 ms - 1629[0m
+# [0mGET /api/v1/organizations/cmx5de7gq000wt040ttq8c6bv/time-clock/report?range=CUSTOM&startDate=2026-09-01&includeInactive=false [33m400[0m 42.217 ms - 146[0m
+--
+not ok 99 - Time and Attendance reporting integration
+  ---
+  duration_ms: 3121.499971
+  type: 'suite'
+  location: '/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/time-clock/time-clock-report.test.ts:1:233'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# [0mPOST /api/v1/auth/login [32m200[0m 416.639 ms - 1924[0m
+# [0mGET /api/v1/organizations/me [32m200[0m 46.872 ms - 134017[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 29.854 ms - 1594[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/customers [32m201[0m 45.582 ms - 515[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/vehicles [32m201[0m 41.480 ms - 567[0m
+# [0mGET /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/vehicles/cmx5degpb0003t740ek4n9h5b [32m200[0m 31.061 ms - 567[0m
+# [0mPATCH /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/vehicles/cmx5degpb0003t740ek4n9h5b [32m200[0m 35.513 ms - 575[0m
+# [0mGET /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/vehicles?search=YZ450F&type=MOTORCYCLE&isActive=true [32m200[0m 40.031 ms - 31182[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/vehicles/cmx5degpb0003t740ek4n9h5b/archive [32m200[0m 38.398 ms - 576[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/vehicles/cmx5degpb0003t740ek4n9h5b/archive [33m400[0m 33.396 ms - 561[0m
+# Subtest: Vehicle integration
+    # Subtest: creates, retrieves, updates, searches, and archives a vehicle
+    ok 1 - creates, retrieves, updates, searches, and archives a vehicle
+      ---
+      duration_ms: 826.419788
+      type: 'test'
+      ...
+    1..1
+ok 100 - Vehicle integration
+  ---
+  duration_ms: 827.256309
+  type: 'suite'
+  ...
+# [0mPOST /api/v1/auth/login [32m200[0m 419.180 ms - 1924[0m
+# [0mGET /api/v1/organizations/me [32m200[0m 51.952 ms - 134017[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 31.043 ms - 1594[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/vendors [32m201[0m 62.695 ms - 681[0m
+# [0mGET /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/vendors/cmx5depr80002td40bbj4yrmn [32m200[0m 45.570 ms - 681[0m
+# [0mGET /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/vendors?search=MotoDesk%20Vendor%201796170279591&isActive=true [32m200[0m 45.738 ms - 683[0m
+# [0mPATCH /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/vendors/cmx5depr80002td40bbj4yrmn [32m200[0m 53.893 ms - 697[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/vendors [33m409[0m 42.808 ms - 578[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/vendors/cmx5depr80002td40bbj4yrmn/archive [32m200[0m 49.193 ms - 698[0m

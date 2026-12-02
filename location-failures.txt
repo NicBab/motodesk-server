@@ -1,994 +1,845 @@
-﻿
-> location-regression.log:40:    not ok 1 - returns ordered 
-purchase orders with future expected delivery dates
-  location-regression.log:41:      ---
-  location-regression.log:42:      duration_ms: 858.5124
-  location-regression.log:43:      type: 'test'
-  location-regression.log:44:      location: 'C:\\Users\\nickp\\mo
-todesk\\server\\tests\\integration\\dashboard\\dashboard-expected-
-deliveries.test.ts:1:304'
-  location-regression.log:45:      failureType: 'testCodeFailure'
-  location-regression.log:46:      error: 'Vendor fixture 
-creation failed with status 400.'
-  location-regression.log:47:      code: 'ERR_TEST_FAILURE'
-  location-regression.log:48:      stack: |-
-  location-regression.log:49:        createPurchaseOrderFixture (C
-:\Users\nickp\motodesk\server\tests\integration\purchase-orders\he
-lpers\purchase-order-fixture.ts:65:11)
-  location-regression.log:50:        
-process.processTicksAndRejections 
-(node:internal/process/task_queues:104:5)
-  location-regression.log:51:        async 
-TestContext.<anonymous> (C:\Users\nickp\motodesk\server\tests\inte
-gration\dashboard\dashboard-expected-deliveries.test.ts:12:21)
-  location-regression.log:52:        async Test.run 
-(node:internal/test_runner/test:1332:7)
-  location-regression.log:53:        async Promise.all (index 0)
-  location-regression.log:54:        async Suite.run 
-(node:internal/test_runner/test:1794:7)
-  location-regression.log:55:        async 
-startSubtestAfterBootstrap 
-(node:internal/test_runner/harness:385:3)
-  location-regression.log:56:      ...
-  location-regression.log:57:    1..1
-> location-regression.log:58:not ok 2 - Dashboard expected 
-deliveries integration
-  location-regression.log:59:  ---
-  location-regression.log:60:  duration_ms: 860.3324
-  location-regression.log:61:  type: 'suite'
-  location-regression.log:62:  location: 'C:\\Users\\nickp\\motode
-sk\\server\\tests\\integration\\dashboard\\dashboard-expected-deli
-veries.test.ts:1:246'
-  location-regression.log:63:  failureType: 'subtestsFailed'
-  location-regression.log:64:  error: '1 subtest failed'
-  location-regression.log:65:  code: 'ERR_TEST_FAILURE'
-  location-regression.log:66:  ...
-  location-regression.log:67:# [0mPOST /api/v1/auth/login 
-[32m200[0m 547.994 ms - 1924[0m
-  location-regression.log:68:# [0mGET /api/v1/organizations/me 
-[32m200[0m 78.322 ms - 93022[0m
-  location-regression.log:69:# [0mPOST 
-/api/v1/auth/switch-organization [32m200[0m 70.252 ms - 1594[0m
-  location-regression.log:70:# [0mGET 
-/api/v1/organizations/cmsqwixti0001td40tmaqsb9y/dashboard 
-[32m200[0m 151.990 ms - 4717[0m
-  location-regression.log:71:# [0mPOST 
-/api/v1/organizations/cmsqwixti0001td40tmaqsb9y/customers 
-[32m201[0m 98.797 ms - 531[0m
-  location-regression.log:72:# [0mPOST 
-/api/v1/organizations/cmsqwixti0001td40tmaqsb9y/vehicles 
-[32m201[0m 103.069 ms - 554[0m
-  location-regression.log:73:# (node:22100) DeprecationWarning: 
-Calling client.query() when the client is already executing a 
-query is deprecated and will be removed in pg@9.0. Use 
-async/await or an external async flow control mechanism instead.
-  location-regression.log:74:# (Use `node --trace-deprecation 
-...` to show where the warning was created)
-  location-regression.log:75:# [0mPOST 
-/api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders 
-[32m201[0m 173.755 ms - 2284[0m
-  location-regression.log:76:# [0mPOST 
-/api/v1/organizations/cmsqwixti0001td40tmaqsb9y/parts 
-[32m201[0m 119.925 ms - 546[0m
-  location-regression.log:77:# [0mPOST 
-/api/v1/organizations/cmsqwixti0001td40tmaqsb9y/sales 
-[32m201[0m 215.082 ms - 1898[0m
-  location-regression.log:78:# [0mPOST /api/v1/organizations/cmsq
-wixti0001td40tmaqsb9y/sales/cmx318e34000b1wtypeiu7jj9/returns 
-[32m201[0m 270.525 ms - 1971[0m
-  location-regression.log:79:# [0mGET 
-/api/v1/organizations/cmsqwixti0001td40tmaqsb9y/dashboard 
-[32m200[0m 181.128 ms - 4723[0m
-  location-regression.log:80:# Subtest: Dashboard overview 
-integration
-  location-regression.log:81:    # Subtest: returns live 
-operational dashboard data
-  location-regression.log:82:    ok 1 - returns live operational 
-dashboard data
-  location-regression.log:83:      ---
-  location-regression.log:84:      duration_ms: 2198.7418
-  location-regression.log:85:      type: 'test'
-  location-regression.log:86:      ...
-  location-regression.log:87:    1..1
-  location-regression.log:88:ok 3 - Dashboard overview integration
-  location-regression.log:89:  ---
-  location-regression.log:90:  duration_ms: 2199.8834
-  location-regression.log:91:  type: 'suite'
-  location-regression.log:92:  ...
-  location-regression.log:93:# Subtest: Shop location middleware 
-integration
-> location-regression.log:821:    not ok 1 - cancels the 
-outstanding remainder of a partially received purchase order
-  location-regression.log:822:      ---
-  location-regression.log:823:      duration_ms: 855.7583
-  location-regression.log:824:      type: 'test'
-  location-regression.log:825:      location: 'C:\\Users\\nickp\\m
-otodesk\\server\\tests\\integration\\purchase-orders\\purchase-ord
-er-cancellation.test.ts:1:285'
-  location-regression.log:826:      failureType: 'testCodeFailure'
-  location-regression.log:827:      error: 'Vendor fixture 
-creation failed with status 400.'
-  location-regression.log:828:      code: 'ERR_TEST_FAILURE'
-  location-regression.log:829:      stack: |-
-  location-regression.log:830:        createPurchaseOrderFixture (
-C:\Users\nickp\motodesk\server\tests\integration\purchase-orders\h
-elpers\purchase-order-fixture.ts:65:11)
-  location-regression.log:831:        
-process.processTicksAndRejections 
-(node:internal/process/task_queues:104:5)
-  location-regression.log:832:        async 
-TestContext.<anonymous> (C:\Users\nickp\motodesk\server\tests\inte
-gration\purchase-orders\purchase-order-cancellation.test.ts:11:21)
-  location-regression.log:833:        async Test.run 
-(node:internal/test_runner/test:1332:7)
-  location-regression.log:834:        async Promise.all (index 0)
-  location-regression.log:835:        async Suite.run 
-(node:internal/test_runner/test:1794:7)
-  location-regression.log:836:        async 
-startSubtestAfterBootstrap 
-(node:internal/test_runner/harness:385:3)
-  location-regression.log:837:      ...
-  location-regression.log:838:    1..1
-> location-regression.log:839:not ok 15 - Purchase Order 
-cancellation integration
-  location-regression.log:840:  ---
-  location-regression.log:841:  duration_ms: 858.1187
-  location-regression.log:842:  type: 'suite'
-  location-regression.log:843:  location: 'C:\\Users\\nickp\\motod
-esk\\server\\tests\\integration\\purchase-orders\\purchase-order-c
-ancellation.test.ts:1:229'
-  location-regression.log:844:  failureType: 'subtestsFailed'
-  location-regression.log:845:  error: '1 subtest failed'
-  location-regression.log:846:  code: 'ERR_TEST_FAILURE'
-  location-regression.log:847:  ...
-  location-regression.log:848:# [0mPOST /api/v1/auth/login 
-[32m200[0m 564.613 ms - 1924[0m
-  location-regression.log:849:# [0mGET /api/v1/organizations/me 
-[32m200[0m 73.816 ms - 93022[0m
-  location-regression.log:850:# [0mPOST 
-/api/v1/auth/switch-organization [32m200[0m 58.440 ms - 1594[0m
-  location-regression.log:851:# [0mPOST 
-/api/v1/organizations/cmsqwixti0001td40tmaqsb9y/vendors 
-[33m400[0m 77.104 ms - 1316[0m
-  location-regression.log:852:# Subtest: Purchase Order CRUD 
-integration
-  location-regression.log:853:    # Subtest: creates, retrieves, 
-searches, updates, allocates sequential PO numbers, and supports 
-manual PO lines
-> location-regression.log:854:    not ok 1 - creates, retrieves, 
-searches, updates, allocates sequential PO numbers, and supports 
-manual PO lines
-  location-regression.log:855:      ---
-  location-regression.log:856:      duration_ms: 855.3389
-  location-regression.log:857:      type: 'test'
-  location-regression.log:858:      location: 'C:\\Users\\nickp\\m
-otodesk\\server\\tests\\integration\\purchase-orders\\purchase-ord
-er-crud.test.ts:1:277'
-  location-regression.log:859:      failureType: 'testCodeFailure'
-  location-regression.log:860:      error: 'Vendor fixture 
-creation failed with status 400.'
-  location-regression.log:861:      code: 'ERR_TEST_FAILURE'
-  location-regression.log:862:      stack: |-
-  location-regression.log:863:        createPurchaseOrderFixture (
-C:\Users\nickp\motodesk\server\tests\integration\purchase-orders\h
-elpers\purchase-order-fixture.ts:65:11)
-  location-regression.log:864:        
-process.processTicksAndRejections 
-(node:internal/process/task_queues:104:5)
-  location-regression.log:865:        async 
-TestContext.<anonymous> (C:\Users\nickp\motodesk\server\tests\inte
-gration\purchase-orders\purchase-order-crud.test.ts:12:19)
-  location-regression.log:866:        async Test.run 
-(node:internal/test_runner/test:1332:7)
-  location-regression.log:867:        async Promise.all (index 0)
-  location-regression.log:868:        async Suite.run 
-(node:internal/test_runner/test:1794:7)
-  location-regression.log:869:        async 
-startSubtestAfterBootstrap 
-(node:internal/test_runner/harness:385:3)
-  location-regression.log:870:      ...
-  location-regression.log:871:    1..1
-> location-regression.log:872:not ok 16 - Purchase Order CRUD 
-integration
-  location-regression.log:873:  ---
-  location-regression.log:874:  duration_ms: 858.4482
-  location-regression.log:875:  type: 'suite'
-  location-regression.log:876:  location: 'C:\\Users\\nickp\\motod
-esk\\server\\tests\\integration\\purchase-orders\\purchase-order-c
-rud.test.ts:1:229'
-  location-regression.log:877:  failureType: 'subtestsFailed'
-  location-regression.log:878:  error: '1 subtest failed'
-  location-regression.log:879:  code: 'ERR_TEST_FAILURE'
-  location-regression.log:880:  ...
-  location-regression.log:881:# [0mPOST /api/v1/auth/login 
-[32m200[0m 534.556 ms - 1924[0m
-  location-regression.log:882:# [0mGET /api/v1/organizations/me 
-[32m200[0m 73.730 ms - 93022[0m
-  location-regression.log:883:# [0mPOST 
-/api/v1/auth/switch-organization [32m200[0m 63.683 ms - 1594[0m
-  location-regression.log:884:# [0mPOST 
-/api/v1/organizations/cmsqwixti0001td40tmaqsb9y/vendors 
-[33m400[0m 81.518 ms - 1316[0m
-  location-regression.log:885:# Subtest: Purchase Order draft 
-editing integration
-  location-regression.log:886:    # Subtest: replaces draft lines 
-atomically and preserves valid RO line linkage
-> location-regression.log:887:    not ok 1 - replaces draft lines 
-atomically and preserves valid RO line linkage
-  location-regression.log:888:      ---
-  location-regression.log:889:      duration_ms: 821.4462
-  location-regression.log:890:      type: 'test'
-  location-regression.log:891:      location: 'C:\\Users\\nickp\\m
-otodesk\\server\\tests\\integration\\purchase-orders\\purchase-ord
-er-draft-editing.test.ts:1:286'
-  location-regression.log:892:      failureType: 'testCodeFailure'
-  location-regression.log:893:      error: 'Vendor fixture 
-creation failed with status 400.'
-  location-regression.log:894:      code: 'ERR_TEST_FAILURE'
-  location-regression.log:895:      stack: |-
-  location-regression.log:896:        createPurchaseOrderFixture (
-C:\Users\nickp\motodesk\server\tests\integration\purchase-orders\h
-elpers\purchase-order-fixture.ts:65:11)
-  location-regression.log:897:        
-process.processTicksAndRejections 
-(node:internal/process/task_queues:104:5)
-  location-regression.log:898:        async 
-TestContext.<anonymous> (C:\Users\nickp\motodesk\server\tests\inte
-gration\purchase-orders\purchase-order-draft-editing.test.ts:12:21
-)
-  location-regression.log:899:        async Test.run 
-(node:internal/test_runner/test:1332:7)
-  location-regression.log:900:        async Promise.all (index 0)
-  location-regression.log:901:        async Suite.run 
-(node:internal/test_runner/test:1794:7)
-  location-regression.log:902:        async 
-startSubtestAfterBootstrap 
-(node:internal/test_runner/harness:385:3)
-  location-regression.log:903:      ...
-  location-regression.log:904:    1..1
-> location-regression.log:905:not ok 17 - Purchase Order draft 
-editing integration
-  location-regression.log:906:  ---
-  location-regression.log:907:  duration_ms: 823.6875
-  location-regression.log:908:  type: 'suite'
-  location-regression.log:909:  location: 'C:\\Users\\nickp\\motod
-esk\\server\\tests\\integration\\purchase-orders\\purchase-order-d
-raft-editing.test.ts:1:229'
-  location-regression.log:910:  failureType: 'subtestsFailed'
-  location-regression.log:911:  error: '1 subtest failed'
-  location-regression.log:912:  code: 'ERR_TEST_FAILURE'
-  location-regression.log:913:  ...
-  location-regression.log:914:# [0mPOST /api/v1/auth/login 
-[32m200[0m 507.735 ms - 1924[0m
-  location-regression.log:915:# [0mGET /api/v1/organizations/me 
-[32m200[0m 85.052 ms - 93022[0m
-  location-regression.log:916:# [0mPOST 
-/api/v1/auth/switch-organization [32m200[0m 64.835 ms - 1594[0m
-  location-regression.log:917:# [0mPOST 
-/api/v1/organizations/cmsqwixti0001td40tmaqsb9y/vendors 
-[33m400[0m 80.344 ms - 1316[0m
-  location-regression.log:918:# Subtest: Purchase Order ordering 
-integration
-  location-regression.log:919:    # Subtest: orders a purchase 
-order and synchronizes on-order inventory and linked repair order 
-part lines
-> location-regression.log:920:    not ok 1 - orders a purchase 
-order and synchronizes on-order inventory and linked repair order 
-part lines
-  location-regression.log:921:      ---
-  location-regression.log:922:      duration_ms: 810.8475
-  location-regression.log:923:      type: 'test'
-  location-regression.log:924:      location: 'C:\\Users\\nickp\\m
-otodesk\\server\\tests\\integration\\purchase-orders\\purchase-ord
-er-ordering.test.ts:1:281'
-  location-regression.log:925:      failureType: 'testCodeFailure'
-  location-regression.log:926:      error: 'Vendor fixture 
-creation failed with status 400.'
-  location-regression.log:927:      code: 'ERR_TEST_FAILURE'
-  location-regression.log:928:      stack: |-
-  location-regression.log:929:        createPurchaseOrderFixture (
-C:\Users\nickp\motodesk\server\tests\integration\purchase-orders\h
-elpers\purchase-order-fixture.ts:65:11)
-  location-regression.log:930:        
-process.processTicksAndRejections 
-(node:internal/process/task_queues:104:5)
-  location-regression.log:931:        async 
-TestContext.<anonymous> (C:\Users\nickp\motodesk\server\tests\inte
-gration\purchase-orders\purchase-order-ordering.test.ts:11:21)
-  location-regression.log:932:        async Test.run 
-(node:internal/test_runner/test:1332:7)
-  location-regression.log:933:        async Promise.all (index 0)
-  location-regression.log:934:        async Suite.run 
-(node:internal/test_runner/test:1794:7)
-  location-regression.log:935:        async 
-startSubtestAfterBootstrap 
-(node:internal/test_runner/harness:385:3)
-  location-regression.log:936:      ...
-  location-regression.log:937:    1..1
-> location-regression.log:938:not ok 18 - Purchase Order ordering 
-integration
-  location-regression.log:939:  ---
-  location-regression.log:940:  duration_ms: 812.5411
-  location-regression.log:941:  type: 'suite'
-  location-regression.log:942:  location: 'C:\\Users\\nickp\\motod
-esk\\server\\tests\\integration\\purchase-orders\\purchase-order-o
-rdering.test.ts:1:229'
-  location-regression.log:943:  failureType: 'subtestsFailed'
-  location-regression.log:944:  error: '1 subtest failed'
-  location-regression.log:945:  code: 'ERR_TEST_FAILURE'
-  location-regression.log:946:  ...
-  location-regression.log:947:# [0mPOST /api/v1/auth/login 
-[32m200[0m 534.033 ms - 1924[0m
-  location-regression.log:948:# [0mGET /api/v1/organizations/me 
-[32m200[0m 73.718 ms - 93022[0m
-  location-regression.log:949:# [0mPOST 
-/api/v1/auth/switch-organization [32m200[0m 70.424 ms - 1594[0m
-  location-regression.log:950:# [0mPOST 
-/api/v1/organizations/cmsqwixti0001td40tmaqsb9y/vendors 
-[32m201[0m 113.664 ms - 524[0m
-  location-regression.log:951:# [0mPOST 
-/api/v1/organizations/cmsqwixti0001td40tmaqsb9y/customers 
-[32m201[0m 83.726 ms - 491[0m
-  location-regression.log:952:# [0mPOST 
-/api/v1/organizations/cmsqwixti0001td40tmaqsb9y/vehicles 
-[32m201[0m 99.937 ms - 542[0m
-  location-regression.log:953:# (node:29076) DeprecationWarning: 
-Calling client.query() when the client is already executing a 
-query is deprecated and will be removed in pg@9.0. Use 
-async/await or an external async flow control mechanism instead.
-  location-regression.log:954:# (Use `node --trace-deprecation 
-...` to show where the warning was created)
-  location-regression.log:955:# [0mPOST 
-/api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders 
-[32m201[0m 175.754 ms - 2230[0m
-  location-regression.log:956:# [0mPOST 
-/api/v1/organizations/cmsqwixti0001td40tmaqsb9y/parts 
-[32m201[0m 110.942 ms - 521[0m
-  location-regression.log:957:# [0mPOST 
-/api/v1/organizations/cmsqwixti0001td40tmaqsb9y/parts 
-[32m201[0m 116.046 ms - 521[0m
-  location-regression.log:958:# [0mPOST /api/v1/organizations/cms
-qwixti0001td40tmaqsb9y/repair-orders/cmx31dkyp0005fotyr812dpt5/par
-t-lines [32m201[0m 180.285 ms - 1088[0m
-  location-regression.log:959:# [0mPOST /api/v1/organizations/cms
-qwixti0001td40tmaqsb9y/repair-orders/cmx31dkyp0005fotyr812dpt5/par
-t-lines [32m201[0m 156.281 ms - 1088[0m
-  location-regression.log:960:# [0mPOST /api/v1/organizations/cms
-qwixti0001td40tmaqsb9y/repair-orders/cmx31dkyp0005fotyr812dpt5/par
-t-lines/cmx31dlb80009fotyffo571fa/to-be-ordered [32m200[0m 
-167.769 ms - 1089[0m
-  location-regression.log:961:# [0mPOST /api/v1/organizations/cms
-qwixti0001td40tmaqsb9y/repair-orders/cmx31dkyp0005fotyr812dpt5/par
-t-lines/cmx31dlfw000afotyo0cltciz/to-be-ordered [32m200[0m 
-163.752 ms - 1089[0m
-  location-regression.log:962:# [0mPOST /api/v1/organizations/cms
-qwixti0001td40tmaqsb9y/repair-orders/cmx31dkyp0005fotyr812dpt5/app
-roval/request [32m200[0m 179.497 ms - 6123[0m
-  location-regression.log:963:# [0mPOST /api/v1/organizations/cms
-qwixti0001td40tmaqsb9y/repair-orders/cmx31dkyp0005fotyr812dpt5/app
-roval/approve [32m200[0m 225.469 ms - 8151[0m
-  location-regression.log:964:# [0mPOST /api/v1/organizations/cms
-qwixti0001td40tmaqsb9y/repair-orders/cmx31dkyp0005fotyr812dpt5/par
-ts-review/complete [32m200[0m 164.764 ms - 9135[0m
-  location-regression.log:965:# [0mPOST 
-/api/v1/organizations/cmsqwixti0001td40tmaqsb9y/purchase-orders 
-[32m201[0m 199.653 ms - 4136[0m
-  location-regression.log:966:# [0mPOST /api/v1/organizations/cms
-qwixti0001td40tmaqsb9y/purchase-orders/cmx31dmaw000ffotymyl8pyxu/o
-rder [32m200[0m 284.700 ms - 4148[0m
-  location-regression.log:967:# [0mPOST /api/v1/organizations/cms
-qwixti0001td40tmaqsb9y/purchase-orders/cmx31dmaw000ffotymyl8pyxu/r
-eceive [32m200[0m 321.557 ms - 8517[0m
-  location-regression.log:968:# [0mGET /api/v1/organizations/cmsq
-wixti0001td40tmaqsb9y/parts/cmx31dl2u0007fotyc67jyt0s 
-[32m200[0m 97.121 ms - 521[0m
-  location-regression.log:969:# [0mGET /api/v1/organizations/cmsq
-wixti0001td40tmaqsb9y/parts/cmx31dl660008fotywej5193e 
-[32m200[0m 91.545 ms - 521[0m
-  location-regression.log:970:# [0mGET /api/v1/organizations/cmsq
-wixti0001td40tmaqsb9y/repair-orders/cmx31dkyp0005fotyr812dpt5/part
--lines/cmx31dlb80009fotyffo571fa [32m200[0m 131.165 ms - 
-1084[0m
-  location-regression.log:971:# [0mGET /api/v1/organizations/cmsq
-wixti0001td40tmaqsb9y/repair-orders/cmx31dkyp0005fotyr812dpt5/part
--lines/cmx31dlfw000afotyo0cltciz [32m200[0m 121.908 ms - 
-1084[0m
-  location-regression.log:972:# [0mGET /api/v1/organizations/cmsq
-wixti0001td40tmaqsb9y/repair-orders/cmx31dkyp0005fotyr812dpt5 
-[32m200[0m 99.810 ms - 9125[0m
-  location-regression.log:973:# Subtest: Purchase Order receipt 
-history integration
-> location-regression.log:975:    not ok 1 - creates one 
-persistent receipt with multiple lines and releases the linked RO 
-when all blocking parts are received
-  location-regression.log:976:      ---
-  location-regression.log:977:      duration_ms: 4215.7506
-  location-regression.log:978:      type: 'test'
-  location-regression.log:979:      location: 'C:\\Users\\nickp\\m
-otodesk\\server\\tests\\integration\\purchase-orders\\purchase-ord
-er-receipt-history.test.ts:1:284'
-  location-regression.log:980:      failureType: 'testCodeFailure'
-  location-regression.log:981:      error: |-
-  location-regression.log:982:        Expected values to be 
-strictly equal:
-  location-regression.log:983:        + actual - expected
-  location-regression.log:984:        
-  location-regression.log:985:        + 'WAITING_ON_PARTS'
-  location-regression.log:986:        - 'READY_TO_WORK'
-  location-regression.log:987:        
-  location-regression.log:988:      code: 'ERR_ASSERTION'
-  location-regression.log:989:      name: 'AssertionError'
-  location-regression.log:990:      expected: 'READY_TO_WORK'
-  location-regression.log:991:      actual: 'WAITING_ON_PARTS'
-  location-regression.log:992:      operator: 'strictEqual'
-  location-regression.log:993:      stack: |-
-  location-regression.log:994:        TestContext.<anonymous> (C:\
-Users\nickp\motodesk\server\tests\integration\purchase-orders\purc
-hase-order-receipt-history.test.ts:430:12)
-  location-regression.log:995:        
-process.processTicksAndRejections 
-(node:internal/process/task_queues:104:5)
-  location-regression.log:996:        async Test.run 
-(node:internal/test_runner/test:1332:7)
-  location-regression.log:997:        async Promise.all (index 0)
-  location-regression.log:998:        async Suite.run 
-(node:internal/test_runner/test:1794:7)
-  location-regression.log:999:        async 
-startSubtestAfterBootstrap 
-(node:internal/test_runner/harness:385:3)
-  location-regression.log:1000:      ...
-  location-regression.log:1001:# [0mPOST /api/v1/auth/login 
-[32m200[0m 330.673 ms - 1924[0m
-  location-regression.log:1002:# [0mGET /api/v1/organizations/me 
-[32m200[0m 46.741 ms - 93022[0m
-  location-regression.log:1003:# [0mPOST 
-/api/v1/auth/switch-organization [32m200[0m 48.779 ms - 1594[0m
-  location-regression.log:1004:# [0mPOST 
-/api/v1/organizations/cmsqwixti0001td40tmaqsb9y/vendors 
-[32m201[0m 88.922 ms - 530[0m
-  location-regression.log:1005:# [0mPOST 
-/api/v1/organizations/cmsqwixti0001td40tmaqsb9y/purchase-orders 
-[32m201[0m 151.968 ms - 1490[0m
-  location-regression.log:1006:# [0mPOST /api/v1/organizations/cm
-sqwixti0001td40tmaqsb9y/purchase-orders/cmx31dnsg000sfoty3t45us4b/
-order [32m200[0m 178.034 ms - 1514[0m
-  location-regression.log:1007:# [0mPOST /api/v1/organizations/cm
-sqwixti0001td40tmaqsb9y/purchase-orders/cmx31dnsg000sfoty3t45us4b/
-receive [32m200[0m 204.222 ms - 3205[0m
-  location-regression.log:1008:    # Subtest: records receipt 
-history for a special-order non-inventory PO line without 
-changing inventory
-  location-regression.log:1009:    ok 2 - records receipt history 
-for a special-order non-inventory PO line without changing 
-inventory
-  location-regression.log:1010:      ---
-> location-regression.log:1031:not ok 19 - Purchase Order receipt 
-history integration
-  location-regression.log:1032:  ---
-  location-regression.log:1033:  duration_ms: 6739.4887
-  location-regression.log:1034:  type: 'suite'
-  location-regression.log:1035:  location: 'C:\\Users\\nickp\\moto
-desk\\server\\tests\\integration\\purchase-orders\\purchase-order-
-receipt-history.test.ts:1:225'
-  location-regression.log:1036:  failureType: 'subtestsFailed'
-  location-regression.log:1037:  error: '1 subtest failed'
-  location-regression.log:1038:  code: 'ERR_TEST_FAILURE'
-  location-regression.log:1039:  ...
-  location-regression.log:1040:# [0mPOST /api/v1/auth/login 
-[32m200[0m 532.089 ms - 1924[0m
-  location-regression.log:1041:# [0mGET /api/v1/organizations/me 
-[32m200[0m 74.461 ms - 93022[0m
-  location-regression.log:1042:# [0mPOST 
-/api/v1/auth/switch-organization [32m200[0m 72.105 ms - 1594[0m
-  location-regression.log:1043:# [0mPOST 
-/api/v1/organizations/cmsqwixti0001td40tmaqsb9y/vendors 
-[33m400[0m 74.865 ms - 1316[0m
-  location-regression.log:1044:# Subtest: Purchase Order 
-receiving integration
-  location-regression.log:1045:    # Subtest: partially and fully 
-receives inventory-backed PO lines with receiving metadata and 
-releases the linked repair order after staging
-> location-regression.log:1046:    not ok 1 - partially and fully 
-receives inventory-backed PO lines with receiving metadata and 
-releases the linked repair order after staging
-  location-regression.log:1047:      ---
-  location-regression.log:1048:      duration_ms: 822.8252
-  location-regression.log:1049:      type: 'test'
-  location-regression.log:1050:      location: 'C:\\Users\\nickp\\
-motodesk\\server\\tests\\integration\\purchase-orders\\purchase-or
-der-receiving.test.ts:1:354'
-  location-regression.log:1051:      failureType: 
-'testCodeFailure'
-  location-regression.log:1052:      error: 'Vendor fixture 
-creation failed with status 400.'
-  location-regression.log:1053:      code: 'ERR_TEST_FAILURE'
-  location-regression.log:1054:      stack: |-
-  location-regression.log:1055:        createPurchaseOrderFixture 
-(C:\Users\nickp\motodesk\server\tests\integration\purchase-orders\
-helpers\purchase-order-fixture.ts:65:11)
-  location-regression.log:1056:        
-process.processTicksAndRejections 
-(node:internal/process/task_queues:104:5)
-  location-regression.log:1057:        async 
-TestContext.<anonymous> (C:\Users\nickp\motodesk\server\tests\inte
-gration\purchase-orders\purchase-order-receiving.test.ts:14:21)
-  location-regression.log:1058:        async Test.run 
-(node:internal/test_runner/test:1332:7)
-  location-regression.log:1059:        async Promise.all (index 0)
-  location-regression.log:1060:        async Suite.run 
-(node:internal/test_runner/test:1794:7)
-  location-regression.log:1061:        async 
-startSubtestAfterBootstrap 
-(node:internal/test_runner/harness:385:3)
-  location-regression.log:1062:      ...
-  location-regression.log:1063:# [0mPOST /api/v1/auth/login 
-[32m200[0m 334.466 ms - 1924[0m
-  location-regression.log:1064:# [0mGET /api/v1/organizations/me 
-[32m200[0m 50.298 ms - 93022[0m
-  location-regression.log:1065:# [0mPOST 
-/api/v1/auth/switch-organization [32m200[0m 57.611 ms - 1594[0m
-  location-regression.log:1066:# [0mPOST 
-/api/v1/organizations/cmsqwixti0001td40tmaqsb9y/vendors 
-[32m201[0m 106.644 ms - 525[0m
-  location-regression.log:1067:# (node:31552) DeprecationWarning: 
-Calling client.query() when the client is already executing a 
-query is deprecated and will be removed in pg@9.0. Use 
-async/await or an external async flow control mechanism instead.
-  location-regression.log:1068:# (Use `node --trace-deprecation 
-...` to show where the warning was created)
-  location-regression.log:1069:# [0mPOST 
-/api/v1/organizations/cmsqwixti0001td40tmaqsb9y/purchase-orders 
-[32m201[0m 274.138 ms - 1469[0m
-  location-regression.log:1070:# [0mPOST /api/v1/organizations/cm
-sqwixti0001td40tmaqsb9y/purchase-orders/cmx31dzgc0005cgty78kddggu/
-order [32m200[0m 250.426 ms - 1493[0m
-  location-regression.log:1071:# [0mPOST /api/v1/organizations/cm
-sqwixti0001td40tmaqsb9y/purchase-orders/cmx31dzgc0005cgty78kddggu/
-receive [33m400[0m 103.099 ms - 152[0m
-  location-regression.log:1072:    # Subtest: receives a manual 
-vendor-only PO line without changing inventory
-> location-regression.log:1073:    not ok 2 - receives a manual 
-vendor-only PO line without changing inventory
-  location-regression.log:1074:      ---
-  location-regression.log:1075:      duration_ms: 1254.4354
-  location-regression.log:1076:      type: 'test'
-  location-regression.log:1077:      location: 'C:\\Users\\nickp\\
-motodesk\\server\\tests\\integration\\purchase-orders\\purchase-or
-der-receiving.test.ts:1:6655'
-  location-regression.log:1078:      failureType: 
-'testCodeFailure'
-  location-regression.log:1079:      error: |-
-  location-regression.log:1080:        Expected values to be 
-strictly equal:
-  location-regression.log:1081:        
-  location-regression.log:1082:        400 !== 200
-  location-regression.log:1083:        
-  location-regression.log:1084:      code: 'ERR_ASSERTION'
-  location-regression.log:1085:      name: 'AssertionError'
-  location-regression.log:1086:      expected: 200
-  location-regression.log:1087:      actual: 400
-  location-regression.log:1088:      operator: 'strictEqual'
-  location-regression.log:1089:      stack: |-
-  location-regression.log:1090:        TestContext.<anonymous> (C:
-\Users\nickp\motodesk\server\tests\integration\purchase-orders\pur
-chase-order-receiving.test.ts:366:12)
-  location-regression.log:1091:        
-process.processTicksAndRejections 
-(node:internal/process/task_queues:104:5)
-  location-regression.log:1092:        async Test.run 
-(node:internal/test_runner/test:1332:7)
-  location-regression.log:1093:        async 
-Suite.processPendingSubtests 
-(node:internal/test_runner/test:911:7)
-  location-regression.log:1094:      ...
-  location-regression.log:1095:    1..2
-> location-regression.log:1096:not ok 20 - Purchase Order 
-receiving integration
-  location-regression.log:1097:  ---
-  location-regression.log:1098:  duration_ms: 2078.4226
-  location-regression.log:1099:  type: 'suite'
-  location-regression.log:1100:  location: 'C:\\Users\\nickp\\moto
-desk\\server\\tests\\integration\\purchase-orders\\purchase-order-
-receiving.test.ts:1:301'
-  location-regression.log:1101:  failureType: 'subtestsFailed'
-  location-regression.log:1102:  error: '2 subtests failed'
-  location-regression.log:1103:  code: 'ERR_TEST_FAILURE'
-  location-regression.log:1104:  ...
-  location-regression.log:1105:# [0mPOST /api/v1/auth/login 
-[32m200[0m 616.381 ms - 1924[0m
-  location-regression.log:1106:# [0mGET /api/v1/organizations/me 
-[32m200[0m 75.898 ms - 93022[0m
-  location-regression.log:1107:# [0mPOST 
-/api/v1/auth/switch-organization [32m200[0m 65.379 ms - 1594[0m
-  location-regression.log:1108:# [0mPOST 
-/api/v1/organizations/cmsqwixti0001td40tmaqsb9y/customers 
-[32m201[0m 91.340 ms - 529[0m
-  location-regression.log:1109:# [0mPOST 
-/api/v1/organizations/cmsqwixti0001td40tmaqsb9y/vehicles 
-[32m201[0m 99.193 ms - 558[0m
-  location-regression.log:1110:# (node:17192) DeprecationWarning: 
-Calling client.query() when the client is already executing a 
-query is deprecated and will be removed in pg@9.0. Use 
-async/await or an external async flow control mechanism instead.
-  location-regression.log:1111:# (Use `node --trace-deprecation 
-...` to show where the warning was created)
-  location-regression.log:1112:# [0mPOST 
-/api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders 
-[32m201[0m 187.011 ms - 2284[0m
-  location-regression.log:1113:# [0mPOST 
-/api/v1/organizations/cmsqwixti0001td40tmaqsb9y/parts 
-[32m201[0m 131.007 ms - 547[0m
-  location-regression.log:1114:# [0mPOST 
-/api/v1/organizations/cmsqwixti0001td40tmaqsb9y/sales 
-[32m201[0m 209.863 ms - 1898[0m
-  location-regression.log:1115:# [0mPOST /api/v1/organizations/cm
-sqwixti0001td40tmaqsb9y/sales/cmx31ea04000a9ktyx1blvd5t/returns 
-[32m201[0m 261.713 ms - 1971[0m
-  location-regression.log:1116:# [0mGET /api/v1/organizations/cms
-qwixti0001td40tmaqsb9y/reports/overview?start=2098-08-22T20%3A30%3
-A00.000Z&end=2098-08-22T20%3A31%3A00.000Z&mode=month [32m200[0m 
-156.434 ms - 2482[0m
-  location-regression.log:1117:# Subtest: Reports overview 
-integration
-  location-regression.log:1118:    # Subtest: calculates RO 
-financials, shop supplies, POS refunds, and combined revenue
-  location-regression.log:1119:    ok 1 - calculates RO 
-financials, shop supplies, POS refunds, and combined revenue
-  location-regression.log:1120:      ---
-  location-regression.log:1121:      duration_ms: 2082.6791
-  location-regression.log:1122:      type: 'test'
-  location-regression.log:1123:      ...
-  location-regression.log:1124:# [0mPOST /api/v1/auth/login 
-[32m200[0m 336.614 ms - 1924[0m
-  location-regression.log:1125:# [0mGET /api/v1/organizations/me 
-[32m200[0m 63.031 ms - 93022[0m
-  location-regression.log:1126:# [0mPOST 
-/api/v1/auth/switch-organization [32m200[0m 54.888 ms - 1594[0m
-  location-regression.log:1127:# [0mPOST 
-/api/v1/organizations/cmsqwixti0001td40tmaqsb9y/customers 
-[32m201[0m 109.433 ms - 529[0m
-  location-regression.log:1128:# [0mPOST 
-/api/v1/organizations/cmsqwixti0001td40tmaqsb9y/vehicles 
-[32m201[0m 94.980 ms - 558[0m
-  location-regression.log:1129:# [0mPOST 
-/api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders 
-[32m201[0m 161.859 ms - 2284[0m
-  location-regression.log:1130:# [0mPOST 
-/api/v1/organizations/cmsqwixti0001td40tmaqsb9y/employees 
-[32m201[0m 117.244 ms - 535[0m
-  location-regression.log:1131:# [0mGET /api/v1/organizations/cms
-qwixti0001td40tmaqsb9y/reports/overview?start=2098-04-03T17%3A39%3
-A00.000Z&end=2098-04-03T17%3A40%3A00.000Z&mode=month [32m200[0m 
-129.036 ms - 1858[0m
-> location-regression.log:1268:    not ok 1 - partially refunds a 
-POS sale and returns inventory to stock
-  location-regression.log:1269:      ---
-  location-regression.log:1270:      duration_ms: 1754.502
-  location-regression.log:1271:      type: 'test'
-  location-regression.log:1272:      location: 'C:\\Users\\nickp\\
-motodesk\\server\\tests\\integration\\sales\\pos-returns.test.ts:1
-:325'
-  location-regression.log:1273:      failureType: 
-'testCodeFailure'
-  location-regression.log:1274:      error: |-
-  location-regression.log:1275:        Expected values to be 
-strictly equal:
-  location-regression.log:1276:        + actual - expected
-  location-regression.log:1277:        
-  location-regression.log:1278:        + 'PARTIALLY_REFUNDED'
-  location-regression.log:1279:        - 'COMPLETED'
-  location-regression.log:1280:        
-  location-regression.log:1281:      code: 'ERR_ASSERTION'
-  location-regression.log:1282:      name: 'AssertionError'
-  location-regression.log:1283:      expected: 'COMPLETED'
-  location-regression.log:1284:      actual: 'PARTIALLY_REFUNDED'
-  location-regression.log:1285:      operator: 'strictEqual'
-  location-regression.log:1286:      stack: |-
-  location-regression.log:1287:        TestContext.<anonymous> (C:
-\Users\nickp\motodesk\server\tests\integration\sales\pos-returns.t
-est.ts:240:16)
-  location-regression.log:1288:        
-process.processTicksAndRejections 
-(node:internal/process/task_queues:104:5)
-  location-regression.log:1289:        async Test.run 
-(node:internal/test_runner/test:1332:7)
-  location-regression.log:1290:        async Promise.all (index 0)
-  location-regression.log:1291:        async Suite.run 
-(node:internal/test_runner/test:1794:7)
-  location-regression.log:1292:        async 
-startSubtestAfterBootstrap 
-(node:internal/test_runner/harness:385:3)
-  location-regression.log:1293:      ...
-  location-regression.log:1294:# [0mPOST /api/v1/auth/login 
-[32m200[0m 307.006 ms - 1924[0m
-  location-regression.log:1295:# [0mGET /api/v1/organizations/me 
-[32m200[0m 55.776 ms - 93022[0m
-  location-regression.log:1296:# [0mPOST 
-/api/v1/auth/switch-organization [32m200[0m 53.597 ms - 1594[0m
-  location-regression.log:1297:# [0mPOST 
-/api/v1/organizations/cmsqwixti0001td40tmaqsb9y/parts 
-[32m201[0m 137.575 ms - 532[0m
-  location-regression.log:1298:# [0mPOST 
-/api/v1/organizations/cmsqwixti0001td40tmaqsb9y/sales 
-[32m201[0m 414.581 ms - 1890[0m
-  location-regression.log:1299:# [0mPOST /api/v1/organizations/cm
-sqwixti0001td40tmaqsb9y/sales/cmx31f1ss000gsktyu64schsg/returns 
-[32m201[0m 224.819 ms - 1969[0m
-  location-regression.log:1300:    # Subtest: records a 
-non-resellable return without increasing inventory
-  location-regression.log:1301:    ok 2 - records a 
-non-resellable return without increasing inventory
-  location-regression.log:1302:      ---
-  location-regression.log:1303:      duration_ms: 1281.0262
-> location-regression.log:1332:not ok 23 - POS return and refund 
-integration
-  location-regression.log:1333:  ---
-  location-regression.log:1334:  duration_ms: 5268.2606
-  location-regression.log:1335:  type: 'suite'
-  location-regression.log:1336:  location: 'C:\\Users\\nickp\\moto
-desk\\server\\tests\\integration\\sales\\pos-returns.test.ts:1:275
-'
-  location-regression.log:1337:  failureType: 'subtestsFailed'
-  location-regression.log:1338:  error: '1 subtest failed'
-  location-regression.log:1339:  code: 'ERR_TEST_FAILURE'
-  location-regression.log:1340:  ...
-  location-regression.log:1341:# [0mPOST /api/v1/auth/login 
-[32m200[0m 543.324 ms - 1924[0m
-  location-regression.log:1342:# [0mGET /api/v1/organizations/me 
-[32m200[0m 64.526 ms - 93022[0m
-  location-regression.log:1343:# [0mPOST 
-/api/v1/auth/switch-organization [32m200[0m 63.314 ms - 1594[0m
-  location-regression.log:1344:# [0mPOST /api/v1/organizations 
-[32m201[0m 86.110 ms - 368[0m
-  location-regression.log:1345:# [0mPOST 
-/api/v1/auth/switch-organization [32m200[0m 60.015 ms - 1628[0m
-  location-regression.log:1346:# [0mPOST 
-/api/v1/organizations/cmx31fdfy00022styo6b2adag/customers 
-[32m201[0m 95.401 ms - 530[0m
-  location-regression.log:1347:# [0mPOST 
-/api/v1/auth/switch-organization [32m200[0m 55.582 ms - 1594[0m
-  location-regression.log:1348:# [0mPOST 
-/api/v1/organizations/cmsqwixti0001td40tmaqsb9y/customers 
-[32m201[0m 92.892 ms - 526[0m
-  location-regression.log:1349:# [0mGET /api/v1/organizations/cms
-qwixti0001td40tmaqsb9y/audit?page=1&pageSize=100 [32m200[0m 
-108.831 ms - 50649[0m
-  location-regression.log:1350:# [0mGET /api/v1/organizations/cms
-qwixti0001td40tmaqsb9y/audit?page=1&pageSize=100&resourceId=cmx31f
-dm200072styhjz4n7r2 [32m200[0m 88.453 ms - 149[0m
-  location-regression.log:1351:# Subtest: Audit Log tenant 
-isolation integration
-  location-regression.log:1352:    # Subtest: prevents another 
-organization's audit events from leaking through audit-log queries
-  location-regression.log:1353:    ok 1 - prevents another 
-organization's audit events from leaking through audit-log queries
-  location-regression.log:1354:      ---
-  location-regression.log:1355:      duration_ms: 1426.0948
-  location-regression.log:1356:      type: 'test'
-  location-regression.log:1357:      ...
-  location-regression.log:1358:    1..1
-  location-regression.log:1359:ok 24 - Audit Log tenant isolation 
-integration
-  location-regression.log:1360:  ---
-  location-regression.log:1361:  duration_ms: 1427.1371
-  location-regression.log:1362:  type: 'suite'
-  location-regression.log:1363:  ...
-  location-regression.log:1364:# [0mPOST /api/v1/auth/login 
-[32m200[0m 535.579 ms - 1924[0m
-  location-regression.log:1365:# [0mGET /api/v1/organizations/me 
-[32m200[0m 64.991 ms - 93489[0m
-  location-regression.log:1366:# [0mPOST 
-/api/v1/auth/switch-organization [32m200[0m 73.876 ms - 1594[0m
-  location-regression.log:1367:# [0mPOST /api/v1/organizations 
-[32m201[0m 85.008 ms - 344[0m
-> location-regression.log:2107:    not ok 1 - returns weekly 
-organization attendance totals and employee summaries
-  location-regression.log:2108:      ---
-  location-regression.log:2109:      duration_ms: 1484.1898
-  location-regression.log:2110:      type: 'test'
-  location-regression.log:2111:      location: 'C:\\Users\\nickp\\
-motodesk\\server\\tests\\integration\\time-clock\\time-clock-repor
-t.test.ts:1:283'
-  location-regression.log:2112:      failureType: 
-'testCodeFailure'
-  location-regression.log:2113:      error: |-
-  location-regression.log:2114:        Expected values to be 
-strictly equal:
-  location-regression.log:2115:        
-  location-regression.log:2116:        14 !== 3
-  location-regression.log:2117:        
-  location-regression.log:2118:      code: 'ERR_ASSERTION'
-  location-regression.log:2119:      name: 'AssertionError'
-  location-regression.log:2120:      expected: 3
-  location-regression.log:2121:      actual: 14
-  location-regression.log:2122:      operator: 'strictEqual'
-  location-regression.log:2123:      stack: |-
-  location-regression.log:2124:        TestContext.<anonymous> (C:
-\Users\nickp\motodesk\server\tests\integration\time-clock\time-clo
-ck-report.test.ts:222:16)
-  location-regression.log:2125:        
-process.processTicksAndRejections 
-(node:internal/process/task_queues:104:5)
-  location-regression.log:2126:        async Test.run 
-(node:internal/test_runner/test:1332:7)
-  location-regression.log:2127:        async Promise.all (index 0)
-  location-regression.log:2128:        async Suite.run 
-(node:internal/test_runner/test:1794:7)
-  location-regression.log:2129:        async 
-startSubtestAfterBootstrap 
-(node:internal/test_runner/harness:385:3)
-  location-regression.log:2130:      ...
-  location-regression.log:2131:# [0mPOST /api/v1/auth/login 
-[32m200[0m 325.183 ms - 1924[0m
-  location-regression.log:2132:# [0mGET /api/v1/organizations/me 
-[32m200[0m 46.632 ms - 100655[0m
-  location-regression.log:2133:# [0mPOST 
-/api/v1/auth/switch-organization [32m200[0m 43.626 ms - 1594[0m
-  location-regression.log:2134:# [0mPOST 
-/api/v1/organizations/cmsqwixti0001td40tmaqsb9y/employees 
-[32m201[0m 93.494 ms - 501[0m
-  location-regression.log:2135:# [0mPOST 
-/api/v1/organizations/cmsqwixti0001td40tmaqsb9y/employees 
-[32m201[0m 86.420 ms - 498[0m
-  location-regression.log:2136:# [0mPOST /api/v1/organizations/cm
-sqwixti0001td40tmaqsb9y/time-clock/entries/manual [32m201[0m 
-115.144 ms - 1005[0m
-  location-regression.log:2137:# [0mPOST /api/v1/organizations/cm
-sqwixti0001td40tmaqsb9y/time-clock/entries/manual [32m201[0m 
-109.126 ms - 1002[0m
-  location-regression.log:2138:# [0mPOST /api/v1/organizations/cm
-sqwixti0001td40tmaqsb9y/time-clock/entries/manual [32m201[0m 
-116.925 ms - 1005[0m
-  location-regression.log:2139:# [0mGET /api/v1/organizations/cms
-qwixti0001td40tmaqsb9y/time-clock/report?range=DAILY&anchorDate=20
-26-09-15T12%3A00%3A00.000Z&includeInactive=false [32m200[0m 
-98.101 ms - 33054[0m
-  location-regression.log:2140:# [0mGET /api/v1/organizations/cms
-qwixti0001td40tmaqsb9y/time-clock/report?range=MONTHLY&anchorDate=
-2026-09-15T12%3A00%3A00.000Z&includeInactive=false [32m200[0m 
-98.195 ms - 51598[0m
-  location-regression.log:2141:    # Subtest: supports daily, 
-monthly, annual, and employee-specific report ranges
-> location-regression.log:2142:    not ok 2 - supports daily, 
-monthly, annual, and employee-specific report ranges
-  location-regression.log:2143:      ---
-  location-regression.log:2144:      duration_ms: 1211.8759
-  location-regression.log:2145:      type: 'test'
-  location-regression.log:2146:      location: 'C:\\Users\\nickp\\
-motodesk\\server\\tests\\integration\\time-clock\\time-clock-repor
-t.test.ts:1:3499'
-  location-regression.log:2147:      failureType: 
-'testCodeFailure'
-  location-regression.log:2148:      error: |-
-  location-regression.log:2149:        Expected values to be 
-strictly equal:
-  location-regression.log:2150:        
-  location-regression.log:2151:        16 !== 2
-  location-regression.log:2152:        
-  location-regression.log:2153:      code: 'ERR_ASSERTION'
-  location-regression.log:2154:      name: 'AssertionError'
-  location-regression.log:2155:      expected: 2
-  location-regression.log:2156:      actual: 16
-  location-regression.log:2157:      operator: 'strictEqual'
-  location-regression.log:2158:      stack: |-
-  location-regression.log:2159:        TestContext.<anonymous> (C:
-\Users\nickp\motodesk\server\tests\integration\time-clock\time-clo
-ck-report.test.ts:542:16)
-  location-regression.log:2160:        
-process.processTicksAndRejections 
-(node:internal/process/task_queues:104:5)
-  location-regression.log:2161:        async Test.run 
-(node:internal/test_runner/test:1332:7)
-  location-regression.log:2162:        async 
-Suite.processPendingSubtests 
-(node:internal/test_runner/test:911:7)
-  location-regression.log:2163:      ...
-  location-regression.log:2164:# [0mPOST /api/v1/auth/login 
-[32m200[0m 315.140 ms - 1924[0m
-  location-regression.log:2165:# [0mGET /api/v1/organizations/me 
-[32m200[0m 41.862 ms - 100655[0m
-  location-regression.log:2166:# [0mPOST 
-/api/v1/auth/switch-organization [32m200[0m 45.653 ms - 1594[0m
-  location-regression.log:2167:# [0mPOST 
-/api/v1/organizations/cmsqwixti0001td40tmaqsb9y/employees 
-[32m201[0m 94.992 ms - 505[0m
-  location-regression.log:2168:# [0mPOST 
-/api/v1/organizations/cmsqwixti0001td40tmaqsb9y/employees 
-[32m201[0m 89.419 ms - 513[0m
-  location-regression.log:2169:# [0mPOST /api/v1/organizations/cm
-sqwixti0001td40tmaqsb9y/time-clock/entries/manual [32m201[0m 
-129.681 ms - 1021[0m
-  location-regression.log:2170:# [0mPOST /api/v1/organizations/cm
-sqwixti0001td40tmaqsb9y/time-clock/entries/manual [32m201[0m 
-113.572 ms - 1031[0m
-  location-regression.log:2171:# [0mPOST /api/v1/organizations/cm
-sqwixti0001td40tmaqsb9y/employees/cmx31lvhf000nywtyjf9t730w/deacti
-vate [32m200[0m 100.568 ms - 516[0m
-  location-regression.log:2172:# [0mGET /api/v1/organizations/cms
-qwixti0001td40tmaqsb9y/time-clock/report?range=CUSTOM&startDate=20
-26-09-08T00%3A00%3A00.000Z&endDate=2026-09-08T23%3A59%3A59.999Z&in
-cludeInactive=false [32m200[0m 90.682 ms - 33276[0m
-  location-regression.log:2173:# [0mGET /api/v1/organizations/cms
-qwixti0001td40tmaqsb9y/time-clock/report?range=CUSTOM&startDate=20
-26-09-08T00%3A00%3A00.000Z&endDate=2026-09-08T23%3A59%3A59.999Z&in
-cludeInactive=true [32m200[0m 90.205 ms - 34500[0m
-  location-regression.log:2174:    # Subtest: supports custom 
-ranges and includeInactive
-  location-regression.log:2175:    ok 3 - supports custom ranges 
-and includeInactive
-  location-regression.log:2176:      ---
-  location-regression.log:2177:      duration_ms: 1182.3065
-> location-regression.log:2191:not ok 44 - Time and Attendance 
-reporting integration
-  location-regression.log:2192:  ---
-  location-regression.log:2193:  duration_ms: 4378.9448
-  location-regression.log:2194:  type: 'suite'
-  location-regression.log:2195:  location: 'C:\\Users\\nickp\\moto
-desk\\server\\tests\\integration\\time-clock\\time-clock-report.te
-st.ts:1:225'
-  location-regression.log:2196:  failureType: 'subtestsFailed'
-  location-regression.log:2197:  error: '2 subtests failed'
-  location-regression.log:2198:  code: 'ERR_TEST_FAILURE'
-  location-regression.log:2199:  ...
-  location-regression.log:2200:# [0mPOST /api/v1/auth/login 
-[32m200[0m 555.741 ms - 1924[0m
-  location-regression.log:2201:# [0mGET /api/v1/organizations/me 
-[32m200[0m 64.567 ms - 100655[0m
-  location-regression.log:2202:# [0mPOST 
-/api/v1/auth/switch-organization [32m200[0m 55.549 ms - 1594[0m
-  location-regression.log:2203:# [0mPOST 
-/api/v1/organizations/cmsqwixti0001td40tmaqsb9y/vendors 
-[32m201[0m 165.171 ms - 681[0m
-  location-regression.log:2204:# [0mGET /api/v1/organizations/cms
-qwixti0001td40tmaqsb9y/vendors/cmx31m6160002hotyt0t2sxa4 
-[32m200[0m 88.788 ms - 681[0m
-  location-regression.log:2205:# [0mGET /api/v1/organizations/cms
-qwixti0001td40tmaqsb9y/vendors?search=MotoDesk%20Vendor%2017960295
-39428&isActive=true [32m200[0m 103.783 ms - 683[0m
-  location-regression.log:2206:# [0mPATCH /api/v1/organizations/c
-msqwixti0001td40tmaqsb9y/vendors/cmx31m6160002hotyt0t2sxa4 
-[32m200[0m 97.836 ms - 697[0m
-  location-regression.log:2207:# [0mPOST 
-/api/v1/organizations/cmsqwixti0001td40tmaqsb9y/vendors 
-[33m409[0m 80.243 ms - 518[0m
-  location-regression.log:2208:# [0mPOST /api/v1/organizations/cm
-sqwixti0001td40tmaqsb9y/vendors/cmx31m6160002hotyt0t2sxa4/archive 
-[32m200[0m 87.517 ms - 698[0m
-  location-regression.log:2209:# [0mGET /api/v1/organizations/cms
-qwixti0001td40tmaqsb9y/vendors?isActive=true [32m200[0m 81.889 
-ms - 71502[0m
-  location-regression.log:2210:# [0mGET /api/v1/organizations/cms
-qwixti0001td40tmaqsb9y/vendors?isActive=false [32m200[0m 75.085 
-ms - 4750[0m
-  location-regression.log:2211:# [0mPOST /api/v1/organizations/cm
-sqwixti0001td40tmaqsb9y/vendors/cmx31m6160002hotyt0t2sxa4/archive 
-[33m400[0m 81.794 ms - 492[0m
-  location-regression.log:2212:# [0mPOST /api/v1/organizations/cm
-sqwixti0001td40tmaqsb9y/vendors/cmx31m6160002hotyt0t2sxa4/restore 
-[32m200[0m 85.164 ms - 697[0m
-  location-regression.log:2213:# [0mGET /api/v1/organizations/cms
-qwixti0001td40tmaqsb9y/vendors?isActive=true [32m200[0m 96.004 
-ms - 72176[0m
-  location-regression.log:2214:# [0mGET /api/v1/organizations/cms
-qwixti0001td40tmaqsb9y/vendors?isActive=false [32m200[0m 76.015 
-ms - 4075[0m
-  location-regression.log:2215:# [0mPOST /api/v1/organizations/cm
-sqwixti0001td40tmaqsb9y/vendors/cmx31m6160002hotyt0t2sxa4/restore 
-[33m400[0m 70.403 ms - 484[0m
-  location-regression.log:2216:# Subtest: Vendor integration
-  location-regression.log:2217:    # Subtest: creates, retrieves, 
-searches, updates, archives, restores, and rejects invalid 
-lifecycle actions
-  location-regression.log:2218:    ok 1 - creates, retrieves, 
-searches, updates, archives, restores, and rejects invalid 
-lifecycle actions
-  location-regression.log:2219:      ---
-  location-regression.log:2220:      duration_ms: 2042.8814
-  location-regression.log:2221:      type: 'test'
-  location-regression.log:2222:      ...
-  location-regression.log:2223:    1..1
-  location-regression.log:2224:ok 45 - Vendor integration
-  location-regression.log:2225:  ---
-  location-regression.log:2226:  duration_ms: 2044.0384
-
-
+    not ok 1 - returns declined additional work to IN_PROGRESS and preserves the proposed work
+      ---
+      duration_ms: 673.394343
+      type: 'test'
+      location: '/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-order-additional-approval/repair-order-additional-approval-decline.test.ts:1:269'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        400 !== 201
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 201
+      actual: 400
+      operator: 'strictEqual'
+      stack: |-
+        createInProgressRepairOrderFixture (/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-order-work-status/helpers/in-progress-repair-order.fixture.ts:63:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async TestContext.<anonymous> (/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-order-additional-approval/repair-order-additional-approval-decline.test.ts:11:7)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    1..1
+not ok 15 - Repair order additional-work approval decline integration
+  ---
+  duration_ms: 674.660378
+  type: 'suite'
+  location: '/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-order-additional-approval/repair-order-additional-approval-decline.test.ts:1:195'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# [0mPOST /api/v1/auth/login [32m200[0m 423.279 ms - 1924[0m
+# [0mGET /api/v1/organizations/me [32m200[0m 48.357 ms - 121156[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 32.578 ms - 1594[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/customers [32m201[0m 48.718 ms - 487[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/vehicles [32m201[0m 50.033 ms - 558[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders [33m400[0m 36.202 ms - 1578[0m
+# Subtest: Repair order additional-work approval guards integration
+    # Subtest: rejects requesting additional approval when the repair order is not IN_PROGRESS
+    not ok 1 - rejects requesting additional approval when the repair order is not IN_PROGRESS
+      ---
+      duration_ms: 694.226416
+      type: 'test'
+      location: '/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-order-additional-approval/repair-order-additional-approval-guards.test.ts:1:268'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        400 !== 201
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 201
+      actual: 400
+      operator: 'strictEqual'
+      stack: |-
+        createInProgressRepairOrderFixture (/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-order-work-status/helpers/in-progress-repair-order.fixture.ts:63:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async TestContext.<anonymous> (/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-order-additional-approval/repair-order-additional-approval-guards.test.ts:11:7)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+# [0mPOST /api/v1/auth/login [32m200[0m 270.219 ms - 1924[0m
+# [0mGET /api/v1/organizations/me [32m200[0m 26.464 ms - 121156[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 26.539 ms - 1594[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/customers [32m201[0m 38.652 ms - 487[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/vehicles [32m201[0m 40.153 ms - 557[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders [33m400[0m 35.806 ms - 1578[0m
+--
+    not ok 2 - rejects approving additional work when the repair order is not awaiting additional approval
+      ---
+      duration_ms: 468.412527
+      type: 'test'
+      location: '/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-order-additional-approval/repair-order-additional-approval-guards.test.ts:1:1024'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        400 !== 201
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 201
+      actual: 400
+      operator: 'strictEqual'
+      stack: |-
+        createInProgressRepairOrderFixture (/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-order-work-status/helpers/in-progress-repair-order.fixture.ts:63:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async TestContext.<anonymous> (/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-order-additional-approval/repair-order-additional-approval-guards.test.ts:49:7)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# [0mPOST /api/v1/auth/login [32m200[0m 270.601 ms - 1924[0m
+# [0mGET /api/v1/organizations/me [32m200[0m 25.854 ms - 121156[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 21.721 ms - 1594[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/customers [32m201[0m 35.614 ms - 487[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/vehicles [32m201[0m 39.521 ms - 557[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders [33m400[0m 33.512 ms - 1578[0m
+    # Subtest: rejects declining additional work when the repair order is not awaiting additional approval
+    not ok 3 - rejects declining additional work when the repair order is not awaiting additional approval
+      ---
+      duration_ms: 451.897353
+      type: 'test'
+      location: '/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-order-additional-approval/repair-order-additional-approval-guards.test.ts:1:1602'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        400 !== 201
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 201
+      actual: 400
+      operator: 'strictEqual'
+      stack: |-
+        createInProgressRepairOrderFixture (/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-order-work-status/helpers/in-progress-repair-order.fixture.ts:63:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async TestContext.<anonymous> (/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-order-additional-approval/repair-order-additional-approval-guards.test.ts:75:7)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..3
+not ok 16 - Repair order additional-work approval guards integration
+  ---
+  duration_ms: 1615.718803
+  type: 'suite'
+  location: '/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-order-additional-approval/repair-order-additional-approval-guards.test.ts:1:195'
+  failureType: 'subtestsFailed'
+  error: '3 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# [0mPOST /api/v1/auth/login [32m200[0m 416.153 ms - 1924[0m
+# [0mGET /api/v1/organizations/me [32m200[0m 43.392 ms - 121156[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 28.889 ms - 1594[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/customers [32m201[0m 43.634 ms - 487[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/vehicles [32m201[0m 41.873 ms - 558[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders [33m400[0m 32.110 ms - 1578[0m
+# Subtest: Repair order additional-work approval parts integration
+    # Subtest: moves approved additional work to PARTS_REVIEW when unresolved blocking parts exist
+    not ok 1 - moves approved additional work to PARTS_REVIEW when unresolved blocking parts exist
+      ---
+      duration_ms: 657.603373
+      type: 'test'
+      location: '/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-order-additional-approval/repair-order-additional-approval-parts.test.ts:1:267'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        400 !== 201
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 201
+      actual: 400
+      operator: 'strictEqual'
+      stack: |-
+        createInProgressRepairOrderFixture (/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-order-work-status/helpers/in-progress-repair-order.fixture.ts:63:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async TestContext.<anonymous> (/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-order-additional-approval/repair-order-additional-approval-parts.test.ts:11:7)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    1..1
+not ok 17 - Repair order additional-work approval parts integration
+  ---
+  duration_ms: 658.857914
+  type: 'suite'
+  location: '/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-order-additional-approval/repair-order-additional-approval-parts.test.ts:1:195'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# [0mPOST /api/v1/auth/login [32m200[0m 420.099 ms - 1924[0m
+# [0mGET /api/v1/organizations/me [32m200[0m 48.499 ms - 121156[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 31.416 ms - 1594[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/customers [32m201[0m 49.091 ms - 487[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/vehicles [32m201[0m 44.472 ms - 557[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders [33m400[0m 37.120 ms - 1578[0m
+# Subtest: Repair order additional-work approval integration
+    # Subtest: requests and approves additional work without blocking parts and returns the repair order to IN_PROGRESS
+    not ok 1 - requests and approves additional work without blocking parts and returns the repair order to IN_PROGRESS
+      ---
+      duration_ms: 684.110804
+      type: 'test'
+      location: '/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-order-additional-approval/repair-order-additional-approval.test.ts:1:261'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        400 !== 201
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 201
+      actual: 400
+      operator: 'strictEqual'
+      stack: |-
+        createInProgressRepairOrderFixture (/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-order-work-status/helpers/in-progress-repair-order.fixture.ts:63:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async TestContext.<anonymous> (/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-order-additional-approval/repair-order-additional-approval.test.ts:11:7)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    1..1
+not ok 18 - Repair order additional-work approval integration
+  ---
+  duration_ms: 685.407025
+  type: 'suite'
+  location: '/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-order-additional-approval/repair-order-additional-approval.test.ts:1:195'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# [0mPOST /api/v1/auth/login [32m200[0m 419.761 ms - 1924[0m
+# [0mGET /api/v1/organizations/me [32m200[0m 47.149 ms - 121156[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 30.924 ms - 1594[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/customers [32m201[0m 47.516 ms - 487[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/vehicles [32m201[0m 43.510 ms - 558[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders [33m400[0m 37.958 ms - 1578[0m
+# Subtest: Repair order additional-work closure integration
+    # Subtest: requires reopened additional work to complete the full QC, cashier, pickup, and close lifecycle
+    not ok 1 - requires reopened additional work to complete the full QC, cashier, pickup, and close lifecycle
+      ---
+      duration_ms: 682.372395
+      type: 'test'
+      location: '/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-order-additional-work/repair-order-additional-work-closure.test.ts:1:260'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        400 !== 201
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 201
+      actual: 400
+      operator: 'strictEqual'
+      stack: |-
+        createInProgressRepairOrderFixture (/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-order-work-status/helpers/in-progress-repair-order.fixture.ts:63:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async TestContext.<anonymous> (/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-order-additional-work/repair-order-additional-work-closure.test.ts:11:7)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    1..1
+not ok 19 - Repair order additional-work closure integration
+  ---
+  duration_ms: 683.633735
+  type: 'suite'
+  location: '/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-order-additional-work/repair-order-additional-work-closure.test.ts:1:195'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# [0mPOST /api/v1/auth/login [32m200[0m 422.754 ms - 1924[0m
+# [0mGET /api/v1/organizations/me [32m200[0m 49.670 ms - 121156[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 32.716 ms - 1594[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/customers [32m201[0m 49.878 ms - 487[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/vehicles [32m201[0m 48.147 ms - 557[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders [33m400[0m 41.279 ms - 1578[0m
+# Subtest: Repair order declined additional-work cleanup integration
+    # Subtest: cancels declined proposed labor and parts without blocking completion of the original work
+    not ok 1 - cancels declined proposed labor and parts without blocking completion of the original work
+      ---
+      duration_ms: 700.985107
+      type: 'test'
+      location: '/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-order-additional-work/repair-order-additional-work-decline-cleanup.test.ts:1:269'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        400 !== 201
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 201
+      actual: 400
+      operator: 'strictEqual'
+      stack: |-
+        createInProgressRepairOrderFixture (/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-order-work-status/helpers/in-progress-repair-order.fixture.ts:63:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async TestContext.<anonymous> (/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-order-additional-work/repair-order-additional-work-decline-cleanup.test.ts:11:7)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+# [0mPOST /api/v1/auth/login [32m200[0m 265.676 ms - 1924[0m
+# [0mGET /api/v1/organizations/me [32m200[0m 27.665 ms - 121156[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 26.550 ms - 1594[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/customers [32m201[0m 39.083 ms - 487[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/vehicles [32m201[0m 39.895 ms - 558[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders [33m400[0m 34.394 ms - 1578[0m
+--
+    not ok 2 - rejects simple cancellation of a part after inventory activity has begun
+      ---
+      duration_ms: 462.218057
+      type: 'test'
+      location: '/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-order-additional-work/repair-order-additional-work-decline-cleanup.test.ts:1:4326'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        400 !== 201
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 201
+      actual: 400
+      operator: 'strictEqual'
+      stack: |-
+        createInProgressRepairOrderFixture (/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-order-work-status/helpers/in-progress-repair-order.fixture.ts:63:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async TestContext.<anonymous> (/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-order-additional-work/repair-order-additional-work-decline-cleanup.test.ts:212:7)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..2
+not ok 20 - Repair order declined additional-work cleanup integration
+  ---
+  duration_ms: 1164.283191
+  type: 'suite'
+  location: '/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-order-additional-work/repair-order-additional-work-decline-cleanup.test.ts:1:195'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# [0mPOST /api/v1/auth/login [32m200[0m 414.576 ms - 1924[0m
+# [0mGET /api/v1/organizations/me [32m200[0m 42.184 ms - 121156[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 33.162 ms - 1594[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/customers [32m201[0m 43.214 ms - 487[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/vehicles [32m201[0m 42.253 ms - 557[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders [33m400[0m 32.534 ms - 1578[0m
+# Subtest: Repair order additional-work guards integration
+    # Subtest: rejects parts review routing when there are no unresolved blocking parts
+    not ok 1 - rejects parts review routing when there are no unresolved blocking parts
+      ---
+      duration_ms: 658.609154
+      type: 'test'
+      location: '/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-order-additional-work/repair-order-additional-work-guards.test.ts:1:259'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        400 !== 201
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 201
+      actual: 400
+      operator: 'strictEqual'
+      stack: |-
+        createInProgressRepairOrderFixture (/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-order-work-status/helpers/in-progress-repair-order.fixture.ts:63:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async TestContext.<anonymous> (/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-order-additional-work/repair-order-additional-work-guards.test.ts:11:7)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+# [0mPOST /api/v1/auth/login [32m200[0m 269.678 ms - 1924[0m
+# [0mGET /api/v1/organizations/me [32m200[0m 25.900 ms - 121156[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 23.688 ms - 1594[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/customers [32m201[0m 34.522 ms - 487[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/vehicles [32m201[0m 38.501 ms - 557[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders [33m400[0m 28.843 ms - 1578[0m
+--
+    not ok 2 - rejects additional-work parts review routing when the repair order is not IN_PROGRESS
+      ---
+      duration_ms: 450.48943
+      type: 'test'
+      location: '/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-order-additional-work/repair-order-additional-work-guards.test.ts:1:972'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        400 !== 201
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 201
+      actual: 400
+      operator: 'strictEqual'
+      stack: |-
+        createInProgressRepairOrderFixture (/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-order-work-status/helpers/in-progress-repair-order.fixture.ts:63:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async TestContext.<anonymous> (/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-order-additional-work/repair-order-additional-work-guards.test.ts:47:7)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..2
+not ok 21 - Repair order additional-work guards integration
+  ---
+  duration_ms: 1110.269904
+  type: 'suite'
+  location: '/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-order-additional-work/repair-order-additional-work-guards.test.ts:1:195'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# [0mPOST /api/v1/auth/login [32m200[0m 419.301 ms - 1924[0m
+# [0mGET /api/v1/organizations/me [32m200[0m 39.505 ms - 121156[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 31.479 ms - 1594[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/customers [32m201[0m 44.010 ms - 487[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/vehicles [32m201[0m 42.016 ms - 560[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders [33m400[0m 32.940 ms - 1578[0m
+# Subtest: Repair order additional-work parts-review integration
+    # Subtest: returns reopened work to PARTS_REVIEW when new blocking parts require review
+    not ok 1 - returns reopened work to PARTS_REVIEW when new blocking parts require review
+      ---
+      duration_ms: 658.916912
+      type: 'test'
+      location: '/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-order-additional-work/repair-order-additional-work-parts-review.test.ts:1:265'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        400 !== 201
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 201
+      actual: 400
+      operator: 'strictEqual'
+      stack: |-
+        createInProgressRepairOrderFixture (/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-order-work-status/helpers/in-progress-repair-order.fixture.ts:63:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async TestContext.<anonymous> (/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-order-additional-work/repair-order-additional-work-parts-review.test.ts:11:7)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    1..1
+not ok 22 - Repair order additional-work parts-review integration
+  ---
+  duration_ms: 660.18342
+  type: 'suite'
+  location: '/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-order-additional-work/repair-order-additional-work-parts-review.test.ts:1:195'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# [0mPOST /api/v1/auth/login [32m200[0m 414.661 ms - 1924[0m
+# [0mGET /api/v1/organizations/me [32m200[0m 42.240 ms - 121156[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 30.311 ms - 1594[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/customers [32m201[0m 47.369 ms - 487[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/vehicles [32m201[0m 47.112 ms - 558[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders [33m400[0m 37.494 ms - 1578[0m
+# Subtest: Repair order additional-work purchase-order integration
+    # Subtest: routes reopened work through purchasing and returns it to active labor after the ordered part is received and staged
+    not ok 1 - routes reopened work through purchasing and returns it to active labor after the ordered part is received and staged
+      ---
+      duration_ms: 673.70758
+      type: 'test'
+      location: '/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-order-additional-work/repair-order-additional-work-purchase-order.test.ts:1:267'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        400 !== 201
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 201
+      actual: 400
+      operator: 'strictEqual'
+      stack: |-
+        createInProgressRepairOrderFixture (/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-order-work-status/helpers/in-progress-repair-order.fixture.ts:63:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async TestContext.<anonymous> (/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-order-additional-work/repair-order-additional-work-purchase-order.test.ts:11:7)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    1..1
+not ok 23 - Repair order additional-work purchase-order integration
+  ---
+  duration_ms: 674.969393
+  type: 'suite'
+  location: '/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-order-additional-work/repair-order-additional-work-purchase-order.test.ts:1:195'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# [0mPOST /api/v1/auth/login [32m200[0m 420.170 ms - 1924[0m
+# [0mGET /api/v1/organizations/me [32m200[0m 46.174 ms - 121156[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 33.522 ms - 1594[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/customers [32m201[0m 52.403 ms - 487[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/vehicles [32m201[0m 54.640 ms - 557[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders [33m400[0m 44.889 ms - 1578[0m
+# Subtest: Repair order additional-work resume integration
+    # Subtest: routes reopened work through parts review and returns it to active labor when the new part is ready
+    not ok 1 - routes reopened work through parts review and returns it to active labor when the new part is ready
+      ---
+      duration_ms: 709.536206
+      type: 'test'
+      location: '/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-order-additional-work/repair-order-additional-work-resume.test.ts:1:259'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        400 !== 201
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 201
+      actual: 400
+      operator: 'strictEqual'
+      stack: |-
+        createInProgressRepairOrderFixture (/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-order-work-status/helpers/in-progress-repair-order.fixture.ts:63:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async TestContext.<anonymous> (/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-order-additional-work/repair-order-additional-work-resume.test.ts:11:7)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    1..1
+not ok 24 - Repair order additional-work resume integration
+  ---
+  duration_ms: 710.808808
+  type: 'suite'
+  location: '/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-order-additional-work/repair-order-additional-work-resume.test.ts:1:195'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# [0mPOST /api/v1/auth/login [32m200[0m 419.007 ms - 1924[0m
+# [0mGET /api/v1/organizations/me [32m200[0m 49.815 ms - 121156[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 32.328 ms - 1594[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/customers [32m201[0m 50.235 ms - 487[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/vehicles [32m201[0m 52.139 ms - 558[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders [33m400[0m 35.903 ms - 1578[0m
+# Subtest: Repair order labor cancellation integration
+    # Subtest: cancels proposed labor, preserves an audit record, and does not block work completion
+    not ok 1 - cancels proposed labor, preserves an audit record, and does not block work completion
+      ---
+      duration_ms: 692.596826
+      type: 'test'
+      location: '/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-order-labor-cancel/repair-order-labor-cancel.test.ts:1:305'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        400 !== 201
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 201
+      actual: 400
+      operator: 'strictEqual'
+      stack: |-
+        createInProgressRepairOrderFixture (/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-order-work-status/helpers/in-progress-repair-order.fixture.ts:63:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async TestContext.<anonymous> (/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-order-labor-cancel/repair-order-labor-cancel.test.ts:13:7)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+# [0mPOST /api/v1/auth/login [32m200[0m 267.649 ms - 1924[0m
+# [0mGET /api/v1/organizations/me [32m200[0m 27.712 ms - 121156[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 26.877 ms - 1594[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/customers [32m201[0m 36.207 ms - 487[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/vehicles [32m201[0m 40.523 ms - 557[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders [33m400[0m 34.761 ms - 1578[0m
+--
+    not ok 2 - rejects cancelling labor that has already started
+      ---
+      duration_ms: 462.131351
+      type: 'test'
+      location: '/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-order-labor-cancel/repair-order-labor-cancel.test.ts:1:2247'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        400 !== 201
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 201
+      actual: 400
+      operator: 'strictEqual'
+      stack: |-
+        createInProgressRepairOrderFixture (/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-order-work-status/helpers/in-progress-repair-order.fixture.ts:63:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async TestContext.<anonymous> (/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-order-labor-cancel/repair-order-labor-cancel.test.ts:113:7)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..2
+not ok 25 - Repair order labor cancellation integration
+  ---
+  duration_ms: 1155.743918
+  type: 'suite'
+  location: '/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-order-labor-cancel/repair-order-labor-cancel.test.ts:1:245'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# [0mPOST /api/v1/auth/login [32m200[0m 419.115 ms - 1924[0m
+# [0mGET /api/v1/organizations/me [32m200[0m 45.295 ms - 121156[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 31.498 ms - 1594[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/customers [32m201[0m 49.955 ms - 487[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/vehicles [32m201[0m 47.246 ms - 558[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders [33m400[0m 33.969 ms - 1578[0m
+# Subtest: Repair order reopen guards integration
+    # Subtest: rejects reopening a repair order that is already IN_PROGRESS
+    not ok 1 - rejects reopening a repair order that is already IN_PROGRESS
+      ---
+      duration_ms: 682.23546
+      type: 'test'
+      location: '/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-order-reopen/repair-order-reopen-guards.test.ts:1:250'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        400 !== 201
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 201
+      actual: 400
+      operator: 'strictEqual'
+      stack: |-
+        createInProgressRepairOrderFixture (/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-order-work-status/helpers/in-progress-repair-order.fixture.ts:63:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async TestContext.<anonymous> (/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-order-reopen/repair-order-reopen-guards.test.ts:11:7)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    1..1
+not ok 26 - Repair order reopen guards integration
+  ---
+  duration_ms: 683.556111
+  type: 'suite'
+  location: '/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-order-reopen/repair-order-reopen-guards.test.ts:1:195'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# [0mPOST /api/v1/auth/login [32m200[0m 416.401 ms - 1924[0m
+# [0mGET /api/v1/organizations/me [32m200[0m 45.350 ms - 121156[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 35.328 ms - 1594[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/customers [32m201[0m 51.022 ms - 487[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/vehicles [32m201[0m 50.269 ms - 557[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders [33m400[0m 34.219 ms - 1578[0m
+# Subtest: Repair order reopen locked states integration
+    # Subtest: rejects reopening a CASHIERED repair order
+    not ok 1 - rejects reopening a CASHIERED repair order
+      ---
+      duration_ms: 688.661368
+      type: 'test'
+      location: '/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-order-reopen/repair-order-reopen-locked-states.test.ts:1:1295'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        400 !== 201
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 201
+      actual: 400
+      operator: 'strictEqual'
+      stack: |-
+        createInProgressRepairOrderFixture (/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-order-work-status/helpers/in-progress-repair-order.fixture.ts:63:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async moveRepairOrderToReadyForPickup (/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-order-reopen/repair-order-reopen-locked-states.test.ts:20:5)
+        async TestContext.<anonymous> (/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-order-reopen/repair-order-reopen-locked-states.test.ts:86:11)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+# [0mPOST /api/v1/auth/login [32m200[0m 268.667 ms - 1924[0m
+# [0mGET /api/v1/organizations/me [32m200[0m 27.977 ms - 121156[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 25.522 ms - 1594[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/customers [32m201[0m 37.729 ms - 487[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/vehicles [32m201[0m 73.564 ms - 558[0m
+--
+    not ok 2 - rejects reopening a PICKED_UP repair order
+      ---
+      duration_ms: 499.038594
+      type: 'test'
+      location: '/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-order-reopen/repair-order-reopen-locked-states.test.ts:1:1912'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        400 !== 201
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 201
+      actual: 400
+      operator: 'strictEqual'
+      stack: |-
+        createInProgressRepairOrderFixture (/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-order-work-status/helpers/in-progress-repair-order.fixture.ts:63:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async moveRepairOrderToReadyForPickup (/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-order-reopen/repair-order-reopen-locked-states.test.ts:20:5)
+        async TestContext.<anonymous> (/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-order-reopen/repair-order-reopen-locked-states.test.ts:135:11)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# [0mPOST /api/v1/auth/login [32m200[0m 268.265 ms - 1924[0m
+# [0mGET /api/v1/organizations/me [32m200[0m 24.397 ms - 121156[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 24.199 ms - 1594[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/customers [32m201[0m 40.307 ms - 487[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/vehicles [32m201[0m 43.085 ms - 557[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders [33m400[0m 32.441 ms - 1578[0m
+    # Subtest: rejects reopening a CLOSED repair order
+    not ok 3 - rejects reopening a CLOSED repair order
+      ---
+      duration_ms: 457.507391
+      type: 'test'
+      location: '/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-order-reopen/repair-order-reopen-locked-states.test.ts:1:2665'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        400 !== 201
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 201
+      actual: 400
+      operator: 'strictEqual'
+      stack: |-
+        createInProgressRepairOrderFixture (/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-order-work-status/helpers/in-progress-repair-order.fixture.ts:63:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async moveRepairOrderToReadyForPickup (/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-order-reopen/repair-order-reopen-locked-states.test.ts:20:5)
+        async TestContext.<anonymous> (/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-order-reopen/repair-order-reopen-locked-states.test.ts:193:11)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# [0mPOST /api/v1/auth/login [32m200[0m 267.010 ms - 1924[0m
+# [0mGET /api/v1/organizations/me [32m200[0m 26.219 ms - 121156[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 26.900 ms - 1594[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/customers [32m201[0m 37.163 ms - 487[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/vehicles [32m201[0m 38.084 ms - 557[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders [33m400[0m 31.259 ms - 1578[0m
+    # Subtest: rejects reopening a CANCELLED repair order
+    not ok 4 - rejects reopening a CANCELLED repair order
+      ---
+      duration_ms: 455.879854
+      type: 'test'
+      location: '/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-order-reopen/repair-order-reopen-locked-states.test.ts:1:3579'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        400 !== 201
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 201
+      actual: 400
+      operator: 'strictEqual'
+      stack: |-
+        createInProgressRepairOrderFixture (/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-order-work-status/helpers/in-progress-repair-order.fixture.ts:63:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async TestContext.<anonymous> (/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-order-reopen/repair-order-reopen-locked-states.test.ts:263:11)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..4
+not ok 27 - Repair order reopen locked states integration
+  ---
+  duration_ms: 2102.332474
+  type: 'suite'
+  location: '/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-order-reopen/repair-order-reopen-locked-states.test.ts:1:1233'
+  failureType: 'subtestsFailed'
+  error: '4 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# [0mPOST /api/v1/auth/login [32m200[0m 420.157 ms - 1924[0m
+# [0mGET /api/v1/organizations/me [32m200[0m 52.216 ms - 121156[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 30.431 ms - 1594[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/customers [32m201[0m 46.968 ms - 487[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/vehicles [32m201[0m 52.674 ms - 558[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders [33m400[0m 33.449 ms - 1578[0m
+# Subtest: Repair order reopen integration
+    # Subtest: reopens completed work back to IN_PROGRESS and records history
+    not ok 1 - reopens completed work back to IN_PROGRESS and records history
+      ---
+      duration_ms: 689.525326
+      type: 'test'
+      location: '/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-order-reopen/repair-order-reopen.test.ts:1:243'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        400 !== 201
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 201
+      actual: 400
+      operator: 'strictEqual'
+      stack: |-
+        createInProgressRepairOrderFixture (/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-order-work-status/helpers/in-progress-repair-order.fixture.ts:63:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async TestContext.<anonymous> (/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-order-reopen/repair-order-reopen.test.ts:11:7)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    1..1
+not ok 28 - Repair order reopen integration
+  ---
+  duration_ms: 690.806423
+  type: 'suite'
+  location: '/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-order-reopen/repair-order-reopen.test.ts:1:195'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..28
+# tests 84
+# suites 19
+# pass 62
+# fail 22
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 249429.049336

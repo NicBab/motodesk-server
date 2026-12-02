@@ -1,0 +1,213 @@
+TAP version 13
+# [0mPOST /api/v1/auth/login [32m200[0m 436.672 ms - 1924[0m
+# [0mGET /api/v1/organizations/me [32m200[0m 41.459 ms - 128787[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 32.111 ms - 1594[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/customers [32m201[0m 49.685 ms - 497[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/vehicles [32m201[0m 47.412 ms - 550[0m
+# (node:18953) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+# (Use `node --trace-deprecation ...` to show where the warning was created)
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders [32m201[0m 84.833 ms - 2237[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5ckslh0004mh40hs82zry8/approval/request [32m200[0m 118.443 ms - 4005[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5ckslh0004mh40hs82zry8/approval/approve [32m200[0m 102.256 ms - 6042[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/parts [32m201[0m 67.396 ms - 539[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5ckslh0004mh40hs82zry8/part-lines [32m201[0m 65.190 ms - 1127[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5ckslh0004mh40hs82zry8/parts-review/complete [33m400[0m 59.554 ms - 746[0m
+# [0mGET /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5ckslh0004mh40hs82zry8 [32m200[0m 61.675 ms - 7145[0m
+# Subtest: Repair Order parts review integration
+    # Subtest: rejects completion while a blocking part still needs review
+    ok 1 - rejects completion while a blocking part still needs review
+      ---
+      duration_ms: 1292.066992
+      type: 'test'
+      ...
+# [0mPOST /api/v1/auth/login [32m200[0m 269.900 ms - 1924[0m
+# [0mGET /api/v1/organizations/me [32m200[0m 30.529 ms - 128787[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 27.156 ms - 1594[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/customers [32m201[0m 37.284 ms - 497[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/vehicles [32m201[0m 40.087 ms - 547[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders [32m201[0m 68.682 ms - 2234[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5ckte0000fmh4008pt0x58/approval/request [32m200[0m 74.556 ms - 4002[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5ckte0000fmh4008pt0x58/approval/approve [32m200[0m 93.734 ms - 6039[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/parts [32m201[0m 47.803 ms - 536[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5ckte0000fmh4008pt0x58/part-lines [32m201[0m 60.299 ms - 1121[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5ckte0000fmh4008pt0x58/part-lines/cmx5cktm9000lmh40o8siv34a/to-be-ordered [32m200[0m 76.393 ms - 1122[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5ckte0000fmh4008pt0x58/parts-review/complete [32m200[0m 78.756 ms - 8138[0m
+# [0mGET /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5ckte0000fmh4008pt0x58 [32m200[0m 47.805 ms - 8138[0m
+    # Subtest: moves the repair order to WAITING_ON_PARTS when reviewed parts must be ordered
+    ok 2 - moves the repair order to WAITING_ON_PARTS when reviewed parts must be ordered
+      ---
+      duration_ms: 1013.522743
+      type: 'test'
+      ...
+# [0mPOST /api/v1/auth/login [32m200[0m 270.480 ms - 1924[0m
+# [0mGET /api/v1/organizations/me [32m200[0m 26.460 ms - 128787[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 26.491 ms - 1594[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/customers [32m201[0m 39.013 ms - 497[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/vehicles [32m201[0m 38.233 ms - 545[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders [32m201[0m 58.382 ms - 2232[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5cku5n000rmh40j6kq1tm9/approval/request [32m200[0m 72.675 ms - 4000[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5cku5n000rmh40j6kq1tm9/approval/approve [32m200[0m 78.591 ms - 6037[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/parts [32m201[0m 53.955 ms - 534[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5cku5n000rmh40j6kq1tm9/part-lines [32m201[0m 63.771 ms - 1117[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5cku5n000rmh40j6kq1tm9/part-lines/cmx5ckudk000ymh40qgd14fv4/allocate [32m200[0m 86.931 ms - 1114[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5cku5n000rmh40j6kq1tm9/part-lines/cmx5ckudk000ymh40qgd14fv4/pull [32m200[0m 83.805 ms - 1111[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5cku5n000rmh40j6kq1tm9/part-lines/cmx5ckudk000ymh40qgd14fv4/stage [32m200[0m 81.480 ms - 1111[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5cku5n000rmh40j6kq1tm9/parts-review/complete [32m200[0m 80.931 ms - 8115[0m
+# [0mGET /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5cku5n000rmh40j6kq1tm9 [32m200[0m 46.760 ms - 8115[0m
+    # Subtest: moves the repair order to READY_TO_WORK when all blocking parts are available from stock
+    ok 3 - moves the repair order to READY_TO_WORK when all blocking parts are available from stock
+      ---
+      duration_ms: 1168.074743
+      type: 'test'
+      ...
+# [0mPOST /api/v1/auth/login [32m200[0m 268.375 ms - 1924[0m
+# [0mGET /api/v1/organizations/me [32m200[0m 28.928 ms - 128787[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 26.618 ms - 1594[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/customers [32m201[0m 38.387 ms - 497[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/vehicles [32m201[0m 38.503 ms - 552[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders [32m201[0m 62.499 ms - 2239[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5ckv270015mh40zk62p10d/approval/request [32m200[0m 71.835 ms - 4007[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5ckv270015mh40zk62p10d/approval/approve [32m200[0m 95.071 ms - 6044[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/parts [32m201[0m 53.700 ms - 541[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5ckv270015mh40zk62p10d/part-lines [32m201[0m 57.845 ms - 1131[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5ckv270015mh40zk62p10d/part-lines/cmx5ckval001cmh40wmt26pwe/allocate [32m200[0m 87.303 ms - 1128[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5ckv270015mh40zk62p10d/part-lines/cmx5ckval001cmh40wmt26pwe/pull [33m400[0m 78.677 ms - 706[0m
+# [0mGET /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5ckv270015mh40zk62p10d/part-lines/cmx5ckval001cmh40wmt26pwe [32m200[0m 52.982 ms - 1128[0m
+    # Subtest: rejects pulling more inventory than is allocated to the repair order part line
+    ok 4 - rejects pulling more inventory than is allocated to the repair order part line
+      ---
+      duration_ms: 1020.094563
+      type: 'test'
+      ...
+# [0mPOST /api/v1/auth/login [32m200[0m 270.646 ms - 1924[0m
+# [0mGET /api/v1/organizations/me [32m200[0m 24.386 ms - 128787[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 24.321 ms - 1594[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/customers [32m201[0m 35.345 ms - 497[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/vehicles [32m201[0m 35.842 ms - 557[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders [32m201[0m 65.886 ms - 2244[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5ckvu9001imh40ayu2djdv/approval/request [32m200[0m 70.869 ms - 4012[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5ckvu9001imh40ayu2djdv/approval/approve [32m200[0m 83.040 ms - 6049[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/parts [32m201[0m 49.087 ms - 546[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5ckvu9001imh40ayu2djdv/part-lines [32m201[0m 64.875 ms - 1141[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5ckvu9001imh40ayu2djdv/part-lines/cmx5ckw2a001pmh40ge7xgw4k/allocate [32m200[0m 80.800 ms - 1138[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5ckvu9001imh40ayu2djdv/part-lines/cmx5ckw2a001pmh40ge7xgw4k/stage [33m400[0m 52.016 ms - 787[0m
+# [0mGET /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5ckvu9001imh40ayu2djdv/part-lines/cmx5ckw2a001pmh40ge7xgw4k [32m200[0m 45.665 ms - 1138[0m
+    # Subtest: rejects staging an allocated part before the full allocated quantity has been pulled
+    ok 5 - rejects staging an allocated part before the full allocated quantity has been pulled
+      ---
+      duration_ms: 957.767299
+      type: 'test'
+      ...
+    1..5
+ok 1 - Repair Order parts review integration
+  ---
+  duration_ms: 5452.665965
+  type: 'suite'
+  ...
+# [0mPOST /api/v1/auth/login [32m200[0m 430.271 ms - 1924[0m
+# [0mGET /api/v1/organizations/me [32m200[0m 41.795 ms - 128787[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 32.415 ms - 1594[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/customers [32m201[0m 51.914 ms - 490[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/vehicles [32m201[0m 55.017 ms - 539[0m
+# (node:18974) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+# (Use `node --trace-deprecation ...` to show where the warning was created)
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders [32m201[0m 89.891 ms - 2217[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/parts [32m201[0m 53.875 ms - 517[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5cl59v0004n2407suo7dan/part-lines [32m201[0m 92.113 ms - 1083[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5cl59v0004n2407suo7dan/part-lines/cmx5cl5ed0008n2405au7ja36/allocate [32m200[0m 107.348 ms - 1080[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5cl59v0004n2407suo7dan/part-lines/cmx5cl5ed0008n2405au7ja36/deallocate [32m200[0m 104.162 ms - 1080[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5cl59v0004n2407suo7dan/part-lines/cmx5cl5ed0008n2405au7ja36/deallocate [32m200[0m 96.003 ms - 1080[0m
+# [0mPATCH /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5cl59v0004n2407suo7dan/part-lines/cmx5cl5ed0008n2405au7ja36 [32m200[0m 76.570 ms - 1094[0m
+# [0mGET /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5cl59v0004n2407suo7dan/part-lines [32m200[0m 52.059 ms - 1096[0m
+# [0mDELETE /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5cl59v0004n2407suo7dan/part-lines/cmx5cl5ed0008n2405au7ja36 [32m200[0m 60.330 ms - 73[0m
+# Subtest: Repair Order Parts integration
+    # Subtest: creates, allocates, deallocates, updates, lists, and protects repair order part lines
+    ok 1 - creates, allocates, deallocates, updates, lists, and protects repair order part lines
+      ---
+      duration_ms: 1478.171754
+      type: 'test'
+      ...
+# [0mPOST /api/v1/auth/login [32m200[0m 272.831 ms - 1924[0m
+# [0mGET /api/v1/organizations/me [32m200[0m 26.371 ms - 128787[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 27.614 ms - 1594[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/customers [32m201[0m 38.296 ms - 490[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/vehicles [32m201[0m 41.262 ms - 542[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders [32m201[0m 70.176 ms - 2217[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/parts [32m201[0m 51.107 ms - 523[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5cl67a000gn240ehqtdnre/part-lines [32m201[0m 60.493 ms - 1094[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5cl67a000gn240ehqtdnre/part-lines/cmx5cl6as000kn240q83bl09k/allocate [32m200[0m 78.413 ms - 1091[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5cl67a000gn240ehqtdnre/part-lines/cmx5cl6as000kn240q83bl09k/issue [32m200[0m 82.201 ms - 1088[0m
+# [0mGET /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/parts/cmx5cl68y000in240t74bum5j [32m200[0m 35.547 ms - 523[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5cl67a000gn240ehqtdnre/part-lines/cmx5cl6as000kn240q83bl09k/issue [33m400[0m 50.468 ms - 776[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5cl67a000gn240ehqtdnre/part-lines/cmx5cl6as000kn240q83bl09k/issue [32m200[0m 100.307 ms - 1088[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5cl67a000gn240ehqtdnre/part-lines/cmx5cl6as000kn240q83bl09k/install [32m200[0m 75.539 ms - 1088[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5cl67a000gn240ehqtdnre/part-lines/cmx5cl6as000kn240q83bl09k/install [33m400[0m 52.964 ms - 764[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5cl67a000gn240ehqtdnre/part-lines/cmx5cl6as000kn240q83bl09k/install [32m200[0m 68.539 ms - 1091[0m
+# [0mGET /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/parts/cmx5cl68y000in240t74bum5j [32m200[0m 34.496 ms - 523[0m
+# [0mGET /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/parts/cmx5cl68y000in240t74bum5j/inventory/transactions [32m200[0m 47.833 ms - 4375[0m
+# [0mDELETE /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5cl67a000gn240ehqtdnre/part-lines/cmx5cl6as000kn240q83bl09k [33m400[0m 47.471 ms - 721[0m
+    # Subtest: issues allocated inventory and synchronizes the RO part line and inventory ledger
+    ok 2 - issues allocated inventory and synchronizes the RO part line and inventory ledger
+      ---
+      duration_ms: 1336.709522
+      type: 'test'
+      ...
+    1..2
+ok 2 - Repair Order Parts integration
+  ---
+  duration_ms: 2815.929998
+  type: 'suite'
+  ...
+# [0mPOST /api/v1/auth/login [32m200[0m 426.529 ms - 1924[0m
+# [0mGET /api/v1/organizations/me [32m200[0m 45.673 ms - 128787[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 46.167 ms - 1594[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/customers [32m201[0m 45.167 ms - 494[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/vehicles [32m201[0m 46.940 ms - 540[0m
+# (node:18981) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+# (Use `node --trace-deprecation ...` to show where the warning was created)
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders [32m201[0m 91.805 ms - 2225[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5clfvd0004n940z6uo75u8/status [32m200[0m 98.411 ms - 3961[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5clfvd0004n940z6uo75u8/status [32m200[0m 90.913 ms - 4926[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5clfvd0004n940z6uo75u8/status [32m200[0m 88.026 ms - 5898[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/parts [32m201[0m 50.724 ms - 518[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/parts [32m201[0m 48.345 ms - 518[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5clfvd0004n940z6uo75u8/part-lines [32m201[0m 68.903 ms - 1081[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5clfvd0004n940z6uo75u8/part-lines [32m201[0m 75.019 ms - 1081[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5clfvd0004n940z6uo75u8/part-lines/cmx5clg8w000bn940ylaatvh5/to-be-ordered [32m200[0m 80.019 ms - 1082[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5clfvd0004n940z6uo75u8/part-lines/cmx5clgb8000cn940mx7r9eyk/to-be-ordered [32m200[0m 69.471 ms - 1082[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/vendors [32m201[0m 49.837 ms - 518[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/purchase-orders [32m201[0m 97.398 ms - 4110[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/purchase-orders/cmx5clgjc000en940e3w5hsw8/order [32m200[0m 115.298 ms - 4122[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/purchase-orders/cmx5clgjc000en940e3w5hsw8/receive [32m200[0m 116.570 ms - 6728[0m
+# [0mGET /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5clfvd0004n940z6uo75u8 [32m200[0m 43.585 ms - 8004[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/purchase-orders/cmx5clgjc000en940e3w5hsw8/receive [32m200[0m 127.501 ms - 9336[0m
+# [0mGET /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5clfvd0004n940z6uo75u8 [32m200[0m 49.039 ms - 8005[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5clfvd0004n940z6uo75u8/part-lines/cmx5clg8w000bn940ylaatvh5/allocate [32m200[0m 75.653 ms - 1078[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5clfvd0004n940z6uo75u8/part-lines/cmx5clgb8000cn940mx7r9eyk/allocate [32m200[0m 95.078 ms - 1078[0m
+# [0mGET /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5clfvd0004n940z6uo75u8 [32m200[0m 49.238 ms - 8007[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5clfvd0004n940z6uo75u8/part-lines/cmx5clg8w000bn940ylaatvh5/pull [32m200[0m 80.597 ms - 1075[0m
+# [0mGET /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5clfvd0004n940z6uo75u8 [32m200[0m 45.978 ms - 8004[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5clfvd0004n940z6uo75u8/part-lines/cmx5clgb8000cn940mx7r9eyk/pull [32m200[0m 98.523 ms - 1075[0m
+# [0mGET /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5clfvd0004n940z6uo75u8 [32m200[0m 51.559 ms - 8307[0m
+# Subtest: Repair Order readiness integration
+    # Subtest: keeps an RO waiting after receipt and automatically moves it to READY_TO_WORK when all blocking parts are allocated and pulled
+    ok 1 - keeps an RO waiting after receipt and automatically moves it to READY_TO_WORK when all blocking parts are allocated and pulled
+      ---
+      duration_ms: 2633.162497
+      type: 'test'
+      ...
+    1..1
+ok 3 - Repair Order readiness integration
+  ---
+  duration_ms: 2633.954976
+  type: 'suite'
+  ...
+1..3
+# tests 8
+# suites 3
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 43815.610535

@@ -1,0 +1,341 @@
+    not ok 1 - rejects completion while a blocking part still needs review
+      ---
+      duration_ms: 1023.639252
+      type: 'test'
+      location: '/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-orders/repair-order-parts-review.test.ts:1:3111'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        400 !== 201
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 201
+      actual: 400
+      operator: 'strictEqual'
+      stack: |-
+        createPartsReviewFixture (/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-orders/repair-order-parts-review.test.ts:128:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async TestContext.<anonymous> (/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-orders/repair-order-parts-review.test.ts:178:21)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+# [0mPOST /api/v1/auth/login [32m200[0m 273.461 ms - 1924[0m
+# [0mGET /api/v1/organizations/me [32m200[0m 28.752 ms - 121156[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 27.646 ms - 1594[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/customers [32m201[0m 42.244 ms - 497[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/vehicles [32m201[0m 38.237 ms - 547[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders [32m201[0m 57.392 ms - 2234[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5bxxcj000d5d404uvcx9ju/approval/request [32m200[0m 91.484 ms - 4002[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5bxxcj000d5d404uvcx9ju/approval/approve [32m200[0m 94.840 ms - 6039[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/parts [33m400[0m 42.841 ms - 1578[0m
+    # Subtest: moves the repair order to WAITING_ON_PARTS when reviewed parts must be ordered
+    not ok 2 - moves the repair order to WAITING_ON_PARTS when reviewed parts must be ordered
+      ---
+      duration_ms: 739.964305
+      type: 'test'
+      location: '/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-orders/repair-order-parts-review.test.ts:1:4010'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        400 !== 201
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 201
+      actual: 400
+      operator: 'strictEqual'
+      stack: |-
+        createPartsReviewFixture (/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-orders/repair-order-parts-review.test.ts:128:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async TestContext.<anonymous> (/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-orders/repair-order-parts-review.test.ts:221:21)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# [0mPOST /api/v1/auth/login [32m200[0m 269.724 ms - 1924[0m
+# [0mGET /api/v1/organizations/me [32m200[0m 23.725 ms - 121156[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 25.670 ms - 1594[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/customers [32m201[0m 36.325 ms - 497[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/vehicles [32m201[0m 39.306 ms - 545[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders [32m201[0m 62.366 ms - 2232[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5bxxwu000m5d40jtvki0tn/approval/request [32m200[0m 74.272 ms - 4000[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5bxxwu000m5d40jtvki0tn/approval/approve [32m200[0m 86.934 ms - 6037[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/parts [33m400[0m 38.994 ms - 1578[0m
+    # Subtest: moves the repair order to READY_TO_WORK when all blocking parts are available from stock
+    not ok 3 - moves the repair order to READY_TO_WORK when all blocking parts are available from stock
+      ---
+      duration_ms: 703.259571
+      type: 'test'
+      location: '/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-orders/repair-order-parts-review.test.ts:1:5535'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        400 !== 201
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 201
+      actual: 400
+      operator: 'strictEqual'
+      stack: |-
+        createPartsReviewFixture (/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-orders/repair-order-parts-review.test.ts:128:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async TestContext.<anonymous> (/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-orders/repair-order-parts-review.test.ts:286:21)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# [0mPOST /api/v1/auth/login [32m200[0m 266.154 ms - 1924[0m
+# [0mGET /api/v1/organizations/me [32m200[0m 22.134 ms - 121156[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 22.968 ms - 1594[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/customers [32m201[0m 33.982 ms - 497[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/vehicles [32m201[0m 36.140 ms - 552[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders [32m201[0m 59.731 ms - 2239[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5bxyfs000v5d404kjtfvsp/approval/request [32m200[0m 84.483 ms - 4007[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5bxyfs000v5d404kjtfvsp/approval/approve [32m200[0m 82.172 ms - 6044[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/parts [33m400[0m 27.921 ms - 1578[0m
+    # Subtest: rejects pulling more inventory than is allocated to the repair order part line
+    not ok 4 - rejects pulling more inventory than is allocated to the repair order part line
+      ---
+      duration_ms: 675.813357
+      type: 'test'
+      location: '/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-orders/repair-order-parts-review.test.ts:1:7763'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        400 !== 201
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 201
+      actual: 400
+      operator: 'strictEqual'
+      stack: |-
+        createPartsReviewFixture (/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-orders/repair-order-parts-review.test.ts:128:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async TestContext.<anonymous> (/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-orders/repair-order-parts-review.test.ts:385:21)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# [0mPOST /api/v1/auth/login [32m200[0m 269.443 ms - 1924[0m
+# [0mGET /api/v1/organizations/me [32m200[0m 27.097 ms - 121156[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 23.058 ms - 1594[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/customers [32m201[0m 38.019 ms - 497[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/vehicles [32m201[0m 40.303 ms - 557[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders [32m201[0m 58.014 ms - 2244[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5bxyyx00145d40eqs12yai/approval/request [32m200[0m 69.783 ms - 4012[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5bxyyx00145d40eqs12yai/approval/approve [32m200[0m 76.800 ms - 6049[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/parts [33m400[0m 32.936 ms - 1578[0m
+    # Subtest: rejects staging an allocated part before the full allocated quantity has been pulled
+    not ok 5 - rejects staging an allocated part before the full allocated quantity has been pulled
+      ---
+      duration_ms: 672.323593
+      type: 'test'
+      location: '/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-orders/repair-order-parts-review.test.ts:1:9024'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        400 !== 201
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 201
+      actual: 400
+      operator: 'strictEqual'
+      stack: |-
+        createPartsReviewFixture (/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-orders/repair-order-parts-review.test.ts:128:10)
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async TestContext.<anonymous> (/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-orders/repair-order-parts-review.test.ts:442:21)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..5
+not ok 12 - Repair Order parts review integration
+  ---
+  duration_ms: 3816.260857
+  type: 'suite'
+  location: '/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-orders/repair-order-parts-review.test.ts:1:3057'
+  failureType: 'subtestsFailed'
+  error: '5 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# [0mPOST /api/v1/auth/login [32m200[0m 420.814 ms - 1924[0m
+# [0mGET /api/v1/organizations/me [32m200[0m 53.153 ms - 121156[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 33.155 ms - 1594[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/customers [32m201[0m 48.027 ms - 490[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/vehicles [32m201[0m 44.452 ms - 539[0m
+# (node:15751) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+# (Use `node --trace-deprecation ...` to show where the warning was created)
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders [32m201[0m 86.751 ms - 2217[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/parts [33m400[0m 34.506 ms - 1578[0m
+# Subtest: Repair Order Parts integration
+    # Subtest: creates, allocates, deallocates, updates, lists, and protects repair order part lines
+    not ok 1 - creates, allocates, deallocates, updates, lists, and protects repair order part lines
+      ---
+      duration_ms: 783.137711
+      type: 'test'
+      location: '/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-orders/repair-order-parts.test.ts:1:272'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        400 !== 201
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 201
+      actual: 400
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-orders/repair-order-parts.test.ts:65:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+# [0mPOST /api/v1/auth/login [32m200[0m 266.744 ms - 1924[0m
+# [0mGET /api/v1/organizations/me [32m200[0m 25.428 ms - 121156[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 23.147 ms - 1594[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/customers [32m201[0m 40.007 ms - 490[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/vehicles [32m201[0m 43.663 ms - 542[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders [32m201[0m 63.172 ms - 2217[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/parts [33m400[0m 34.818 ms - 1578[0m
+    # Subtest: issues allocated inventory and synchronizes the RO part line and inventory ledger
+    not ok 2 - issues allocated inventory and synchronizes the RO part line and inventory ledger
+      ---
+      duration_ms: 531.419751
+      type: 'test'
+      location: '/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-orders/repair-order-parts.test.ts:1:4042'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        400 !== 201
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 201
+      actual: 400
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-orders/repair-order-parts.test.ts:221:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..2
+not ok 13 - Repair Order Parts integration
+  ---
+  duration_ms: 1315.842558
+  type: 'suite'
+  location: '/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-orders/repair-order-parts.test.ts:1:225'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# [0mPOST /api/v1/auth/login [32m200[0m 414.603 ms - 1924[0m
+# [0mGET /api/v1/organizations/me [32m200[0m 42.852 ms - 121156[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 28.213 ms - 1594[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/customers [32m201[0m 42.952 ms - 483[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/vehicles [32m201[0m 41.968 ms - 534[0m
+# (node:15758) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+# (Use `node --trace-deprecation ...` to show where the warning was created)
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders [32m201[0m 87.416 ms - 2202[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5byhjb00045q40094685xo/status [32m200[0m 95.253 ms - 3899[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5byhjb00045q40094685xo/status [32m200[0m 90.949 ms - 4843[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5byhjb00045q40094685xo/status [32m200[0m 77.776 ms - 5783[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5byhjb00045q40094685xo/status [32m200[0m 67.266 ms - 6727[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5byhjb00045q40094685xo/quality-check/begin [32m200[0m 67.700 ms - 7696[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5byhjb00045q40094685xo/quality-check/pass [32m200[0m 86.999 ms - 8654[0m
+# Subtest: Repair Order quality check integration
+    # Subtest: begins and passes quality check, moving the repair order to READY_FOR_PICKUP
+    ok 1 - begins and passes quality check, moving the repair order to READY_FOR_PICKUP
+      ---
+      duration_ms: 1232.094685
+      type: 'test'
+      ...
+# [0mPOST /api/v1/auth/login [32m200[0m 272.217 ms - 1924[0m
+# [0mGET /api/v1/organizations/me [32m200[0m 23.653 ms - 121156[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 24.569 ms - 1594[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/customers [32m201[0m 37.672 ms - 483[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/vehicles [32m201[0m 40.349 ms - 539[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders [32m201[0m 65.751 ms - 2207[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5byibl000g5q40fggp329r/status [32m200[0m 73.555 ms - 3904[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5byibl000g5q40fggp329r/status [32m200[0m 67.775 ms - 4848[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5byibl000g5q40fggp329r/status [32m200[0m 81.455 ms - 5788[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5byibl000g5q40fggp329r/status [32m200[0m 62.524 ms - 6732[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5byibl000g5q40fggp329r/quality-check/begin [32m200[0m 84.120 ms - 7696[0m
+--
+    not ok 1 - keeps an RO waiting after receipt and automatically moves it to READY_TO_WORK when all blocking parts are allocated and pulled
+      ---
+      duration_ms: 1038.830689
+      type: 'test'
+      location: '/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-orders/repair-order-readiness.test.ts:1:276'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        400 !== 201
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 201
+      actual: 400
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-orders/repair-order-readiness.test.ts:143:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    1..1
+not ok 15 - Repair Order readiness integration
+  ---
+  duration_ms: 1040.139779
+  type: 'suite'
+  location: '/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-orders/repair-order-readiness.test.ts:1:225'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# [0mPOST /api/v1/auth/login [32m200[0m 419.783 ms - 1924[0m
+# [0mGET /api/v1/organizations/me [32m200[0m 47.922 ms - 121156[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 30.734 ms - 1594[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/customers [32m201[0m 45.963 ms - 493[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/vehicles [32m201[0m 50.384 ms - 539[0m
+# (node:15770) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+# (Use `node --trace-deprecation ...` to show where the warning was created)
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders [32m201[0m 92.951 ms - 2234[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5bz0wx00046240x3gg6mgv/status [32m200[0m 99.239 ms - 3961[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5bz0wx00046240x3gg6mgv/status [32m200[0m 95.128 ms - 4940[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5bz0wx00046240x3gg6mgv/status [33m400[0m 69.931 ms - 731[0m
+# [0mGET /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5bz0wx00046240x3gg6mgv [32m200[0m 62.003 ms - 4940[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5bz0wx00046240x3gg6mgv/status [32m200[0m 65.616 ms - 5907[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5bz0wx00046240x3gg6mgv/status [32m200[0m 72.535 ms - 6880[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5bz0wx00046240x3gg6mgv/status [32m200[0m 69.013 ms - 7838[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5bz0wx00046240x3gg6mgv/status [32m200[0m 67.310 ms - 8811[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5bz0wx00046240x3gg6mgv/status [32m200[0m 74.085 ms - 9790[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5bz0wx00046240x3gg6mgv/status [32m200[0m 64.452 ms - 10769[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5bz0wx00046240x3gg6mgv/status [32m200[0m 71.380 ms - 11757[0m
+# [0mGET /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5bz0wx00046240x3gg6mgv [32m200[0m 54.551 ms - 11757[0m
+# Subtest: Repair Order workflow integration
+    # Subtest: follows the valid service-bay workflow and rejects an invalid status jump
+    ok 1 - follows the valid service-bay workflow and rejects an invalid status jump
+      ---
+      duration_ms: 1670.824249
+      type: 'test'
+      ...
+    1..1
+ok 16 - Repair Order workflow integration
+  ---
+  duration_ms: 1671.632403
+  type: 'suite'

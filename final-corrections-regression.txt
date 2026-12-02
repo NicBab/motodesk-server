@@ -1,0 +1,396 @@
+TAP version 13
+# [0mPOST /api/v1/auth/login [32m200[0m 426.183 ms - 1924[0m
+# [0mGET /api/v1/organizations/me [32m200[0m 41.521 ms - 134017[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 30.594 ms - 1594[0m
+# [0mPATCH /api/v1/organizations/cmsqwixti0001td40tmaqsb9y [32m200[0m 90.461 ms - 332[0m
+# (node:21896) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+# (Use `node --trace-deprecation ...` to show where the warning was created)
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders [32m201[0m 72.471 ms - 2274[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders [32m201[0m 58.747 ms - 2274[0m
+# [0mPATCH /api/v1/organizations/cmsqwixti0001td40tmaqsb9y [32m200[0m 71.114 ms - 333[0m
+# [0mGET /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5dtm610005w84021xaztlj [32m200[0m 64.638 ms - 3038[0m
+# [0mGET /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5dtm7t0007w840xsvc52ib [32m200[0m 64.950 ms - 3038[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders [32m201[0m 83.957 ms - 2275[0m
+# Subtest: Company financial settings integration
+    # Subtest: updates open repair orders, preserves finalized repair orders, and applies current rates to new repair orders
+    ok 1 - updates open repair orders, preserves finalized repair orders, and applies current rates to new repair orders
+      ---
+      duration_ms: 1097.647583
+      type: 'test'
+      ...
+    1..1
+ok 1 - Company financial settings integration
+  ---
+  duration_ms: 1098.518001
+  type: 'suite'
+  ...
+# [0mPOST /api/v1/auth/login [32m200[0m 302.234 ms - 1991[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 43.047 ms - 1629[0m
+# [0mPOST /api/v1/organizations/cmx5dtv7y0001wk40q0dyggut/memberships [32m201[0m 119.948 ms - 626[0m
+# Subtest: Membership and invitation audit integration
+    # Subtest: records membership creation
+    ok 1 - records membership creation
+      ---
+      duration_ms: 1147.90908
+      type: 'test'
+      ...
+# [0mPOST /api/v1/auth/login [32m200[0m 267.159 ms - 1991[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 23.290 ms - 1629[0m
+# [0mPOST /api/v1/organizations/cmx5dtw0q000pwk40vxctrlcq/memberships [32m201[0m 91.973 ms - 626[0m
+# [0mPATCH /api/v1/organizations/cmx5dtw0q000pwk40vxctrlcq/memberships/cmx5dtwim000vwk4010eux4nr [32m200[0m 97.753 ms - 629[0m
+    # Subtest: records membership suspension
+    ok 2 - records membership suspension
+      ---
+      duration_ms: 1027.643261
+      type: 'test'
+      ...
+# [0mPOST /api/v1/auth/login [32m200[0m 268.681 ms - 1991[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 26.649 ms - 1629[0m
+# [0mPOST /api/v1/organizations/cmx5dtwta001ewk40uerwmy79/membership-invitations [32m201[0m 303.869 ms - 547[0m
+    # Subtest: records membership invitation creation
+    ok 3 - records membership invitation creation
+      ---
+      duration_ms: 1151.301094
+      type: 'test'
+      ...
+# [0mPOST /api/v1/auth/login [32m200[0m 270.556 ms - 1991[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 23.343 ms - 1629[0m
+# [0mPOST /api/v1/organizations/cmx5dtxpc001nwk4090n71a9r/membership-invitations [32m201[0m 170.355 ms - 556[0m
+# [0mDELETE /api/v1/organizations/cmx5dtxpc001nwk4090n71a9r/membership-invitations/cmx5dty7g001twk409qocshdr [32m200[0m 55.692 ms - 454[0m
+    # Subtest: records membership invitation revocation
+    ok 4 - records membership invitation revocation
+      ---
+      duration_ms: 1078.034181
+      type: 'test'
+      ...
+# [0mPOST /api/v1/auth/login [32m200[0m 266.780 ms - 1991[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 29.158 ms - 1629[0m
+# [0mPOST /api/v1/organizations/cmx5dtyja001xwk40wemg1kxq/membership-invitations [32m201[0m 155.734 ms - 551[0m
+# [0mPOST /api/v1/auth/login [32m200[0m 268.228 ms - 478[0m
+# [0mPOST /api/v1/auth/accept-membership-invitation [32m200[0m 113.158 ms - 699[0m
+    # Subtest: records membership invitation acceptance
+    ok 5 - records membership invitation acceptance
+      ---
+      duration_ms: 1387.869698
+      type: 'test'
+      ...
+    1..5
+ok 2 - Membership and invitation audit integration
+  ---
+  duration_ms: 5794.607272
+  type: 'suite'
+  ...
+# [0mPOST /api/v1/auth/login [32m200[0m 308.309 ms - 1991[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 44.027 ms - 1629[0m
+# [0mGET /api/v1/organizations/cmx5du86l0001wu40stc8r1xc/memberships?status=SUSPENDED&page=1&pageSize=100 [32m200[0m 68.471 ms - 484[0m
+# Subtest: Membership listing filters integration
+    # Subtest: filters memberships by status
+    ok 1 - filters memberships by status
+      ---
+      duration_ms: 886.384232
+      type: 'test'
+      ...
+# [0mPOST /api/v1/auth/login [32m200[0m 274.886 ms - 1991[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 27.194 ms - 1629[0m
+# [0mGET /api/v1/organizations/cmx5du8s3000bwu40q23ev5o3/memberships?role=PARTS&page=1&pageSize=100 [32m200[0m 50.236 ms - 471[0m
+    # Subtest: filters memberships by role
+    ok 2 - filters memberships by role
+      ---
+      duration_ms: 683.330688
+      type: 'test'
+      ...
+# [0mPOST /api/v1/auth/login [32m200[0m 273.767 ms - 1991[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 27.992 ms - 1629[0m
+# [0mGET /api/v1/organizations/cmx5du9b3000lwu40r9sbxw2y/memberships?search=uniquefirst&page=1&pageSize=100 [32m200[0m 48.213 ms - 471[0m
+# [0mGET /api/v1/organizations/cmx5du9b3000lwu40r9sbxw2y/memberships?search=uniquelast&page=1&pageSize=100 [32m200[0m 37.455 ms - 468[0m
+# [0mGET /api/v1/organizations/cmx5du9b3000lwu40r9sbxw2y/memberships?search=unique-email-search&page=1&pageSize=100 [32m200[0m 42.189 ms - 475[0m
+    # Subtest: searches memberships by first name, last name, and email
+    ok 3 - searches memberships by first name, last name, and email
+      ---
+      duration_ms: 777.048816
+      type: 'test'
+      ...
+# [0mPOST /api/v1/auth/login [32m200[0m 269.045 ms - 1991[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 22.626 ms - 1629[0m
+# [0mGET /api/v1/organizations/cmx5du9wo000xwu40fnb7ognf/memberships?status=ACTIVE&role=TECHNICIAN&search=combined&page=1&pageSize=1 [32m200[0m 41.598 ms - 471[0m
+    # Subtest: combines status, role, and search filters while preserving pagination totals
+    ok 4 - combines status, role, and search filters while preserving pagination totals
+      ---
+      duration_ms: 701.493232
+      type: 'test'
+      ...
+    1..4
+ok 3 - Membership listing filters integration
+  ---
+  duration_ms: 3049.449425
+  type: 'suite'
+  ...
+# [0mPOST /api/v1/auth/login [32m200[0m 427.859 ms - 1924[0m
+# [0mGET /api/v1/organizations/me [32m200[0m 52.653 ms - 134018[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 31.980 ms - 1594[0m
+# [0mPOST /api/v1/organizations [32m201[0m 39.809 ms - 332[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 28.171 ms - 1610[0m
+# [0mDELETE /api/v1/organizations/cmx5duj7h0002x140wgzm55os [32m200[0m 43.097 ms - 334[0m
+# Subtest: Organization archive integration
+    # Subtest: archives an active organization and records the audit event
+    ok 1 - archives an active organization and records the audit event
+      ---
+      duration_ms: 705.099441
+      type: 'test'
+      ...
+# [0mPOST /api/v1/auth/login [32m200[0m 269.302 ms - 1924[0m
+# [0mGET /api/v1/organizations/me [32m200[0m 32.834 ms - 134018[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 28.257 ms - 1594[0m
+# [0mPOST /api/v1/organizations [32m201[0m 31.913 ms - 332[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 25.502 ms - 1610[0m
+# [0mDELETE /api/v1/organizations/cmx5dujlc000ax140qiyi8dfj [33m403[0m 22.893 ms - 653[0m
+    # Subtest: requires recent authentication before archiving an organization
+    ok 2 - requires recent authentication before archiving an organization
+      ---
+      duration_ms: 471.013959
+      type: 'test'
+      ...
+# [0mPOST /api/v1/auth/login [32m200[0m 272.790 ms - 1924[0m
+# [0mGET /api/v1/organizations/me [32m200[0m 59.686 ms - 134449[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 24.036 ms - 1594[0m
+# [0mPOST /api/v1/organizations [32m201[0m 34.020 ms - 332[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 28.311 ms - 1610[0m
+# [0mGET /api/v1/organizations/me [32m200[0m 27.924 ms - 134880[0m
+# [0mDELETE /api/v1/organizations/cmx5dujz0000hx140pp1xa7ts [32m200[0m 31.076 ms - 334[0m
+# [0mGET /api/v1/organizations/me [32m200[0m 25.238 ms - 134449[0m
+    # Subtest: removes an archived organization from the current user organization list
+    ok 3 - removes an archived organization from the current user organization list
+      ---
+      duration_ms: 551.192365
+      type: 'test'
+      ...
+# [0mPOST /api/v1/auth/login [32m200[0m 269.417 ms - 1924[0m
+# [0mGET /api/v1/organizations/me [32m200[0m 27.750 ms - 134449[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 24.778 ms - 1594[0m
+# [0mPOST /api/v1/organizations [32m201[0m 33.554 ms - 332[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 25.358 ms - 1610[0m
+# [0mDELETE /api/v1/organizations/cmx5dukdf000px140t0hp4d3u [32m200[0m 30.568 ms - 334[0m
+# [0mPATCH /api/v1/organizations/cmx5dukdf000px140t0hp4d3u [33m403[0m 13.683 ms - 1473[0m
+    # Subtest: rejects updating an archived organization
+    ok 4 - rejects updating an archived organization
+      ---
+      duration_ms: 470.469989
+      type: 'test'
+      ...
+# [0mPOST /api/v1/auth/login [32m200[0m 267.983 ms - 1924[0m
+# [0mGET /api/v1/organizations/me [32m200[0m 27.430 ms - 134449[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 24.553 ms - 1594[0m
+# [0mPOST /api/v1/organizations [32m201[0m 34.796 ms - 332[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 24.778 ms - 1610[0m
+# [0mDELETE /api/v1/organizations/cmx5dukqd000xx140wgsodj6o [32m200[0m 33.018 ms - 334[0m
+# [0mDELETE /api/v1/organizations/cmx5dukqd000xx140wgsodj6o [33m403[0m 14.676 ms - 1473[0m
+    # Subtest: rejects a second archive attempt
+    ok 5 - rejects a second archive attempt
+      ---
+      duration_ms: 468.902081
+      type: 'test'
+      ...
+# [0mPOST /api/v1/auth/login [32m200[0m 271.840 ms - 1924[0m
+# [0mGET /api/v1/organizations/me [32m200[0m 28.295 ms - 134449[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 25.004 ms - 1594[0m
+# [0mPOST /api/v1/organizations [32m201[0m 32.560 ms - 332[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 26.317 ms - 1610[0m
+# [0mGET /api/v1/organizations/cmx5dul3j0015x140rd1v9jcp [32m200[0m 20.165 ms - 332[0m
+# [0mDELETE /api/v1/organizations/cmx5dul3j0015x140rd1v9jcp [32m200[0m 31.641 ms - 334[0m
+# [0mGET /api/v1/organizations/cmx5dul3j0015x140rd1v9jcp [33m403[0m 13.423 ms - 1473[0m
+    # Subtest: rejects organization scoped access after the organization is archived
+    ok 6 - rejects organization scoped access after the organization is archived
+      ---
+      duration_ms: 494.531169
+      type: 'test'
+      ...
+    1..6
+ok 4 - Organization archive integration
+  ---
+  duration_ms: 3162.413402
+  type: 'suite'
+  ...
+# [0mPOST /api/v1/auth/login [32m200[0m 418.272 ms - 1924[0m
+# [0mGET /api/v1/organizations/me [32m200[0m 45.866 ms - 134449[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 33.183 ms - 1594[0m
+# [0mPOST /api/v1/organizations [32m201[0m 42.878 ms - 342[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 29.446 ms - 1615[0m
+# [0mPOST /api/v1/organizations/cmx5duu360002xb40uizk1wwo/transfer-ownership [32m200[0m 92.481 ms - 528[0m
+# Subtest: Organization ownership transfer integration
+    # Subtest: transfers ownership to an active membership and synchronizes both permission sets
+    ok 1 - transfers ownership to an active membership and synchronizes both permission sets
+      ---
+      duration_ms: 791.231516
+      type: 'test'
+      ...
+# [0mPOST /api/v1/auth/login [32m200[0m 267.623 ms - 1924[0m
+# [0mGET /api/v1/organizations/me [32m200[0m 31.849 ms - 134890[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 25.336 ms - 1594[0m
+# [0mPOST /api/v1/organizations [32m201[0m 32.525 ms - 344[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 27.243 ms - 1616[0m
+# [0mPOST /api/v1/organizations/cmx5duuji005qxb40ev96okv6/transfer-ownership [33m403[0m 24.631 ms - 653[0m
+    # Subtest: requires recent authentication before transferring organization ownership
+    ok 2 - requires recent authentication before transferring organization ownership
+      ---
+      duration_ms: 492.682914
+      type: 'test'
+      ...
+# [0mPOST /api/v1/auth/login [32m200[0m 269.366 ms - 1924[0m
+# [0mGET /api/v1/organizations/me [32m200[0m 27.152 ms - 135333[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 26.234 ms - 1594[0m
+# [0mPOST /api/v1/organizations [32m201[0m 32.468 ms - 342[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 27.499 ms - 1615[0m
+# [0mPOST /api/v1/organizations/cmx5duux5007gxb402oli8vep/transfer-ownership [33m400[0m 25.430 ms - 1688[0m
+    # Subtest: rejects transferring ownership to the current owner
+    ok 3 - rejects transferring ownership to the current owner
+      ---
+      duration_ms: 451.243563
+      type: 'test'
+      ...
+# [0mPOST /api/v1/auth/login [32m200[0m 266.050 ms - 1924[0m
+# [0mGET /api/v1/organizations/me [32m200[0m 28.377 ms - 135774[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 26.253 ms - 1594[0m
+# [0mPOST /api/v1/organizations [32m201[0m 34.434 ms - 344[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 26.383 ms - 1616[0m
+# [0mPOST /api/v1/organizations/cmx5duv9k007nxb40394r1je6/transfer-ownership [33m409[0m 26.411 ms - 706[0m
+    # Subtest: rejects transferring ownership to a suspended membership
+    ok 4 - rejects transferring ownership to a suspended membership
+      ---
+      duration_ms: 492.710287
+      type: 'test'
+      ...
+# [0mPOST /api/v1/auth/login [32m200[0m 265.390 ms - 1924[0m
+# [0mGET /api/v1/organizations/me [32m200[0m 24.488 ms - 136217[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 25.263 ms - 1594[0m
+# [0mPOST /api/v1/organizations [32m201[0m 34.014 ms - 344[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 29.875 ms - 1616[0m
+# [0mPOST /api/v1/organizations/cmx5duvn4007wxb40mw6wchp2/transfer-ownership [33m409[0m 26.031 ms - 706[0m
+    # Subtest: rejects transferring ownership to a removed membership
+    ok 5 - rejects transferring ownership to a removed membership
+      ---
+      duration_ms: 458.248286
+      type: 'test'
+      ...
+    1..5
+ok 5 - Organization ownership transfer integration
+  ---
+  duration_ms: 2687.341135
+  type: 'suite'
+  ...
+# [0mPOST /api/v1/auth/login [32m200[0m 424.586 ms - 1924[0m
+# [0mGET /api/v1/organizations/me [32m200[0m 51.358 ms - 136660[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 31.543 ms - 1594[0m
+# [0mGET /api/v1/organizations/cmsqwixti0001td40tmaqsb9y [32m200[0m 30.040 ms - 333[0m
+# [0mPATCH /api/v1/organizations/cmsqwixti0001td40tmaqsb9y [32m200[0m 40.437 ms - 333[0m
+# [0mGET /api/v1/organizations/cmsqwixti0001td40tmaqsb9y [32m200[0m 22.198 ms - 333[0m
+# [0mGET /api/v1/organizations/me [32m200[0m 30.221 ms - 136660[0m
+# [0mPATCH /api/v1/organizations/cmsqwixti0001td40tmaqsb9y [32m200[0m 32.898 ms - 333[0m
+# Subtest: Appearance settings integration
+    # Subtest: updates and persists the organization application theme
+    ok 1 - updates and persists the organization application theme
+      ---
+      duration_ms: 724.479486
+      type: 'test'
+      ...
+# [0mPOST /api/v1/auth/login [32m200[0m 268.444 ms - 1924[0m
+# [0mGET /api/v1/organizations/me [32m200[0m 26.967 ms - 136660[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 25.603 ms - 1594[0m
+# [0mGET /api/v1/organizations/cmsqwixti0001td40tmaqsb9y [32m200[0m 23.874 ms - 333[0m
+# [0mPATCH /api/v1/organizations/cmsqwixti0001td40tmaqsb9y [32m200[0m 33.253 ms - 334[0m
+# [0mPATCH /api/v1/organizations/cmsqwixti0001td40tmaqsb9y [32m200[0m 36.079 ms - 333[0m
+# [0mPATCH /api/v1/organizations/cmsqwixti0001td40tmaqsb9y [32m200[0m 32.487 ms - 331[0m
+# [0mPATCH /api/v1/organizations/cmsqwixti0001td40tmaqsb9y [32m200[0m 32.750 ms - 332[0m
+# [0mPATCH /api/v1/organizations/cmsqwixti0001td40tmaqsb9y [32m200[0m 36.289 ms - 333[0m
+    # Subtest: accepts every supported application theme
+    ok 2 - accepts every supported application theme
+      ---
+      duration_ms: 552.380136
+      type: 'test'
+      ...
+# [0mPOST /api/v1/auth/login [32m200[0m 269.789 ms - 1924[0m
+# [0mGET /api/v1/organizations/me [32m200[0m 26.092 ms - 136660[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 24.178 ms - 1594[0m
+# [0mPATCH /api/v1/organizations/cmsqwixti0001td40tmaqsb9y [33m400[0m 21.194 ms - 187[0m
+    # Subtest: rejects an unsupported application theme
+    ok 3 - rejects an unsupported application theme
+      ---
+      duration_ms: 362.357266
+      type: 'test'
+      ...
+    1..3
+ok 6 - Appearance settings integration
+  ---
+  duration_ms: 1640.273129
+  type: 'suite'
+  ...
+# [0mPOST /api/v1/auth/login [32m200[0m 301.090 ms - 1991[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 42.337 ms - 1629[0m
+# [0mPOST /api/v1/organizations/cmx5dve4g0001xo400p4v3s0d/employees [32m201[0m 64.164 ms - 504[0m
+# [0mPOST /api/v1/organizations/cmx5dve4g0001xo400p4v3s0d/employees [32m201[0m 48.989 ms - 512[0m
+# [0mPOST /api/v1/organizations/cmx5dve4g0001xo400p4v3s0d/time-clock/entries/manual [32m201[0m 74.581 ms - 1020[0m
+# [0mPOST /api/v1/organizations/cmx5dve4g0001xo400p4v3s0d/time-clock/entries/manual [32m201[0m 66.262 ms - 1020[0m
+# [0mPOST /api/v1/organizations/cmx5dve4g0001xo400p4v3s0d/time-clock/entries/manual [32m201[0m 63.271 ms - 1031[0m
+# [0mGET /api/v1/organizations/cmx5dve4g0001xo400p4v3s0d/time-clock/report?range=WEEKLY&anchorDate=2026-09-02T12%3A00%3A00.000Z&includeInactive=false [32m200[0m 70.533 ms - 3804[0m
+# Subtest: Time and Attendance reporting integration
+    # Subtest: returns weekly organization attendance totals and employee summaries
+    ok 1 - returns weekly organization attendance totals and employee summaries
+      ---
+      duration_ms: 1175.655257
+      type: 'test'
+      ...
+# [0mPOST /api/v1/auth/login [32m200[0m 272.344 ms - 1991[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 24.488 ms - 1629[0m
+# [0mPOST /api/v1/organizations/cmx5dvey0000fxo40vdvb16pw/employees [32m201[0m 43.023 ms - 501[0m
+# [0mPOST /api/v1/organizations/cmx5dvey0000fxo40vdvb16pw/employees [32m201[0m 39.885 ms - 498[0m
+# [0mPOST /api/v1/organizations/cmx5dvey0000fxo40vdvb16pw/time-clock/entries/manual [32m201[0m 65.749 ms - 1007[0m
+# [0mPOST /api/v1/organizations/cmx5dvey0000fxo40vdvb16pw/time-clock/entries/manual [32m201[0m 58.560 ms - 1004[0m
+# [0mPOST /api/v1/organizations/cmx5dvey0000fxo40vdvb16pw/time-clock/entries/manual [32m201[0m 60.702 ms - 1007[0m
+# [0mGET /api/v1/organizations/cmx5dvey0000fxo40vdvb16pw/time-clock/report?range=DAILY&anchorDate=2026-09-15T12%3A00%3A00.000Z&includeInactive=false [32m200[0m 58.359 ms - 1758[0m
+# [0mGET /api/v1/organizations/cmx5dvey0000fxo40vdvb16pw/time-clock/report?range=MONTHLY&anchorDate=2026-09-15T12%3A00%3A00.000Z&includeInactive=false [32m200[0m 52.942 ms - 2747[0m
+# [0mGET /api/v1/organizations/cmx5dvey0000fxo40vdvb16pw/time-clock/report?range=ANNUAL&anchorDate=2026-06-15T12%3A00%3A00.000Z&includeInactive=false [32m200[0m 44.171 ms - 3732[0m
+# [0mGET /api/v1/organizations/cmx5dvey0000fxo40vdvb16pw/time-clock/report?range=ANNUAL&anchorDate=2026-06-15T12%3A00%3A00.000Z&employeeId=cmx5dvf7x000kxo403vw10y6n&includeInactive=false [32m200[0m 82.693 ms - 2576[0m
+    # Subtest: supports daily, monthly, annual, and employee-specific report ranges
+    ok 2 - supports daily, monthly, annual, and employee-specific report ranges
+      ---
+      duration_ms: 1121.63075
+      type: 'test'
+      ...
+# [0mPOST /api/v1/auth/login [32m200[0m 271.553 ms - 1991[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 26.076 ms - 1629[0m
+# [0mPOST /api/v1/organizations/cmx5dvft5000txo40hikzbrtd/employees [32m201[0m 44.641 ms - 505[0m
+# [0mPOST /api/v1/organizations/cmx5dvft5000txo40hikzbrtd/employees [32m201[0m 45.941 ms - 513[0m
+# [0mPOST /api/v1/organizations/cmx5dvft5000txo40hikzbrtd/time-clock/entries/manual [32m201[0m 59.573 ms - 1023[0m
+# [0mPOST /api/v1/organizations/cmx5dvft5000txo40hikzbrtd/time-clock/entries/manual [32m201[0m 55.576 ms - 1033[0m
+# [0mPOST /api/v1/organizations/cmx5dvft5000txo40hikzbrtd/employees/cmx5dvg4g000zxo40l8h7te2h/deactivate [32m200[0m 46.664 ms - 516[0m
+# [0mGET /api/v1/organizations/cmx5dvft5000txo40hikzbrtd/time-clock/report?range=CUSTOM&startDate=2026-09-08T00%3A00%3A00.000Z&endDate=2026-09-08T23%3A59%3A59.999Z&includeInactive=false [32m200[0m 41.996 ms - 1587[0m
+# [0mGET /api/v1/organizations/cmx5dvft5000txo40hikzbrtd/time-clock/report?range=CUSTOM&startDate=2026-09-08T00%3A00%3A00.000Z&endDate=2026-09-08T23%3A59%3A59.999Z&includeInactive=true [32m200[0m 41.494 ms - 2813[0m
+    # Subtest: supports custom ranges and includeInactive
+    ok 3 - supports custom ranges and includeInactive
+      ---
+      duration_ms: 940.655774
+      type: 'test'
+      ...
+# [0mPOST /api/v1/auth/login [32m200[0m 264.620 ms - 1991[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 23.828 ms - 1629[0m
+# [0mGET /api/v1/organizations/cmx5dvgjd0015xo402sdv9x3d/time-clock/report?range=CUSTOM&startDate=2026-09-01&includeInactive=false [33m400[0m 38.824 ms - 146[0m
+    # Subtest: requires both dates for a custom report
+    ok 4 - requires both dates for a custom report
+      ---
+      duration_ms: 615.278433
+      type: 'test'
+      ...
+    1..4
+ok 7 - Time and Attendance reporting integration
+  ---
+  duration_ms: 3854.206421
+  type: 'suite'
+  ...
+1..7
+# tests 28
+# suites 7
+# pass 28
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 98124.892108

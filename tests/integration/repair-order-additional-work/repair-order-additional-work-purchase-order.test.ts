@@ -200,7 +200,8 @@ describe("Repair order additional-work purchase-order integration", () => {
 
     const purchaseOrderId = purchaseOrderResponse.body.data.id;
 
-    const purchaseOrderLineId = purchaseOrderResponse.body.data.lines[0].id;
+    const purchaseOrderLineId =
+      purchaseOrderResponse.body.data.lines[0].id;
 
     //************************************************************** */
     // Order Purchase Order
@@ -234,7 +235,10 @@ describe("Repair order additional-work purchase-order integration", () => {
 
     assert.equal(receiveResponse.body.data.status, "RECEIVED");
 
-    assert.equal(Number(receiveResponse.body.data.lines[0].receivedQty), 1);
+    assert.equal(
+      Number(receiveResponse.body.data.lines[0].receivedQty),
+      1,
+    );
 
     //************************************************************** */
     // Linked RO Part Line Is RECEIVED
@@ -247,7 +251,10 @@ describe("Repair order additional-work purchase-order integration", () => {
 
     assert.equal(receivedPartLineResponse.body.data.status, "RECEIVED");
 
-    assert.equal(Number(receivedPartLineResponse.body.data.receivedQty), 1);
+    assert.equal(
+      Number(receivedPartLineResponse.body.data.receivedQty),
+      1,
+    );
 
     //************************************************************** */
     // Receipt Alone Must NOT Release RO
@@ -261,6 +268,48 @@ describe("Repair order additional-work purchase-order integration", () => {
     assert.equal(afterReceiveResponse.body.data.status, "WAITING_ON_PARTS");
 
     //************************************************************** */
+    // Allocate Received Part
+
+    const partLineUrl = `/api/v1/organizations/${organizationId}/repair-orders/${repairOrderId}/part-lines/${repairOrderPartLineId}`;
+
+    const allocationResponse = await agent
+      .post(`${partLineUrl}/allocate`)
+      .send({
+        quantity: 1,
+      });
+
+    assert.equal(
+      allocationResponse.status,
+      200,
+      JSON.stringify(allocationResponse.body),
+    );
+
+    assert.equal(
+      Number(allocationResponse.body.data.allocatedQty),
+      1,
+    );
+
+    //************************************************************** */
+    // Pull Allocated Part
+
+    const pullResponse = await agent
+      .post(`${partLineUrl}/pull`)
+      .send({
+        quantity: 1,
+      });
+
+    assert.equal(
+      pullResponse.status,
+      200,
+      JSON.stringify(pullResponse.body),
+    );
+
+    assert.equal(
+      Number(pullResponse.body.data.pulledQty),
+      1,
+    );
+
+    //************************************************************** */
     // Stage Received Part
 
     const stageResponse = await agent
@@ -271,7 +320,11 @@ describe("Repair order additional-work purchase-order integration", () => {
         notes: "Received additional-work part staged for technician.",
       });
 
-    assert.equal(stageResponse.status, 200);
+    assert.equal(
+      stageResponse.status,
+      200,
+      JSON.stringify(stageResponse.body),
+    );
 
     assert.equal(stageResponse.body.data.status, "STAGED");
 
@@ -303,7 +356,8 @@ describe("Repair order additional-work purchase-order integration", () => {
 
     assert.equal(additionalLaborResponse.status, 201);
 
-    const additionalLaborLineId = additionalLaborResponse.body.data.id;
+    const additionalLaborLineId =
+      additionalLaborResponse.body.data.id;
 
     //************************************************************** */
     // Start Additional Labor → IN_PROGRESS

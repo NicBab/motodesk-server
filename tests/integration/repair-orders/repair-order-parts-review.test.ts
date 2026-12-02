@@ -10,7 +10,9 @@ export async function createPartsReviewFixture(options: {
   qtyOnHand: number;
   suffix: string;
 }) {
-  const { agent, organizationId } = await createAuthenticatedAgent();
+  const { agent, organizationId, shopLocationId } = await createAuthenticatedAgent();
+
+    agent.set("X-Shop-Location-Id", shopLocationId);
 
   //************************************************************** */
   // Customer

@@ -1,0 +1,116 @@
+TAP version 13
+# [0mPOST /api/v1/auth/login [32m200[0m 425.431 ms - 1924[0m
+# [0mGET /api/v1/organizations/me [32m200[0m 40.638 ms - 121156[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 32.306 ms - 1594[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/customers [32m201[0m 42.707 ms - 487[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/vehicles [32m201[0m 44.789 ms - 557[0m
+# (node:13914) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+# (Use `node --trace-deprecation ...` to show where the warning was created)
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders [32m201[0m 88.722 ms - 2252[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5bb9y90004qi40uxrtygh8/approval/request [32m200[0m 118.864 ms - 4011[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5bb9y90004qi40uxrtygh8/approval/approve [32m200[0m 113.663 ms - 6042[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5bb9y90004qi40uxrtygh8/parts-review/complete [32m200[0m 90.775 ms - 7011[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5bb9y90004qi40uxrtygh8/labor-lines [32m201[0m 68.932 ms - 373[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5bb9y90004qi40uxrtygh8/labor-lines/cmx5bba9t000aqi408e33wbz8/start [32m200[0m 94.649 ms - 393[0m
+# [0mGET /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5bb9y90004qi40uxrtygh8 [32m200[0m 43.303 ms - 8339[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5bb9y90004qi40uxrtygh8/labor-lines/cmx5bba9t000aqi408e33wbz8/complete [32m200[0m 98.612 ms - 417[0m
+# [0mGET /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5bb9y90004qi40uxrtygh8 [32m200[0m 46.134 ms - 9330[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5bb9y90004qi40uxrtygh8/reopen [32m200[0m 69.149 ms - 1020[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/parts [32m201[0m 53.202 ms - 555[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5bb9y90004qi40uxrtygh8/part-lines [32m201[0m 67.640 ms - 1156[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5bb9y90004qi40uxrtygh8/additional-work/parts-review [32m200[0m 67.182 ms - 1021[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5bb9y90004qi40uxrtygh8/part-lines/cmx5bbana000fqi404ziy6q41/to-be-ordered [32m200[0m 73.101 ms - 1157[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5bb9y90004qi40uxrtygh8/parts-review/complete [32m200[0m 79.213 ms - 13460[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/vendors [32m201[0m 46.408 ms - 544[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/purchase-orders [32m201[0m 115.423 ms - 2719[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/purchase-orders/cmx5bbaxh000jqi40m7zqe9mb/order [32m200[0m 108.593 ms - 2737[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/purchase-orders/cmx5bbaxh000jqi40m7zqe9mb/receive [32m200[0m 121.813 ms - 5494[0m
+# [0mGET /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5bb9y90004qi40uxrtygh8/part-lines/cmx5bbana000fqi404ziy6q41 [32m200[0m 64.503 ms - 1152[0m
+# [0mGET /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5bb9y90004qi40uxrtygh8 [32m200[0m 49.894 ms - 13455[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5bb9y90004qi40uxrtygh8/part-lines/cmx5bbana000fqi404ziy6q41/stage [33m400[0m 56.522 ms - 787[0m
+# Subtest: Repair order additional-work purchase-order integration
+    # Subtest: routes reopened work through purchasing and returns it to active labor after the ordered part is received and staged
+    not ok 1 - routes reopened work through purchasing and returns it to active labor after the ordered part is received and staged
+      ---
+      duration_ms: 2420.77921
+      type: 'test'
+      location: '/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-order-additional-work/repair-order-additional-work-purchase-order.test.ts:1:267'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        400 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 400
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-order-additional-work/repair-order-additional-work-purchase-order.test.ts:274:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    1..1
+not ok 1 - Repair order additional-work purchase-order integration
+  ---
+  duration_ms: 2422.079304
+  type: 'suite'
+  location: '/Users/nicbabineaux/Documents/next_projects/motodesk/motodesk-server/tests/integration/repair-order-additional-work/repair-order-additional-work-purchase-order.test.ts:1:195'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# [0mPOST /api/v1/auth/login [32m200[0m 425.405 ms - 1924[0m
+# [0mGET /api/v1/organizations/me [32m200[0m 47.883 ms - 121156[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 31.752 ms - 1594[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/customers [32m201[0m 47.130 ms - 489[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/vehicles [32m201[0m 48.715 ms - 540[0m
+# (node:13926) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+# (Use `node --trace-deprecation ...` to show where the warning was created)
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders [32m201[0m 84.883 ms - 2194[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-order-work-status/repair-orders/cmx5bbka20004qu40dvti2vtj/pause [33m400[0m 77.759 ms - 682[0m
+# Subtest: Repair order work-status guards integration
+    # Subtest: rejects pausing a repair order that is not in progress
+    ok 1 - rejects pausing a repair order that is not in progress
+      ---
+      duration_ms: 818.971906
+      type: 'test'
+      ...
+# [0mPOST /api/v1/auth/login [32m200[0m 272.590 ms - 1924[0m
+# [0mGET /api/v1/organizations/me [32m200[0m 34.322 ms - 121156[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 25.204 ms - 1594[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/customers [32m201[0m 44.957 ms - 487[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/vehicles [32m201[0m 42.239 ms - 557[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders [32m201[0m 71.996 ms - 2252[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5bbkqy000aqu40am2emayk/approval/request [32m200[0m 87.218 ms - 4011[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5bbkqy000aqu40am2emayk/approval/approve [32m200[0m 96.204 ms - 6042[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5bbkqy000aqu40am2emayk/parts-review/complete [32m200[0m 89.459 ms - 7011[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5bbkqy000aqu40am2emayk/labor-lines [32m201[0m 66.184 ms - 373[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5bbkqy000aqu40am2emayk/labor-lines/cmx5bbl0t000gqu4038ai12vq/start [32m200[0m 102.935 ms - 393[0m
+# [0mGET /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-orders/cmx5bbkqy000aqu40am2emayk [32m200[0m 50.197 ms - 8339[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/repair-order-work-status/repair-orders/cmx5bbkqy000aqu40am2emayk/resume [33m400[0m 47.046 ms - 670[0m
+    # Subtest: rejects resuming a repair order that is not paused
+    ok 2 - rejects resuming a repair order that is not paused
+      ---
+      duration_ms: 1078.535686
+      type: 'test'
+      ...
+    1..2
+ok 2 - Repair order work-status guards integration
+  ---
+  duration_ms: 1898.39331
+  type: 'suite'
+  ...
+1..2
+# tests 3
+# suites 2
+# pass 2
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 26263.604162

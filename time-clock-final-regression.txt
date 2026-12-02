@@ -1,0 +1,65 @@
+TAP version 13
+# [0mPOST /api/v1/auth/login [32m200[0m 433.519 ms - 1924[0m
+# [0mGET /api/v1/organizations/me [32m200[0m 48.982 ms - 147372[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 34.593 ms - 1594[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/employees [32m201[0m 50.485 ms - 507[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/time-clock/entries/manual [32m201[0m 71.544 ms - 1047[0m
+# Subtest: Time Clock manager integration
+    # Subtest: creates a manual time entry with manager audit history
+    ok 1 - creates a manual time entry with manager audit history
+      ---
+      duration_ms: 694.211226
+      type: 'test'
+      ...
+# [0mPOST /api/v1/auth/login [32m200[0m 271.552 ms - 1924[0m
+# [0mGET /api/v1/organizations/me [32m200[0m 27.528 ms - 147372[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 25.352 ms - 1594[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/employees [32m201[0m 44.993 ms - 516[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/time-clock/entries/manual [32m201[0m 58.909 ms - 1034[0m
+# [0mPATCH /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/time-clock/entries/cmx5phqnh0008f840l9sdvhyy/correction [32m200[0m 59.864 ms - 2406[0m
+# [0mGET /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/time-clock/employees/cmx5phqlr0007f8408s570htu/history [32m200[0m 61.215 ms - 2408[0m
+    # Subtest: corrects an existing time entry and records every changed field
+    ok 2 - corrects an existing time entry and records every changed field
+      ---
+      duration_ms: 589.087628
+      type: 'test'
+      ...
+# [0mPOST /api/v1/auth/login [32m200[0m 276.120 ms - 1924[0m
+# [0mGET /api/v1/organizations/me [32m200[0m 30.238 ms - 147372[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 25.513 ms - 1594[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/employees [32m201[0m 46.519 ms - 502[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/time-clock/entries/manual [33m400[0m 46.019 ms - 630[0m
+    # Subtest: rejects a manual entry where clock-out is before clock-in
+    ok 3 - rejects a manual entry where clock-out is before clock-in
+      ---
+      duration_ms: 463.333159
+      type: 'test'
+      ...
+# [0mPOST /api/v1/auth/login [32m200[0m 269.868 ms - 1924[0m
+# [0mGET /api/v1/organizations/me [32m200[0m 26.603 ms - 147372[0m
+# [0mPOST /api/v1/auth/switch-organization [32m200[0m 25.752 ms - 1594[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/employees [32m201[0m 43.360 ms - 512[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/time-clock/entries/manual [33m400[0m 40.779 ms - 154[0m
+# [0mPOST /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/time-clock/entries/manual [32m201[0m 62.382 ms - 1018[0m
+# [0mPATCH /api/v1/organizations/cmsqwixti0001td40tmaqsb9y/time-clock/entries/cmx5phrhq000kf840h2ls876t/correction [33m400[0m 37.134 ms - 154[0m
+    # Subtest: requires a reason for manual entries and corrections
+    ok 4 - requires a reason for manual entries and corrections
+      ---
+      duration_ms: 546.34417
+      type: 'test'
+      ...
+    1..4
+ok 1 - Time Clock manager integration
+  ---
+  duration_ms: 2294.154438
+  type: 'suite'
+  ...
+1..1
+# tests 4
+# suites 1
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 13316.793299
