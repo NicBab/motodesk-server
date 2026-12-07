@@ -526,6 +526,7 @@ export async function acceptMembershipInvitationRecord(
 
       select: {
         email: true,
+        emailVerifiedAt: true,
       },
     });
 
@@ -541,6 +542,12 @@ export async function acceptMembershipInvitationRecord(
           code: "MEMBERSHIP_INVITATION_EMAIL_MISMATCH",
         },
       );
+    }
+
+    if (!user.emailVerifiedAt) {
+      throw new AppError(403, "Verify your email address to continue.", {
+        code: "EMAIL_VERIFICATION_REQUIRED",
+      });
     }
 
     const existing = await transaction.membership.findUnique({

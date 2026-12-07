@@ -1,7 +1,9 @@
 import type {
-  Request,
   Response,
 } from "express";
+
+import type { AuthenticatedRequest } from "../../auth.middleware.js";
+import { AppError } from "../../../../platform/errors/app-error.js";
 
 import { ok } from "../../../../platform/http/api-response.js";
 import {
@@ -19,7 +21,7 @@ import {
 //************************************************************** */
 
 export async function verifyEmailHandler(
-  request: Request,
+  request: AuthenticatedRequest,
   response: Response,
 ): Promise<void> {
   const input =
@@ -27,7 +29,11 @@ export async function verifyEmailHandler(
       request,
     );
 
-  await verifyEmail(input);
+  if (!request.authenticatedUser) {
+    throw new AppError(401, "Authentication required.");
+  }
+
+  await verifyEmail(input, request.authenticatedUser.id);
 
   ok(response, {
     message:

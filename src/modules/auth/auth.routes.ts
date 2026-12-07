@@ -221,6 +221,7 @@ router.post(
 
 router.post(
   "/verify-email",
+  authenticateRequest,
   emailVerificationRateLimit,
   validateBody(
     verifyEmailSchema,

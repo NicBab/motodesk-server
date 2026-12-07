@@ -9,80 +9,38 @@ import {
   createAuditLog,
 } from "../../../audit/audit.service.js";
 
-import {
-  consumeEmailVerificationAuthToken,
-  validateEmailVerificationAuthToken,
-} from "../../tokens/one-time-token.service.js";
+import { prisma } from "../../../../config/prisma.js";
+import { hashToken } from "../../tokens/token.crypto.js";
+import type { VerifyEmailInput } from "./schema.js";
 
-import {
-  markUserEmailVerified,
-} from "./repository.js";
-
-import type {
-  VerifyEmailInput,
-} from "./schema.js";
-
-//************************************************************** */
-
-export async function verifyEmail(
-  input: VerifyEmailInput,
-): Promise<void> {
-  const authToken =
-    await validateEmailVerificationAuthToken(
-      input.token,
-    );
-
-  if (
-    !authToken
-  ) {
-    throw new AppError(
-      400,
-      "Email verification token is invalid or expired.",
-      {
-        code:
-          "EMAIL_VERIFICATION_TOKEN_INVALID",
+export async function verifyEmail(input: VerifyEmailInput, userId: string): Promise<void> {
+  await prisma.$transaction(async (transaction) => {
+    const now = new Date();
+    const consumed = await transaction.authToken.updateMany({
+      where: {
+        userId,
+        tokenHash: hashToken(input.token),
+        type: "EMAIL_VERIFICATION",
+        usedAt: null,
+        expiresAt: { gt: now },
       },
-    );
-  }
-
-  //************************************************************** */
-  // Complete the identity operation before recording successful
-  // verification evidence.
-
-  await markUserEmailVerified(
-    authToken.userId,
-  );
-
-  await consumeEmailVerificationAuthToken(
-    authToken.id,
-  );
-
-  //************************************************************** */
-  // The verification token itself must never enter audit metadata.
-  //
-  // Email verification can occur independently of organization
-  // membership, so this is intentionally a user-scoped event.
-
+      data: { usedAt: now },
+    });
+    if (consumed.count !== 1) {
+      throw new AppError(400, "Email verification token is invalid or expired.", {
+        code: "EMAIL_VERIFICATION_TOKEN_INVALID",
+      });
+    }
+    await transaction.user.update({
+      where: { id: userId },
+      data: { emailVerifiedAt: now },
+    });
+  });
   await createAuditLog({
-    action:
-      AUDIT_ACTIONS.AUTH_EMAIL_VERIFIED,
-
-    entityType:
-      AUDIT_ENTITY_TYPES.USER,
-
-    entityId:
-      authToken.userId,
-
-    actor: {
-      userId:
-        authToken.userId,
-    },
-
-    metadata: {
-      verificationCompleted:
-        true,
-    },
+    action: AUDIT_ACTIONS.AUTH_EMAIL_VERIFIED,
+    entityType: AUDIT_ENTITY_TYPES.USER,
+    entityId: userId,
+    actor: { userId },
+    metadata: { verificationCompleted: true },
   });
 }
-
-//************************************************************** */

@@ -1,6 +1,7 @@
 import type {
   Request,
 } from "express";
+import type { AuthenticatedRequest } from "./auth.middleware.js";
 
 import {
   createRateLimitMiddleware,
@@ -131,8 +132,8 @@ export const emailVerificationRateLimit =
     windowMilliseconds:
       15 * MINUTE,
 
-    keyGenerator:
-      createIpEmailKey,
+    keyGenerator: (request) =>
+      (request as AuthenticatedRequest).authenticatedUser?.id ?? getRequestIp(request),
   });
 
 //************************************************************** */

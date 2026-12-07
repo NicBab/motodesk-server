@@ -6,10 +6,7 @@ export const verifyEmailSchema = z.object({
   token: z
     .string()
     .trim()
-    .min(
-      1,
-      "Email-verification token is required.",
-    ),
+    .regex(/^\d{6}$/, "Enter the six-digit verification code."),
 });
 
 //************************************************************** */

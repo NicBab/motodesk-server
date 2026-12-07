@@ -84,7 +84,7 @@ describe(
         await verifyEmail({
           token:
             verificationToken.token,
-        });
+        }, user.id);
 
         //************************************************************** */
         // Verification itself must have succeeded.
