@@ -65,6 +65,7 @@ export async function findLocationById(
         where: {
           membership: {
             status: "ACTIVE",
+            user: { isActive: true },
           },
         },
 
@@ -103,6 +104,7 @@ export async function findAvailableLocationEmployees(
     where: {
       organizationId,
       status: "ACTIVE",
+      user: { isActive: true },
     },
 
     select: {
