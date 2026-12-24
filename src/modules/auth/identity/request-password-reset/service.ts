@@ -62,18 +62,10 @@ export async function requestPasswordReset(
   }
 
   //************************************************************** */
-  // OAuth-only users do not have a MotoDesk password to reset.
-  //
-  // Return the same generic response so callers cannot determine
-  // which authentication methods are configured for an account.
-
-  if (
-    user.passwordHash === null
-  ) {
-    return {
-      message:
-        genericMessage,
-    };
+  // Permit password setup for verified OAuth-only accounts through
+  // the same one-time email recovery mechanism.
+  if (user.passwordHash === null && !user.emailVerifiedAt) {
+    return { message: genericMessage };
   }
 
   //************************************************************** */
