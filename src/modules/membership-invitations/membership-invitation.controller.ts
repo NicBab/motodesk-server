@@ -33,6 +33,7 @@ import {
 
 import {
   acceptMembershipInvitation,
+  previewMembershipInvitation,
   createMembershipInvitation,
   revokeMembershipInvitation,
   listMembershipInvitations,
@@ -290,3 +291,10 @@ export async function acceptMembershipInvitationHandler(
 }
 
 //************************************************************** */
+export async function previewMembershipInvitationHandler(
+  request: AuthenticatedRequest,
+  response: Response,
+): Promise<void> {
+  const input = requireValidatedBody<AcceptMembershipInvitationInput>(request);
+  ok(response, await previewMembershipInvitation(input.token));
+}

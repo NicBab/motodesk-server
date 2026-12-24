@@ -80,6 +80,7 @@ import {
 
 import {
   acceptMembershipInvitationHandler,
+  previewMembershipInvitationHandler,
 } from "../membership-invitations/membership-invitation.controller.js";
 
 import {
@@ -167,6 +168,13 @@ router.get(
 
 //****************************************************************************** */
 // Membership / organization
+
+router.post(
+  "/preview-membership-invitation",
+  loginRateLimit,
+  validateBody(acceptMembershipInvitationSchema),
+  previewMembershipInvitationHandler,
+);
 
 router.post(
   "/accept-membership-invitation",

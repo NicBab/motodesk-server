@@ -452,10 +452,7 @@ export async function refreshMembershipInvitation(
 
 //************************************************************** */
 
-export async function acceptMembershipInvitation(
-  token: string,
-  user: AuthenticatedUser,
-) {
+async function requirePendingInvitation(token: string) {
   const tokenHash = hashToken(token);
 
   const invitation = await findMembershipInvitationByTokenHash(tokenHash);
@@ -488,6 +485,23 @@ export async function acceptMembershipInvitation(
     });
   }
 
+  return { invitation, tokenHash };
+}
+
+export async function previewMembershipInvitation(token: string) {
+  const { invitation } = await requirePendingInvitation(token);
+  const email = invitation.email.trim().toLowerCase();
+  const existingUser = await findUserForMembershipByEmail(email);
+
+  return { email, existingAccount: Boolean(existingUser) };
+}
+
+export async function acceptMembershipInvitation(
+  token: string,
+  user: AuthenticatedUser,
+) {
+  const { invitation, tokenHash } = await requirePendingInvitation(token);
+
   const authenticatedEmail = user.email.trim().toLowerCase();
 
   const invitationEmail = invitation.email.trim().toLowerCase();
@@ -500,6 +514,12 @@ export async function acceptMembershipInvitation(
         code: "MEMBERSHIP_INVITATION_EMAIL_MISMATCH",
       },
     );
+  }
+
+  if (!user.emailVerifiedAt) {
+    throw new AppError(403, "Verify your email before accepting this invitation.", {
+      code: "EMAIL_VERIFICATION_REQUIRED",
+    });
   }
 
   const existingMembership = await findMembershipByUserAndOrganization(

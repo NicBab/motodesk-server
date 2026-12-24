@@ -270,6 +270,39 @@ describe("Membership invitations integration", () => {
     assert.equal(invitation.acceptedAt, null);
   });
 
+  it("resolves the invited identity independently of the browser session", async () => {
+    const { agent, organizationId } = await createAuthenticatedAgent();
+    const { user, password } = await createRegisteredUser("invite-session");
+    const created = await agent
+      .post(`/api/v1/organizations/${organizationId}/membership-invitations`)
+      .send({ email: user.email, role: MembershipRole.TECHNICIAN });
+    assert.equal(created.status, 201, JSON.stringify(created.body));
+    const { token } = created.body.data;
+    const preview = await agent
+      .post("/api/v1/auth/preview-membership-invitation")
+      .send({ token });
+    assert.equal(preview.status, 200);
+    assert.deepEqual(preview.body.data, { email: user.email, existingAccount: true });
+    const invalid = await agent
+      .post("/api/v1/auth/preview-membership-invitation")
+      .send({ token: randomUUID() });
+    assert.equal(invalid.status, 404);
+    const signedIn = await agent.post("/api/v1/auth/login").send({ email: user.email, password });
+    assert.equal(signedIn.status, 200, JSON.stringify(signedIn.body));
+    const cookies = signedIn.headers["set-cookie"] as unknown as string[];
+    const access = cookies.find((cookie) => cookie.startsWith("motodesk_access_token="));
+    assert.ok(access);
+    agent.set("Cookie", access.split(";")[0]!);
+    const session = await agent.get("/api/v1/auth/me");
+    assert.equal(session.status, 200);
+    assert.equal(session.body.data.user.id, user.id);
+    const accepted = await agent.post("/api/v1/auth/accept-membership-invitation").send({ token });
+    assert.equal(accepted.status, 200, JSON.stringify(accepted.body));
+    assert.equal(accepted.body.data.userId, user.id);
+    const switched = await agent.post("/api/v1/auth/switch-organization").send({ organizationId });
+    assert.equal(switched.status, 200, JSON.stringify(switched.body));
+  });
+
   it("accepts an invitation and provisions the role permission preset", async () => {
     const {
       agent: ownerAgent,
