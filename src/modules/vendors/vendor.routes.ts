@@ -1,3 +1,5 @@
+import { Permissions } from "../permissions/permission.constants.js";
+import { requirePermissions } from "../permissions/permission.middleware.js";
 import { requireLocationAccess } from "../locations/location-access.middleware.js";
 import { Router } from "express";
 
@@ -42,6 +44,7 @@ router.post(
   authenticateRequest,
   initializeRequestContext,
   requireOrganizationAccess,
+  requirePermissions(Permissions.PARTS_CREATE),
   requireLocationAccess,
   validateBody(createVendorSchema),
   createVendorHandler,
@@ -54,6 +57,7 @@ router.get(
   authenticateRequest,
   initializeRequestContext,
   requireOrganizationAccess,
+  requirePermissions(Permissions.PARTS_VIEW),
   requireLocationAccess,
   validateQuery(listVendorsQuerySchema),
   listVendorsHandler,
@@ -66,6 +70,7 @@ router.get(
   authenticateRequest,
   initializeRequestContext,
   requireOrganizationAccess,
+  requirePermissions(Permissions.PARTS_VIEW),
   requireLocationAccess,
   validateParams(vendorIdSchema),
   getVendorHandler,
@@ -78,6 +83,7 @@ router.patch(
   authenticateRequest,
   initializeRequestContext,
   requireOrganizationAccess,
+  requirePermissions(Permissions.PARTS_UPDATE),
   requireLocationAccess,
   validateParams(vendorIdSchema),
   validateBody(updateVendorSchema),
@@ -91,6 +97,7 @@ router.post(
   authenticateRequest,
   initializeRequestContext,
   requireOrganizationAccess,
+  requirePermissions(Permissions.PARTS_DELETE),
   requireLocationAccess,
   validateParams(vendorIdSchema),
   archiveVendorHandler,
@@ -103,6 +110,7 @@ router.post(
   authenticateRequest,
   initializeRequestContext,
   requireOrganizationAccess,
+  requirePermissions(Permissions.PARTS_UPDATE),
   requireLocationAccess,
   validateParams(vendorIdSchema),
   restoreVendorHandler,

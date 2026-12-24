@@ -1,10 +1,16 @@
+import { Permissions } from "../permissions/permission.constants.js";
+import { requirePermissions } from "../permissions/permission.middleware.js";
 import { requireLocationAccess } from "../locations/location-access.middleware.js";
 
 import { Router } from "express";
 
 import { requireOrganizationAccess } from "../organizations/organization.middleware.js";
 
-import { validateBody, validateParams, validateQuery  } from "../../platform/validation/index.js"
+import {
+  validateBody,
+  validateParams,
+  validateQuery,
+} from "../../platform/validation/index.js";
 
 import {
   archivePartReturnHandler,
@@ -33,18 +39,14 @@ export const partReturnRouter = Router({
 
 //************************************************************** */
 
-partReturnRouter.use(
-  requireOrganizationAccess,
-  requireLocationAccess,
-);
+partReturnRouter.use(requireOrganizationAccess, requireLocationAccess);
 
 //************************************************************** */
 
 partReturnRouter.get(
   "/",
-  validateQuery(
-    listPartReturnsQuerySchema,
-  ),
+  requirePermissions(Permissions.PARTS_VIEW),
+  validateQuery(listPartReturnsQuerySchema),
   listPartReturnsHandler,
 );
 
@@ -52,9 +54,8 @@ partReturnRouter.get(
 
 partReturnRouter.post(
   "/",
-  validateBody(
-    createPartReturnSchema,
-  ),
+  requirePermissions(Permissions.PARTS_RETURN),
+  validateBody(createPartReturnSchema),
   createPartReturnHandler,
 );
 
@@ -62,9 +63,8 @@ partReturnRouter.post(
 
 partReturnRouter.get(
   "/:partReturnId",
-  validateParams(
-    partReturnIdSchema,
-  ),
+  requirePermissions(Permissions.PARTS_VIEW),
+  validateParams(partReturnIdSchema),
   getPartReturnHandler,
 );
 
@@ -72,12 +72,9 @@ partReturnRouter.get(
 
 partReturnRouter.patch(
   "/:partReturnId",
-  validateParams(
-    partReturnIdSchema,
-  ),
-  validateBody(
-    updatePartReturnSchema,
-  ),
+  requirePermissions(Permissions.PARTS_RETURN),
+  validateParams(partReturnIdSchema),
+  validateBody(updatePartReturnSchema),
   updatePartReturnHandler,
 );
 
@@ -85,9 +82,8 @@ partReturnRouter.patch(
 
 partReturnRouter.post(
   "/:partReturnId/ship",
-  validateParams(
-    partReturnIdSchema,
-  ),
+  requirePermissions(Permissions.PARTS_RETURN),
+  validateParams(partReturnIdSchema),
   shipPartReturnHandler,
 );
 
@@ -95,12 +91,9 @@ partReturnRouter.post(
 
 partReturnRouter.post(
   "/:partReturnId/credit",
-  validateParams(
-    partReturnIdSchema,
-  ),
-  validateBody(
-    updatePartReturnCreditSchema,
-  ),
+  requirePermissions(Permissions.PARTS_RETURN),
+  validateParams(partReturnIdSchema),
+  validateBody(updatePartReturnCreditSchema),
   updatePartReturnCreditHandler,
 );
 
@@ -108,9 +101,8 @@ partReturnRouter.post(
 
 partReturnRouter.post(
   "/:partReturnId/close",
-  validateParams(
-    partReturnIdSchema,
-  ),
+  requirePermissions(Permissions.PARTS_RETURN),
+  validateParams(partReturnIdSchema),
   closePartReturnHandler,
 );
 
@@ -118,9 +110,8 @@ partReturnRouter.post(
 
 partReturnRouter.post(
   "/:partReturnId/archive",
-  validateParams(
-    partReturnIdSchema,
-  ),
+  requirePermissions(Permissions.PARTS_RETURN),
+  validateParams(partReturnIdSchema),
   archivePartReturnHandler,
 );
 

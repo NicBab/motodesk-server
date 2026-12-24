@@ -1,3 +1,5 @@
+import { Permissions } from "../permissions/permission.constants.js";
+import { requirePermissions } from "../permissions/permission.middleware.js";
 import { requireLocationAccess } from "../locations/location-access.middleware.js";
 import { requireRepairOrderLocationAccess } from "../repair-orders/repair-order-location-access.middleware.js";
 import { Router } from "express";
@@ -45,6 +47,7 @@ router.post(
   authenticateRequest,
   initializeRequestContext,
   requireOrganizationAccess,
+  requirePermissions(Permissions.REPAIR_ORDERS_ASSIGN),
   requireLocationAccess,
   validateParams(technicianAssignmentParamsSchema),
   requireRepairOrderLocationAccess,
@@ -60,6 +63,7 @@ router.post(
   authenticateRequest,
   initializeRequestContext,
   requireOrganizationAccess,
+  requirePermissions(Permissions.REPAIR_ORDERS_ASSIGN),
   requireLocationAccess,
   validateParams(technicianAssignmentParamsSchema),
   requireRepairOrderLocationAccess,
@@ -75,6 +79,7 @@ router.post(
   authenticateRequest,
   initializeRequestContext,
   requireOrganizationAccess,
+  requirePermissions(Permissions.REPAIR_ORDERS_ASSIGN),
   requireLocationAccess,
   validateParams(technicianAssignmentParamsSchema),
   requireRepairOrderLocationAccess,

@@ -1,3 +1,5 @@
+import { Permissions } from "../permissions/permission.constants.js";
+import { requirePermissions } from "../permissions/permission.middleware.js";
 
 import { Router } from "express";
 
@@ -57,6 +59,7 @@ router.post(
   authenticateRequest,
   initializeRequestContext,
   requireOrganizationAccess,
+  requirePermissions(Permissions.SCHEDULING_CREATE),
   requireLocationAccess,
   validateBody(createServiceBaySchema),
   createServiceBayHandler,
@@ -70,6 +73,7 @@ router.get(
   authenticateRequest,
   initializeRequestContext,
   requireOrganizationAccess,
+  requirePermissions(Permissions.SCHEDULING_VIEW),
   requireLocationAccess,
   listServiceBaysHandler,
 );
@@ -82,6 +86,7 @@ router.post(
   authenticateRequest,
   initializeRequestContext,
   requireOrganizationAccess,
+  requirePermissions(Permissions.SCHEDULING_UPDATE),
   requireLocationAccess,
   validateParams(serviceBayAssignmentParamsSchema),
   validateBody(assignRepairOrderToServiceBaySchema),
@@ -96,6 +101,7 @@ router.post(
   authenticateRequest,
   initializeRequestContext,
   requireOrganizationAccess,
+  requirePermissions(Permissions.SCHEDULING_UPDATE),
   requireLocationAccess,
   validateParams(serviceBayAssignmentParamsSchema),
   validateBody(releaseRepairOrderFromServiceBaySchema),
@@ -110,6 +116,7 @@ router.post(
   authenticateRequest,
   initializeRequestContext,
   requireOrganizationAccess,
+  requirePermissions(Permissions.SCHEDULING_UPDATE),
   requireLocationAccess,
   validateParams(serviceBayStatusParamsSchema),
   validateBody(updateServiceBayStatusSchema),

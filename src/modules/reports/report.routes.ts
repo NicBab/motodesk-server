@@ -1,3 +1,4 @@
+import { requireManagement } from "../permissions/management.middleware.js";
 import { Router } from "express";
 
 import { authenticateRequest } from "../auth/index.js";
@@ -14,7 +15,10 @@ import { validateQuery } from "../../platform/validation/index.js";
 
 import { requireLocationAccess } from "../locations/location-access.middleware.js";
 
-import { getExecutiveReportHandler, getReportOverviewHandler } from "./report.controller.js";
+import {
+  getExecutiveReportHandler,
+  getReportOverviewHandler,
+} from "./report.controller.js";
 
 import { reportOverviewQuerySchema } from "./report.schemas.js";
 
@@ -31,6 +35,7 @@ router.get(
   authenticateRequest,
   initializeRequestContext,
   requireOrganizationAccess,
+  requireManagement,
   requirePermissions(Permissions.REPORTS_VIEW),
   requireLocationAccess,
   validateQuery(reportOverviewQuerySchema),
@@ -44,6 +49,7 @@ router.get(
   authenticateRequest,
   initializeRequestContext,
   requireOrganizationAccess,
+  requireManagement,
   requirePermissions(Permissions.REPORTS_VIEW, Permissions.REPORTS_EXECUTIVE),
   validateQuery(reportOverviewQuerySchema),
   getExecutiveReportHandler,

@@ -1,20 +1,14 @@
+import { Permissions } from "../permissions/permission.constants.js";
+import { requirePermissions } from "../permissions/permission.middleware.js";
 import { requireLocationAccess } from "../locations/location-access.middleware.js";
 
-import {
-  Router,
-} from "express";
+import { Router } from "express";
 
-import {
-  authenticateRequest,
-} from "../auth/index.js";
+import { authenticateRequest } from "../auth/index.js";
 
-import {
-  requireOrganizationAccess,
-} from "../organizations/index.js";
+import { requireOrganizationAccess } from "../organizations/index.js";
 
-import {
-  initializeRequestContext,
-} from "../../platform/request/request.middleware.js";
+import { initializeRequestContext } from "../../platform/request/request.middleware.js";
 
 import {
   validateBody,
@@ -49,10 +43,9 @@ router.post(
   authenticateRequest,
   initializeRequestContext,
   requireOrganizationAccess,
+  requirePermissions(Permissions.POS_CREATE),
   requireLocationAccess,
-  validateBody(
-    createPosSaleSchema,
-  ),
+  validateBody(createPosSaleSchema),
   createPosSaleHandler,
 );
 
@@ -63,13 +56,11 @@ router.get(
   authenticateRequest,
   initializeRequestContext,
   requireOrganizationAccess,
+  requirePermissions(Permissions.POS_VIEW),
   requireLocationAccess,
-  validateQuery(
-    listSalesQuerySchema,
-  ),
+  validateQuery(listSalesQuerySchema),
   listSalesHandler,
 );
-
 
 //************************************************************** */
 
@@ -78,13 +69,10 @@ router.post(
   authenticateRequest,
   initializeRequestContext,
   requireOrganizationAccess,
+  requirePermissions(Permissions.POS_RETURN),
   requireLocationAccess,
-  validateParams(
-    saleIdSchema,
-  ),
-  validateBody(
-    createSaleReturnSchema,
-  ),
+  validateParams(saleIdSchema),
+  validateBody(createSaleReturnSchema),
   createSaleReturnHandler,
 );
 
@@ -95,10 +83,9 @@ router.get(
   authenticateRequest,
   initializeRequestContext,
   requireOrganizationAccess,
+  requirePermissions(Permissions.POS_VIEW),
   requireLocationAccess,
-  validateParams(
-    saleIdSchema,
-  ),
+  validateParams(saleIdSchema),
   getSaleHandler,
 );
 

@@ -102,6 +102,14 @@ export async function updateMembershipPermissions(
     });
   }
 
+  if (
+    permissions.includes(Permissions.BILLING_UPDATE) ||
+    permissions.includes(Permissions.ORGANIZATION_DELETE)
+  ) {
+    throw new AppError(403, "Owner-only permissions cannot be delegated.", {
+      code: "OWNER_ONLY_PERMISSION",
+    });
+  }
   const updatedPermissions = await replaceMembershipPermissions(
     organizationId,
     membershipId,
@@ -154,4 +162,3 @@ export function getPermissionCatalog(): PermissionCatalog {
 }
 
 //************************************************************** */
-

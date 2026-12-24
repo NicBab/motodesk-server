@@ -1,28 +1,21 @@
-import {
-  MembershipRole,
-} from "../../generated/prisma/client.js";
-import {
-  Permissions,
-  type Permission,
-} from "./permission.constants.js";
-import type {
-  RolePermissionMap,
-} from "./permission.types.js";
+import { MembershipRole } from "../../generated/prisma/client.js";
+import { Permissions, type Permission } from "./permission.constants.js";
+import type { RolePermissionMap } from "./permission.types.js";
 
 //************************************************************** */
 
-const allPermissions = Object.values(
-  Permissions,
-) as Permission[];
+const allPermissions = Object.values(Permissions) as Permission[];
 
 //************************************************************** */
 
 export const rolePermissions: RolePermissionMap = {
-  [MembershipRole.OWNER]: new Set(
-    allPermissions,
-  ),
+  [MembershipRole.OWNER]: new Set(allPermissions),
 
   [MembershipRole.ADMIN]: new Set([
+    Permissions.DASHBOARD_VIEW,
+    Permissions.POS_VIEW,
+    Permissions.POS_CREATE,
+    Permissions.POS_RETURN,
     Permissions.ORGANIZATION_VIEW,
     Permissions.ORGANIZATION_UPDATE,
 
@@ -110,6 +103,10 @@ export const rolePermissions: RolePermissionMap = {
   ]),
 
   [MembershipRole.MANAGER]: new Set([
+    Permissions.DASHBOARD_VIEW,
+    Permissions.POS_VIEW,
+    Permissions.POS_CREATE,
+    Permissions.POS_RETURN,
     Permissions.ORGANIZATION_VIEW,
 
     Permissions.MEMBERSHIPS_VIEW,
@@ -181,6 +178,10 @@ export const rolePermissions: RolePermissionMap = {
   ]),
 
   [MembershipRole.SERVICE_ADVISOR]: new Set([
+    Permissions.DASHBOARD_VIEW,
+    Permissions.POS_VIEW,
+    Permissions.POS_CREATE,
+    Permissions.POS_RETURN,
     Permissions.CUSTOMERS_VIEW,
     Permissions.CUSTOMERS_CREATE,
     Permissions.CUSTOMERS_UPDATE,
@@ -222,6 +223,7 @@ export const rolePermissions: RolePermissionMap = {
   ]),
 
   [MembershipRole.TECHNICIAN]: new Set([
+    Permissions.DASHBOARD_VIEW,
     Permissions.CUSTOMERS_VIEW,
     Permissions.UNITS_VIEW,
 
@@ -247,6 +249,10 @@ export const rolePermissions: RolePermissionMap = {
   ]),
 
   [MembershipRole.PARTS]: new Set([
+    Permissions.DASHBOARD_VIEW,
+    Permissions.POS_VIEW,
+    Permissions.POS_CREATE,
+    Permissions.POS_RETURN,
     Permissions.CUSTOMERS_VIEW,
     Permissions.UNITS_VIEW,
 

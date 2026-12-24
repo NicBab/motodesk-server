@@ -1,3 +1,5 @@
+import { Permissions } from "../permissions/permission.constants.js";
+import { requirePermissions } from "../permissions/permission.middleware.js";
 import { Router } from "express";
 
 import {
@@ -35,6 +37,7 @@ const router = Router({
 
 router.post(
   "/",
+  requirePermissions(Permissions.LABOR_CREATE),
   validateParams(repairOrderIdSchema),
   validateBody(createRepairOrderLaborLineSchema),
   createRepairOrderLaborLineHandler,
@@ -44,6 +47,7 @@ router.post(
 
 router.get(
   "/",
+  requirePermissions(Permissions.LABOR_VIEW),
   validateParams(repairOrderIdSchema),
   listRepairOrderLaborLinesHandler,
 );
@@ -52,6 +56,7 @@ router.get(
 
 router.post(
   "/:laborLineId/start",
+  requirePermissions(Permissions.LABOR_UPDATE),
   validateParams(repairOrderLaborParamsSchema),
   validateBody(startRepairOrderLaborLineSchema),
   startRepairOrderLaborLineHandler,
@@ -61,6 +66,7 @@ router.post(
 
 router.post(
   "/:laborLineId/complete",
+  requirePermissions(Permissions.LABOR_UPDATE),
   validateParams(repairOrderLaborParamsSchema),
   validateBody(completeRepairOrderLaborLineSchema),
   completeRepairOrderLaborLineHandler,
@@ -70,6 +76,7 @@ router.post(
 
 router.get(
   "/:laborLineId",
+  requirePermissions(Permissions.LABOR_VIEW),
   validateParams(repairOrderLaborParamsSchema),
   getRepairOrderLaborLineHandler,
 );
@@ -78,6 +85,7 @@ router.get(
 
 router.patch(
   "/:laborLineId",
+  requirePermissions(Permissions.LABOR_UPDATE),
   validateParams(repairOrderLaborParamsSchema),
   validateBody(updateRepairOrderLaborLineSchema),
   updateRepairOrderLaborLineHandler,
@@ -87,6 +95,7 @@ router.patch(
 
 router.delete(
   "/:laborLineId",
+  requirePermissions(Permissions.LABOR_DELETE),
   validateParams(repairOrderLaborParamsSchema),
   deleteRepairOrderLaborLineHandler,
 );

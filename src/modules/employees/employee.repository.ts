@@ -48,7 +48,9 @@ export type EmployeeUpdateData = {
 const employeeInclude = {
   membership: {
     include: {
-      user: true,
+      user: {
+        select: { id: true, firstName: true, lastName: true, email: true },
+      },
     },
   },
 } as const;

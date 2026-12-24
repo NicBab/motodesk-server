@@ -22,6 +22,7 @@ model Employee {
   organizationId String
 
   membershipId String? @unique
+  permissionProfile Json?
 
   firstName String
   lastName  String

@@ -1,3 +1,9 @@
+import { findMembershipPermissions } from "../permissions/permission.repository.js";
+import { getEffectivePermissions } from "../permissions/permission.utils.js";
+import {
+  Permissions,
+  type Permission,
+} from "../permissions/permission.constants.js";
 import type { Response } from "express";
 
 import { AppError } from "../../platform/errors/app-error.js";
@@ -138,3 +144,50 @@ export async function restoreEmployeeHandler(
 }
 
 //************************************************************** */
+
+export async function listEmployeeDirectoryHandler(
+  request: AuthenticatedRequest,
+  response: Response,
+) {
+  const organizationId = requireOrganizationId(request);
+  const query = requireValidatedQuery<ListEmployeesQueryInput>(request);
+  const membership = request.authenticatedMembership;
+  if (!membership)
+    throw new AppError(403, "Membership required.", {
+      code: "ORGANIZATION_MEMBERSHIP_REQUIRED",
+    });
+  const stored = await findMembershipPermissions(organizationId, membership.id);
+  const permissions = getEffectivePermissions(
+    membership.role,
+    stored.map((row) => row.permission as Permission),
+  );
+  if (
+    !permissions.includes(Permissions.TIME_CLOCK_VIEW) &&
+    !permissions.includes(Permissions.SCHEDULING_VIEW)
+  ) {
+    throw new AppError(403, "Directory access is not permitted.", {
+      code: "INSUFFICIENT_PERMISSIONS",
+    });
+  }
+  // Kiosk and scheduling require names, roles and PIN setup state, not payroll or login data.
+  const employees = await listEmployees(organizationId, {
+    ...(query.role ? { role: query.role } : {}),
+    ...(query.isSchedulable !== undefined
+      ? { isSchedulable: query.isSchedulable }
+      : {}),
+    status: "ACTIVE",
+  });
+  ok(
+    response,
+    employees.map(
+      ({ id, firstName, lastName, role, hasPin, isSchedulable }) => ({
+        id,
+        firstName,
+        lastName,
+        role,
+        hasPin,
+        isSchedulable,
+      }),
+    ),
+  );
+}

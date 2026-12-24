@@ -1,3 +1,6 @@
+import { requireManagement } from "./management.middleware.js";
+import { requirePermissions } from "./permission.middleware.js";
+import { Permissions } from "./permission.constants.js";
 import { Router } from "express";
 
 import {
@@ -36,6 +39,8 @@ router.get(
   authenticateRequest,
   initializeRequestContext,
   requireOrganizationAccess,
+  requireManagement,
+  requirePermissions(Permissions.MEMBERSHIPS_VIEW),
   validateParams(membershipIdSchema),
   getMembershipPermissionsHandler,
 );

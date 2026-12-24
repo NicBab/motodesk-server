@@ -1,3 +1,5 @@
+import { Permissions } from "../permissions/permission.constants.js";
+import { requirePermissions } from "../permissions/permission.middleware.js";
 import { Router } from "express";
 
 import {
@@ -45,6 +47,7 @@ const router = Router({
 
 router.post(
   "/",
+  requirePermissions(Permissions.REPAIR_ORDERS_UPDATE),
   validateParams(repairOrderIdSchema),
   validateBody(createRepairOrderPartLineSchema),
   createRepairOrderPartLineHandler,
@@ -54,6 +57,7 @@ router.post(
 
 router.get(
   "/",
+  requirePermissions(Permissions.REPAIR_ORDERS_VIEW),
   validateParams(repairOrderIdSchema),
   listRepairOrderPartLinesHandler,
 );
@@ -62,6 +66,7 @@ router.get(
 
 router.post(
   "/:partLineId/pull",
+  requirePermissions(Permissions.REPAIR_ORDERS_UPDATE),
   validateParams(repairOrderPartParamsSchema),
   validateBody(pullRepairOrderPartSchema),
   pullRepairOrderPartHandler,
@@ -71,6 +76,7 @@ router.post(
 
 router.post(
   "/:partLineId/stage",
+  requirePermissions(Permissions.REPAIR_ORDERS_UPDATE),
   validateParams(repairOrderPartParamsSchema),
   validateBody(stageRepairOrderPartSchema),
   stageRepairOrderPartHandler,
@@ -80,6 +86,7 @@ router.post(
 
 router.post(
   "/:partLineId/allocate",
+  requirePermissions(Permissions.REPAIR_ORDERS_UPDATE),
   validateParams(repairOrderPartParamsSchema),
   validateBody(allocateRepairOrderPartSchema),
   allocateRepairOrderPartLineHandler,
@@ -89,6 +96,7 @@ router.post(
 
 router.post(
   "/:partLineId/deallocate",
+  requirePermissions(Permissions.REPAIR_ORDERS_UPDATE),
   validateParams(repairOrderPartParamsSchema),
   validateBody(deallocateRepairOrderPartSchema),
   deallocateRepairOrderPartLineHandler,
@@ -98,6 +106,7 @@ router.post(
 
 router.post(
   "/:partLineId/issue",
+  requirePermissions(Permissions.REPAIR_ORDERS_UPDATE),
   validateParams(repairOrderPartParamsSchema),
   validateBody(issueRepairOrderPartSchema),
   issueRepairOrderPartLineHandler,
@@ -107,6 +116,7 @@ router.post(
 
 router.post(
   "/:partLineId/install",
+  requirePermissions(Permissions.REPAIR_ORDERS_UPDATE),
   validateParams(repairOrderPartParamsSchema),
   validateBody(installRepairOrderPartSchema),
   installRepairOrderPartLineHandler,
@@ -116,6 +126,7 @@ router.post(
 
 router.post(
   "/:partLineId/to-be-ordered",
+  requirePermissions(Permissions.REPAIR_ORDERS_UPDATE),
   validateParams(repairOrderPartParamsSchema),
   validateBody(markRepairOrderPartToBeOrderedSchema),
   markRepairOrderPartToBeOrderedHandler,
@@ -125,6 +136,7 @@ router.post(
 
 router.get(
   "/:partLineId",
+  requirePermissions(Permissions.REPAIR_ORDERS_VIEW),
   validateParams(repairOrderPartParamsSchema),
   getRepairOrderPartLineHandler,
 );
@@ -133,6 +145,7 @@ router.get(
 
 router.patch(
   "/:partLineId",
+  requirePermissions(Permissions.REPAIR_ORDERS_UPDATE),
   validateParams(repairOrderPartParamsSchema),
   validateBody(updateRepairOrderPartLineSchema),
   updateRepairOrderPartLineHandler,
@@ -142,6 +155,7 @@ router.patch(
 
 router.delete(
   "/:partLineId",
+  requirePermissions(Permissions.REPAIR_ORDERS_UPDATE),
   validateParams(repairOrderPartParamsSchema),
   deleteRepairOrderPartLineHandler,
 );

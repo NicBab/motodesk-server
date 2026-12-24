@@ -1,15 +1,13 @@
-import {
-  Router,
-} from "express";
+import { Permissions } from "../permissions/permission.constants.js";
+import { requirePermissions } from "../permissions/permission.middleware.js";
+import { Router } from "express";
 
 import {
   validateBody,
   validateParams,
 } from "../../platform/validation/index.js";
 
-import {
-  partIdSchema,
-} from "./part.schemas.js";
+import { partIdSchema } from "./part.schemas.js";
 
 import {
   inventoryAdjustmentSchema,
@@ -36,21 +34,17 @@ import {
 
 //************************************************************** */
 
-const router =
-  Router({
-    mergeParams: true,
-  });
+const router = Router({
+  mergeParams: true,
+});
 
 //************************************************************** */
 
 router.post(
   "/adjust",
-  validateParams(
-    partIdSchema,
-  ),
-  validateBody(
-    inventoryAdjustmentSchema,
-  ),
+  requirePermissions(Permissions.INVENTORY_ADJUST),
+  validateParams(partIdSchema),
+  validateBody(inventoryAdjustmentSchema),
   adjustInventoryHandler,
 );
 
@@ -58,12 +52,9 @@ router.post(
 
 router.post(
   "/receive",
-  validateParams(
-    partIdSchema,
-  ),
-  validateBody(
-    inventoryReceiptSchema,
-  ),
+  requirePermissions(Permissions.INVENTORY_ADJUST),
+  validateParams(partIdSchema),
+  validateBody(inventoryReceiptSchema),
   receiveInventoryHandler,
 );
 
@@ -71,12 +62,9 @@ router.post(
 
 router.post(
   "/allocate",
-  validateParams(
-    partIdSchema,
-  ),
-  validateBody(
-    inventoryAllocationSchema,
-  ),
+  requirePermissions(Permissions.INVENTORY_ADJUST),
+  validateParams(partIdSchema),
+  validateBody(inventoryAllocationSchema),
   allocateInventoryHandler,
 );
 
@@ -84,12 +72,9 @@ router.post(
 
 router.post(
   "/deallocate",
-  validateParams(
-    partIdSchema,
-  ),
-  validateBody(
-    inventoryDeallocationSchema,
-  ),
+  requirePermissions(Permissions.INVENTORY_ADJUST),
+  validateParams(partIdSchema),
+  validateBody(inventoryDeallocationSchema),
   deallocateInventoryHandler,
 );
 
@@ -97,12 +82,9 @@ router.post(
 
 router.post(
   "/issue",
-  validateParams(
-    partIdSchema,
-  ),
-  validateBody(
-    inventoryIssueSchema,
-  ),
+  requirePermissions(Permissions.INVENTORY_ADJUST),
+  validateParams(partIdSchema),
+  validateBody(inventoryIssueSchema),
   issueInventoryHandler,
 );
 
@@ -110,12 +92,9 @@ router.post(
 
 router.post(
   "/return",
-  validateParams(
-    partIdSchema,
-  ),
-  validateBody(
-    inventoryReturnSchema,
-  ),
+  requirePermissions(Permissions.INVENTORY_ADJUST),
+  validateParams(partIdSchema),
+  validateBody(inventoryReturnSchema),
   returnInventoryHandler,
 );
 
@@ -123,12 +102,9 @@ router.post(
 
 router.post(
   "/damage",
-  validateParams(
-    partIdSchema,
-  ),
-  validateBody(
-    inventoryDamageSchema,
-  ),
+  requirePermissions(Permissions.INVENTORY_ADJUST),
+  validateParams(partIdSchema),
+  validateBody(inventoryDamageSchema),
   damageInventoryHandler,
 );
 
@@ -136,12 +112,9 @@ router.post(
 
 router.post(
   "/cycle-count",
-  validateParams(
-    partIdSchema,
-  ),
-  validateBody(
-    inventoryCycleCountSchema,
-  ),
+  requirePermissions(Permissions.INVENTORY_ADJUST),
+  validateParams(partIdSchema),
+  validateBody(inventoryCycleCountSchema),
   cycleCountInventoryHandler,
 );
 
@@ -149,9 +122,8 @@ router.post(
 
 router.get(
   "/transactions",
-  validateParams(
-    partIdSchema,
-  ),
+  requirePermissions(Permissions.INVENTORY_VIEW),
+  validateParams(partIdSchema),
   listInventoryTransactionsHandler,
 );
 

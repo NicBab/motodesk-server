@@ -1,5 +1,10 @@
+import { Permissions } from "../permissions/permission.constants.js";
+import { requirePermissions } from "../permissions/permission.middleware.js";
 import { requireLocationAccess } from "../locations/location-access.middleware.js";
-import { requirePartLocationAccess, listOtherShopAvailabilityHandler } from "./part-location.middleware.js";
+import {
+  requirePartLocationAccess,
+  listOtherShopAvailabilityHandler,
+} from "./part-location.middleware.js";
 import { Router } from "express";
 
 import { authenticateRequest } from "../auth/index.js";
@@ -48,6 +53,7 @@ router.post(
   authenticateRequest,
   initializeRequestContext,
   requireOrganizationAccess,
+  requirePermissions(Permissions.PARTS_CREATE),
   requireLocationAccess,
   validateBody(createPartSchema),
   createPartHandler,
@@ -60,6 +66,7 @@ router.get(
   authenticateRequest,
   initializeRequestContext,
   requireOrganizationAccess,
+  requirePermissions(Permissions.PARTS_VIEW),
   requireLocationAccess,
   validateQuery(listPartsQuerySchema),
   listPartsHandler,
@@ -72,6 +79,7 @@ router.get(
   authenticateRequest,
   initializeRequestContext,
   requireOrganizationAccess,
+  requirePermissions(Permissions.PARTS_VIEW),
   requireLocationAccess,
   validateQuery(listPartOrderDemandQuerySchema),
   listPartOrderDemandHandler,
@@ -96,6 +104,7 @@ router.get(
   authenticateRequest,
   initializeRequestContext,
   requireOrganizationAccess,
+  requirePermissions(Permissions.PARTS_VIEW),
   requireLocationAccess,
   validateParams(partIdSchema),
   listOtherShopAvailabilityHandler,
@@ -106,6 +115,7 @@ router.get(
   authenticateRequest,
   initializeRequestContext,
   requireOrganizationAccess,
+  requirePermissions(Permissions.PARTS_VIEW),
   requireLocationAccess,
   validateParams(partIdSchema),
   getPartHandler,
@@ -118,6 +128,7 @@ router.patch(
   authenticateRequest,
   initializeRequestContext,
   requireOrganizationAccess,
+  requirePermissions(Permissions.PARTS_UPDATE),
   requireLocationAccess,
   validateParams(partIdSchema),
   validateBody(updatePartSchema),
@@ -131,6 +142,7 @@ router.post(
   authenticateRequest,
   initializeRequestContext,
   requireOrganizationAccess,
+  requirePermissions(Permissions.PARTS_DELETE),
   requireLocationAccess,
   validateParams(partIdSchema),
   archivePartHandler,

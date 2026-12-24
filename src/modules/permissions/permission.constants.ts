@@ -1,6 +1,11 @@
 //************************************************************** */
 
 export const Permissions = {
+  DASHBOARD_VIEW: "dashboard:view",
+  POS_VIEW: "pos:view",
+  POS_CREATE: "pos:create",
+  POS_RETURN: "pos:return",
+
   // Organization
   ORGANIZATION_VIEW: "organization:view",
   ORGANIZATION_UPDATE: "organization:update",
@@ -110,5 +115,4 @@ export const Permissions = {
 
 //************************************************************** */
 
-export type Permission =
-  (typeof Permissions)[keyof typeof Permissions];
+export type Permission = (typeof Permissions)[keyof typeof Permissions];

@@ -1,4 +1,8 @@
 import {
+  readOverrides,
+  resolveOverrides,
+} from "../employees/access/employee-access.policy.js";
+import {
   MembershipStatus,
   type MembershipRole,
   type Prisma,
@@ -8,17 +12,11 @@ import { prisma } from "../../config/prisma.js";
 
 import { AppError } from "../../platform/errors/app-error.js";
 
-import type {
-  Permission,
-} from "../permissions/permission.constants.js";
+import type { Permission } from "../permissions/permission.constants.js";
 
-import type {
-  PaginationInput,
-} from "../../platform/http/pagination.js";
+import type { PaginationInput } from "../../platform/http/pagination.js";
 
-import {
-  buildPagination,
-} from "../../platform/database/repository.js";
+import { buildPagination } from "../../platform/database/repository.js";
 
 import {
   assertOrganizationUserCapacity,
@@ -34,13 +32,9 @@ function invitationNotFound(): AppError {
 }
 
 function invitationAlreadyAccepted(): AppError {
-  return new AppError(
-    409,
-    "Membership invitation has already been accepted.",
-    {
-      code: "MEMBERSHIP_INVITATION_ALREADY_ACCEPTED",
-    },
-  );
+  return new AppError(409, "Membership invitation has already been accepted.", {
+    code: "MEMBERSHIP_INVITATION_ALREADY_ACCEPTED",
+  });
 }
 
 //************************************************************** */
@@ -63,18 +57,14 @@ async function findLockedInvitation(
     throw invitationNotFound();
   }
 
-  await lockOrganizationUserCapacity(
-    transaction,
-    mapping.organizationId,
-  );
+  await lockOrganizationUserCapacity(transaction, mapping.organizationId);
 
-  const invitation =
-    await transaction.membershipInvitation.findFirst({
-      where: {
-        id: invitationId,
-        organizationId: mapping.organizationId,
-      },
-    });
+  const invitation = await transaction.membershipInvitation.findFirst({
+    where: {
+      id: invitationId,
+      organizationId: mapping.organizationId,
+    },
+  });
 
   if (!invitation) {
     throw invitationNotFound();
@@ -109,13 +99,9 @@ async function assertInvitationTargetAvailable(
   });
 
   if (existingMembership) {
-    throw new AppError(
-      409,
-      "User is already a member of this organization.",
-      {
-        code: "MEMBERSHIP_ALREADY_EXISTS",
-      },
-    );
+    throw new AppError(409, "User is already a member of this organization.", {
+      code: "MEMBERSHIP_ALREADY_EXISTS",
+    });
   }
 
   const pending = await transaction.membershipInvitation.findFirst({
@@ -232,9 +218,7 @@ export async function findMembershipInvitationById(
 
 //************************************************************** */
 
-export async function findMembershipInvitationByTokenHash(
-  tokenHash: string,
-) {
+export async function findMembershipInvitationByTokenHash(tokenHash: string) {
   return prisma.membershipInvitation.findUnique({
     where: {
       tokenHash,
@@ -259,10 +243,7 @@ export async function createMembershipInvitationRecord(
   employeeId?: string,
 ) {
   return prisma.$transaction(async (transaction) => {
-    await lockOrganizationUserCapacity(
-      transaction,
-      organizationId,
-    );
+    await lockOrganizationUserCapacity(transaction, organizationId);
 
     const normalizedEmail = email.trim().toLowerCase();
 
@@ -328,10 +309,7 @@ export async function createMembershipInvitationRecord(
       }
     }
 
-    await assertOrganizationUserCapacity(
-      transaction,
-      organizationId,
-    );
+    await assertOrganizationUserCapacity(transaction, organizationId);
 
     return transaction.membershipInvitation.create({
       data: {
@@ -354,14 +332,9 @@ export async function createMembershipInvitationRecord(
 
 //************************************************************** */
 
-export async function revokeMembershipInvitationRecord(
-  invitationId: string,
-) {
+export async function revokeMembershipInvitationRecord(invitationId: string) {
   return prisma.$transaction(async (transaction) => {
-    const invitation = await findLockedInvitation(
-      transaction,
-      invitationId,
-    );
+    const invitation = await findLockedInvitation(transaction, invitationId);
 
     if (invitation.acceptedAt) {
       throw invitationAlreadyAccepted();
@@ -404,10 +377,7 @@ export async function refreshMembershipInvitationRecord(
   expiresAt: Date,
 ) {
   return prisma.$transaction(async (transaction) => {
-    const invitation = await findLockedInvitation(
-      transaction,
-      invitationId,
-    );
+    const invitation = await findLockedInvitation(transaction, invitationId);
 
     if (invitation.acceptedAt) {
       throw invitationAlreadyAccepted();
@@ -457,18 +427,14 @@ export async function acceptMembershipInvitationRecord(
   employeeId?: string | null,
 ) {
   return prisma.$transaction(async (transaction) => {
-    await lockOrganizationUserCapacity(
-      transaction,
-      organizationId,
-    );
+    await lockOrganizationUserCapacity(transaction, organizationId);
 
-    const invitation =
-      await transaction.membershipInvitation.findFirst({
-        where: {
-          id: invitationId,
-          organizationId,
-        },
-      });
+    const invitation = await transaction.membershipInvitation.findFirst({
+      where: {
+        id: invitationId,
+        organizationId,
+      },
+    });
 
     if (!invitation) {
       throw invitationNotFound();
@@ -490,13 +456,9 @@ export async function acceptMembershipInvitationRecord(
     }
 
     if (invitation.revokedAt) {
-      throw new AppError(
-        410,
-        "Membership invitation has been revoked.",
-        {
-          code: "MEMBERSHIP_INVITATION_REVOKED",
-        },
-      );
+      throw new AppError(410, "Membership invitation has been revoked.", {
+        code: "MEMBERSHIP_INVITATION_REVOKED",
+      });
     }
 
     if (invitation.expiresAt.getTime() <= Date.now()) {
@@ -532,8 +494,7 @@ export async function acceptMembershipInvitationRecord(
 
     if (
       !user ||
-      user.email.trim().toLowerCase() !==
-        invitation.email.trim().toLowerCase()
+      user.email.trim().toLowerCase() !== invitation.email.trim().toLowerCase()
     ) {
       throw new AppError(
         403,
@@ -569,13 +530,9 @@ export async function acceptMembershipInvitationRecord(
       );
     }
 
-    await assertOrganizationUserCapacity(
-      transaction,
-      organizationId,
-      {
-        excludeInvitationId: invitation.id,
-      },
-    );
+    await assertOrganizationUserCapacity(transaction, organizationId, {
+      excludeInvitationId: invitation.id,
+    });
 
     const membership = await transaction.membership.create({
       data: {
@@ -620,9 +577,47 @@ export async function acceptMembershipInvitationRecord(
       });
     }
 
-    if (permissions.length > 0) {
+    let effectivePermissions = permissions;
+    let inheritedOverrides = {};
+    if (invitation.employeeId) {
+      const employee = await transaction.employee.findFirst({
+        where: {
+          id: invitation.employeeId,
+          organizationId,
+          membershipId: null,
+          status: "ACTIVE",
+        },
+        select: { email: true, permissionProfile: true },
+      });
+      if (
+        !employee ||
+        (employee.email &&
+          employee.email.trim().toLowerCase() !==
+            invitation.email.trim().toLowerCase())
+      ) {
+        throw new AppError(
+          409,
+          "The invitation's employee record is no longer eligible.",
+          { code: "EMPLOYEE_INVITATION_STATE_CHANGED" },
+        );
+      }
+      const profile = employee.permissionProfile;
+      if (
+        profile &&
+        typeof profile === "object" &&
+        !Array.isArray(profile) &&
+        profile.membershipId === null
+      ) {
+        inheritedOverrides = readOverrides(profile.overrides);
+        effectivePermissions = resolveOverrides(
+          invitation.role,
+          inheritedOverrides,
+        );
+      }
+    }
+    if (effectivePermissions.length > 0) {
       await transaction.membershipPermission.createMany({
-        data: permissions.map((permission) => ({
+        data: effectivePermissions.map((permission) => ({
           organizationId,
           membershipId: membership.id,
           permission,
@@ -641,6 +636,11 @@ export async function acceptMembershipInvitationRecord(
 
         data: {
           membershipId: membership.id,
+          permissionProfile: {
+            role: invitation.role,
+            membershipId: membership.id,
+            overrides: inheritedOverrides,
+          },
         },
       });
 

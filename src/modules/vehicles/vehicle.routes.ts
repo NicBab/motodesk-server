@@ -1,16 +1,12 @@
+import { Permissions } from "../permissions/permission.constants.js";
+import { requirePermissions } from "../permissions/permission.middleware.js";
 import { Router } from "express";
 
-import {
-  authenticateRequest,
-} from "../auth/index.js";
+import { authenticateRequest } from "../auth/index.js";
 
-import {
-  requireOrganizationAccess,
-} from "../organizations/index.js";
+import { requireOrganizationAccess } from "../organizations/index.js";
 
-import {
-  initializeRequestContext,
-} from "../../platform/request/request.middleware.js";
+import { initializeRequestContext } from "../../platform/request/request.middleware.js";
 
 import {
   validateBody,
@@ -31,7 +27,7 @@ import {
   getVehicleHandler,
   listVehiclesHandler,
   updateVehicleHandler,
-  restoreVehicleHandler
+  restoreVehicleHandler,
 } from "./vehicle.controller.js";
 
 //************************************************************** */
@@ -47,6 +43,7 @@ router.post(
   authenticateRequest,
   initializeRequestContext,
   requireOrganizationAccess,
+  requirePermissions(Permissions.UNITS_CREATE),
   validateBody(createVehicleSchema),
   createVehicleHandler,
 );
@@ -58,6 +55,7 @@ router.get(
   authenticateRequest,
   initializeRequestContext,
   requireOrganizationAccess,
+  requirePermissions(Permissions.UNITS_VIEW),
   validateQuery(listVehiclesQuerySchema),
   listVehiclesHandler,
 );
@@ -69,6 +67,7 @@ router.get(
   authenticateRequest,
   initializeRequestContext,
   requireOrganizationAccess,
+  requirePermissions(Permissions.UNITS_VIEW),
   validateParams(vehicleIdSchema),
   getVehicleHandler,
 );
@@ -80,6 +79,7 @@ router.patch(
   authenticateRequest,
   initializeRequestContext,
   requireOrganizationAccess,
+  requirePermissions(Permissions.UNITS_UPDATE),
   validateParams(vehicleIdSchema),
   validateBody(updateVehicleSchema),
   updateVehicleHandler,
@@ -92,6 +92,7 @@ router.post(
   authenticateRequest,
   initializeRequestContext,
   requireOrganizationAccess,
+  requirePermissions(Permissions.UNITS_DELETE),
   validateParams(vehicleIdSchema),
   archiveVehicleHandler,
 );
@@ -103,6 +104,7 @@ router.post(
   authenticateRequest,
   initializeRequestContext,
   requireOrganizationAccess,
+  requirePermissions(Permissions.UNITS_UPDATE),
   validateParams(vehicleIdSchema),
   restoreVehicleHandler,
 );

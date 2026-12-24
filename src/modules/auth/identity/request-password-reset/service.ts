@@ -3,29 +3,17 @@ import {
   AUDIT_ENTITY_TYPES,
 } from "../../../audit/audit.constants.js";
 
-import {
-  createAuditLog,
-} from "../../../audit/audit.service.js";
+import { createAuditLog } from "../../../audit/audit.service.js";
 
-import type {
-  RequestMetadata,
-} from "../../auth.types.js";
+import type { RequestMetadata } from "../../auth.types.js";
 
-import type {
-  RequestPasswordResetInput,
-} from "./schema.js";
+import type { RequestPasswordResetInput } from "./schema.js";
 
-import {
-  findUserForLogin,
-} from "../../shared/repositories/user-auth.repository.js";
+import { findUserForLogin } from "../../shared/repositories/user-auth.repository.js";
 
-import {
-  createPasswordResetAuthToken,
-} from "../../tokens/one-time-token.service.js";
+import { createPasswordResetAuthToken } from "../../tokens/one-time-token.service.js";
 
-import {
-  sendPasswordResetEmail,
-} from "../../../../platform/email/auth-email.service.js";
+import { sendPasswordResetEmail } from "../../../../platform/email/auth-email.service.js";
 
 //************************************************************** */
 
@@ -42,22 +30,15 @@ export async function requestPasswordReset(
   const genericMessage =
     "If an account exists for this email address, password reset instructions have been sent.";
 
-  const user =
-    await findUserForLogin(
-      input.email,
-    );
+  const user = await findUserForLogin(input.email);
 
   //************************************************************** */
   // Always return the same response for unknown or inactive
   // accounts so this endpoint cannot be used for account discovery.
 
-  if (
-    !user ||
-    !user.isActive
-  ) {
+  if (!user || !user.isActive) {
     return {
-      message:
-        genericMessage,
+      message: genericMessage,
     };
   }
 
@@ -72,41 +53,32 @@ export async function requestPasswordReset(
   // Persist the one-time reset token before contacting the external
   // email provider. AuthToken stores only the token hash.
 
-  const resetToken =
-    await createPasswordResetAuthToken(
-      user.id,
-    );
+  const resetToken = await createPasswordResetAuthToken(user.id);
 
   //************************************************************** */
   // Preserve the existing security audit trail.
 
   await createAuditLog({
-    action:
-      AUDIT_ACTIONS.AUTH_PASSWORD_RESET_REQUESTED,
+    action: AUDIT_ACTIONS.AUTH_PASSWORD_RESET_REQUESTED,
 
-    entityType:
-      AUDIT_ENTITY_TYPES.USER,
+    entityType: AUDIT_ENTITY_TYPES.USER,
 
-    entityId:
-      user.id,
+    entityId: user.id,
 
     actor: {
-      userId:
-        user.id,
+      userId: user.id,
     },
 
     context: {
       ...(context.ipAddress !== null
         ? {
-            ipAddress:
-              context.ipAddress,
+            ipAddress: context.ipAddress,
           }
         : {}),
 
       ...(context.userAgent !== null
         ? {
-            userAgent:
-              context.userAgent,
+            userAgent: context.userAgent,
           }
         : {}),
     },
@@ -117,22 +89,18 @@ export async function requestPasswordReset(
   // email channel as part of the password-reset URL.
 
   await sendPasswordResetEmail({
-    email:
-      user.email,
+    email: user.email,
 
-    firstName:
-      user.firstName,
+    firstName: user.firstName,
 
-    resetToken:
-      resetToken.token,
+    resetToken: resetToken.token,
   });
 
   //************************************************************** */
   // Never expose password-reset credentials through the HTTP API.
 
   return {
-    message:
-      genericMessage,
+    message: genericMessage,
   };
 }
 

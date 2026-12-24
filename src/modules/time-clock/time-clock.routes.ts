@@ -51,6 +51,7 @@ router.get(
   initializeRequestContext,
   requireOrganizationAccess,
   requireLocationAccess,
+  requirePermissions(Permissions.TIME_CLOCK_VIEW),
   getCurrentlyClockedInHandler,
 );
 
@@ -75,6 +76,7 @@ router.post(
   initializeRequestContext,
   requireOrganizationAccess,
   requireLocationAccess,
+  requirePermissions(Permissions.TIME_CLOCK_MANAGE),
   validateBody(createManualTimeEntrySchema),
   createManualTimeEntryHandler,
 );
@@ -87,6 +89,7 @@ router.patch(
   initializeRequestContext,
   requireOrganizationAccess,
   requireLocationAccess,
+  requirePermissions(Permissions.TIME_CLOCK_MANAGE),
   validateParams(timeClockEntryParamsSchema),
   validateBody(correctTimeEntrySchema),
   correctTimeEntryHandler,
@@ -100,6 +103,7 @@ router.get(
   initializeRequestContext,
   requireOrganizationAccess,
   requireLocationAccess,
+  requirePermissions(Permissions.TIME_CLOCK_VIEW),
   validateParams(timeClockEmployeeParamsSchema),
   getTimeClockStatusHandler,
 );
@@ -112,6 +116,7 @@ router.get(
   initializeRequestContext,
   requireOrganizationAccess,
   requireLocationAccess,
+  requirePermissions(Permissions.TIME_CLOCK_MANAGE),
   validateParams(timeClockEmployeeParamsSchema),
   getEmployeeTimeHistoryHandler,
 );
@@ -124,6 +129,7 @@ router.post(
   initializeRequestContext,
   requireOrganizationAccess,
   requireLocationAccess,
+  requirePermissions(Permissions.TIME_CLOCK_VIEW),
   validateParams(timeClockEmployeeParamsSchema),
   validateBody(timeClockActionSchema),
   clockEmployeeInHandler,
@@ -137,6 +143,7 @@ router.post(
   initializeRequestContext,
   requireOrganizationAccess,
   requireLocationAccess,
+  requirePermissions(Permissions.TIME_CLOCK_VIEW),
   validateParams(timeClockEmployeeParamsSchema),
   validateBody(timeClockActionSchema),
   clockEmployeeOutHandler,

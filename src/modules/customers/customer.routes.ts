@@ -1,16 +1,12 @@
+import { Permissions } from "../permissions/permission.constants.js";
+import { requirePermissions } from "../permissions/permission.middleware.js";
 import { Router } from "express";
 
-import {
-  authenticateRequest,
-} from "../auth/index.js";
+import { authenticateRequest } from "../auth/index.js";
 
-import {
-  initializeRequestContext,
-} from "../../platform/request/request.middleware.js";
+import { initializeRequestContext } from "../../platform/request/request.middleware.js";
 
-import {
-  requireOrganizationAccess,
-} from "../organizations/index.js";
+import { requireOrganizationAccess } from "../organizations/index.js";
 
 import {
   validateBody,
@@ -47,6 +43,7 @@ router.get(
   authenticateRequest,
   initializeRequestContext,
   requireOrganizationAccess,
+  requirePermissions(Permissions.CUSTOMERS_VIEW),
   validateQuery(listCustomersQuerySchema),
   listCustomersHandler,
 );
@@ -58,6 +55,7 @@ router.get(
   authenticateRequest,
   initializeRequestContext,
   requireOrganizationAccess,
+  requirePermissions(Permissions.CUSTOMERS_VIEW),
   validateParams(customerIdSchema),
   getCustomerHandler,
 );
@@ -69,6 +67,7 @@ router.post(
   authenticateRequest,
   initializeRequestContext,
   requireOrganizationAccess,
+  requirePermissions(Permissions.CUSTOMERS_CREATE),
   validateBody(createCustomerSchema),
   createCustomerHandler,
 );
@@ -80,6 +79,7 @@ router.patch(
   authenticateRequest,
   initializeRequestContext,
   requireOrganizationAccess,
+  requirePermissions(Permissions.CUSTOMERS_UPDATE),
   validateParams(customerIdSchema),
   validateBody(updateCustomerSchema),
   updateCustomerHandler,
@@ -92,6 +92,7 @@ router.post(
   authenticateRequest,
   initializeRequestContext,
   requireOrganizationAccess,
+  requirePermissions(Permissions.CUSTOMERS_DELETE),
   validateParams(customerIdSchema),
   archiveCustomerHandler,
 );
@@ -103,6 +104,7 @@ router.post(
   authenticateRequest,
   initializeRequestContext,
   requireOrganizationAccess,
+  requirePermissions(Permissions.CUSTOMERS_UPDATE),
   validateParams(customerIdSchema),
   restoreCustomerHandler,
 );

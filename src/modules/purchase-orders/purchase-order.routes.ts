@@ -1,3 +1,5 @@
+import { Permissions } from "../permissions/permission.constants.js";
+import { requirePermissions } from "../permissions/permission.middleware.js";
 import { requireLocationAccess } from "../locations/location-access.middleware.js";
 import { Router } from "express";
 
@@ -45,6 +47,7 @@ router.post(
   authenticateRequest,
   initializeRequestContext,
   requireOrganizationAccess,
+  requirePermissions(Permissions.PURCHASE_ORDERS_CREATE),
   requireLocationAccess,
   validateBody(createPurchaseOrderSchema),
   createPurchaseOrderHandler,
@@ -57,6 +60,7 @@ router.get(
   authenticateRequest,
   initializeRequestContext,
   requireOrganizationAccess,
+  requirePermissions(Permissions.PURCHASE_ORDERS_VIEW),
   requireLocationAccess,
   validateQuery(listPurchaseOrdersQuerySchema),
   listPurchaseOrdersHandler,
@@ -69,6 +73,7 @@ router.get(
   authenticateRequest,
   initializeRequestContext,
   requireOrganizationAccess,
+  requirePermissions(Permissions.PURCHASE_ORDERS_VIEW),
   requireLocationAccess,
   validateParams(purchaseOrderIdSchema),
   getPurchaseOrderHandler,
@@ -81,6 +86,7 @@ router.patch(
   authenticateRequest,
   initializeRequestContext,
   requireOrganizationAccess,
+  requirePermissions(Permissions.PURCHASE_ORDERS_UPDATE),
   requireLocationAccess,
   validateParams(purchaseOrderIdSchema),
   validateBody(updatePurchaseOrderSchema),
@@ -94,6 +100,7 @@ router.post(
   authenticateRequest,
   initializeRequestContext,
   requireOrganizationAccess,
+  requirePermissions(Permissions.PURCHASE_ORDERS_APPROVE),
   requireLocationAccess,
   validateParams(purchaseOrderIdSchema),
   orderPurchaseOrderHandler,
@@ -106,6 +113,7 @@ router.post(
   authenticateRequest,
   initializeRequestContext,
   requireOrganizationAccess,
+  requirePermissions(Permissions.PURCHASE_ORDERS_RECEIVE),
   requireLocationAccess,
   validateParams(purchaseOrderIdSchema),
   validateBody(receivePurchaseOrderSchema),
@@ -119,6 +127,7 @@ router.post(
   authenticateRequest,
   initializeRequestContext,
   requireOrganizationAccess,
+  requirePermissions(Permissions.PURCHASE_ORDERS_DELETE),
   requireLocationAccess,
   validateParams(purchaseOrderIdSchema),
   validateBody(cancelPurchaseOrderSchema),

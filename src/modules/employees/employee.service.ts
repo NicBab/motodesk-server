@@ -290,9 +290,14 @@ async function assertMembershipAvailable(
 function toEmployeeRecord<
   T extends {
     pinHash: string | null;
+    permissionProfile: unknown;
   },
 >(employee: T) {
-  const { pinHash, ...record } = employee;
+  const {
+    pinHash,
+    permissionProfile: _permissionProfile,
+    ...record
+  } = employee;
 
   return {
     ...record,
